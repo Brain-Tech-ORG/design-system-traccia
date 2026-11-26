@@ -5,7 +5,7 @@ Word non compone un lockup: non allinea un SVG a un testo, e non regge un
 SVG in intestazione su tutte le versioni. Il lockup entra quindi come PNG a
 8x, ricavato da `assets/logo-traccia-completo.svg`: il logo completo, marchio
 e scritta TRACCIA gia' in tracciati, con le proporzioni di `.tr-brandmark`
-(scritta di corpo 0,5 e distanza 0,34 dell'altezza del marchio). Lo scrive
+(scritta di corpo 0,5 e distanza 0,24 dell'altezza del marchio). Lo scrive
 tools/wordmark/wordmark.py; qui lo si legge e basta, quindi serve solo Pillow.
 
 Produce, accanto a questo script:
