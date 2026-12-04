@@ -45,6 +45,7 @@ niente gradienti, niente emoji, molto bianco.
 │   ├── conchiglia.py             Generatore della conchiglia: scrive assets/conchiglia*.svg
 │   └── wordmark/wordmark.py      TRACCIA e i nomi dei prodotti in tracciati: SVG e maschere CSS
 ├── print/
+│   ├── ambulatorio-ai/           Brochure «Ambulatorio AI · GepaDial» (rev. 02): copertina con la foto del Traccia Mic, generatore, PDF in out/
 │   └── stand-sin-2026/           Grafiche di stand (SIN 2026): sorgenti in scala 1:10, generatore, PDF CMYK in out/
 └── index.html                    Documentazione visiva / showcase
 ```
