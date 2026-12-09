@@ -191,6 +191,10 @@ E' cosi' che un gruppo si stacca **senza bordo e senza ombra**: lo separa il
 piano su cui poggia. E' la stessa idea dei filetti — separare con il minimo —
 applicata alla superficie invece che alla linea.
 
+Lo stesso gradino, in grande, regge la **pagina di accesso**: li' il modulo non
+sta in una card ma su mezza pagina di `surface`, accanto al piano di marca. Vedi
+[Pagine di login](#pagine-di-login-prodotti-software).
+
 Ne discendono due regole pratiche:
 
 - **Una card non ha bordo.** Se serve un bordo per vederla, vuol dire che non e'
@@ -591,7 +595,7 @@ disordinata un'interfaccia ordinata.
 | 7 | Tabella dati (nota unità in basso a destra) | `.tr-datatable` |
 | 8 | Disegno tecnico quotato (convenzioni SVG) | `.tr-drawing` (`.silhouette`, `.quota`, `.quota-label`) |
 | 9 | Footer (riga certificazioni solo sulle superfici pubbliche) | `.tr-footer` + `.tr-footer__certs` |
-| 10 | Pagina di login (co-branding con il cliente) | `.tr-login` + `.tr-clientmark` |
+| 10 | Pagina di login a due meta' (co-branding con il cliente) | `.tr-login--split` + `__brand` / `__form` |
 | 11 | H1/H2 con parola chiave blu | `.tr-h1`, `.tr-h2` + `<em>` |
 | 12 | Campo con etichetta flottante | `.tr-field` + `__control` / `__label` |
 | 13 | Select con listbox | `.tr-select` + `js/tr-select.js` |
@@ -660,61 +664,113 @@ italiana** (es. `1.580,0`).
 ## Pagine di login (prodotti software)
 
 Le pagine di accesso ai prodotti sono l'unico punto in cui il sistema incontra
-il marchio di un **cliente**. Valgono le regole generali — layout aperto, niente
-card, niente ombre, niente gradienti — piu' le seguenti.
+il marchio di un **cliente**. Hanno **una forma sola, a due meta'**
+(`.tr-login--split`): a sinistra il piano di marca, a destra il modulo. Valgono
+le regole generali — niente card, niente ombre, niente gradienti — piu' le
+seguenti.
+
+### Le due meta'
+
+| Meta' | Classe | Piano | Cosa ci sta |
+|---|---|---|---|
+| Marca | `.tr-login__brand` | `brand/600` pieno, testo bianco | Il cliente in testa, l'edizione in mono, il nome del prodotto come titolo con il tratto d'accento, una riga che dice a cosa serve; in fondo la nota di accesso riservato. A sbordo dall'angolo, la sagoma outline in bianco. |
+| Modulo | `.tr-login__form` | `surface` | La colonna del form (`.tr-login__panel`, 420px) al centro; il footer La Traccia in fondo alla colonna. |
+
+Le quote sono **5 a 7** (`--tr-login-brand-fr`, `--tr-login-form-fr`): la meta'
+dove si lavora e' la piu' larga. Sotto i 720px le due meta' si impilano — la
+fascia di marca in alto, corta e senza la nota; il modulo sotto.
+
+**Perche' il modulo sta sul bianco.** I campi sono a filetto e a fondo
+trasparente. Appoggiati sul paper — e peggio nei prodotti che lo scuriscono per
+contrasto — filetto, etichetta e segnaposto perdono lo stacco, e la pagina che
+deve leggersi meglio di tutte diventa quella che si legge peggio. La colonna
+aperta sul paper, che era la forma precedente, per questo non si usa piu'. Non
+e' una card: e' mezza pagina che cambia piano (vedi [Superfici](#superfici)), e
+come ogni contenitore che cambia piano ridefinisce `--tr-field-bg`.
+
+**Perche' `brand/600` e non il blu logo.** `#4194d7` non regge il testo bianco
+(2,9:1); `brand/600` si' (4,6:1). Sulla meta' di marca **tutto il testo e'
+bianco pieno**: un bianco attenuato scende sotto 4,5:1. La gerarchia la fanno il
+corpo e il carattere — mono per le voci, Archivo display per il nome — non
+l'opacita'.
+
+**Il nome del prodotto e' il titolo della pagina** (`.tr-login__product`, un
+`<h1>`): Archivo display maiuscolo a `--tr-text-login-product`
+(`clamp(48px, 7.2vw, 104px)`), con sotto il tratto d'accento bianco. Un prodotto
+di proprieta' (Gepadial, Teledial, Lurto, Gedon) vi porta il proprio nome
+disegnato — `.tr-productmark` dentro `.tr-login__product`, bianco sul blu. Il
+titolo del modulo scende di conseguenza a `<h2>`.
+
+Le due meta' sono due piani affiancati, e basta: niente sfumatura fra l'una e
+l'altra, niente ombra sul bordo, niente fotografia sotto il blu.
 
 ### Co-branding: un solo marchio per lockup
 
 | Posizione | Marchio | Note |
 |---|---|---|
-| Testata | **Cliente** (`.tr-clientmark`) | La pagina e' il suo prodotto: il suo marchio sta in alto a sinistra, affiancato dal nome del prodotto in mono. |
-| Sfondo | La Traccia, sagoma outline (`.tr-watermark`) | Opzionale, opacita' 0,16, a sbordo da un angolo. E' la presenza di marchio "ambientale". |
-| Sfondo | Conchiglia (`.tr-seashell`) | Opzionale, solo decorazione, in un angolo diverso da quello del watermark. Non e' un marchio: non conta nella regola "un solo marchio per lockup". |
-| Footer | La Traccia (`.tr-footer` + `.tr-brandmark`) | Firma del fornitore. La riga certificazioni solo sulle superfici pubbliche, non dentro l'applicazione. |
+| Meta' di marca, in testa | **Cliente** (`.tr-login__client`) | La pagina e' il suo prodotto: il suo nome in mono, oppure il suo marchio in negativo, sta in alto a sinistra. |
+| Meta' di marca, sfondo | La Traccia, sagoma outline (`.tr-watermark--on-brand`) | Bianca, opacita' 0,16, a sbordo dall'angolo in basso a destra (`--bottom-right`). E' la presenza di marchio "ambientale". |
+| Meta' del modulo, sfondo | Conchiglia (`.tr-seashell`) | Opzionale, solo decorazione, mai sulla meta' di marca. Non e' un marchio: non conta nella regola "un solo marchio per lockup". |
+| Footer, in fondo alla meta' del modulo | La Traccia (`.tr-footer` + `.tr-brandmark`) | Firma del fornitore. La riga certificazioni solo sulle superfici pubbliche, non dentro l'applicazione; nella mezza colonna l'elenco scende sotto etichetta e badge. |
 
 **Mai i due marchi affiancati nello stesso lockup**: un logo cliente accanto al
 chevron La Traccia produce un blocco confuso e sposta l'identita' della pagina.
 La gerarchia e' sempre cliente in testa, La Traccia in calce.
 
 Il logo del cliente **non si ricolora, non si ridisegna e non si mette dentro un
-riquadro**: si appoggia sul paper alla sua altezza nominale
-(`--tr-client-logo-h`, 40px; 32px sotto i 720px). Se il file del cliente ha un
-margine trasparente proprio, va ritagliato prima di essere usato, non compensato
-con il padding.
+riquadro**. Sul blu sta solo **in negativo**, se il cliente ne fornisce la
+versione, alla sua altezza nominale (`--tr-client-logo-h`, 40px; 32px sotto i
+720px); altrimenti lo sostituisce il nome in mono. Un marchio a colori non si
+appoggia sul blu, non si sbianca con un filtro e non si salva con una pastiglia
+bianca dietro: il filtro di `.tr-watermark--on-brand` vale per la sagoma del
+fornitore, e solo per quella. Se il file del cliente ha un margine trasparente
+proprio, va ritagliato prima di essere usato, non compensato con il padding.
 
 ### Struttura
 
 ```html
-<body class="tr-login tr-watermark-host">
-  <img class="tr-watermark tr-watermark--top-right" src="assets/logo-traccia-outline.svg" alt="" aria-hidden="true">
+<body class="tr-login tr-login--split">
+  <aside class="tr-login__brand">
+    <img class="tr-watermark tr-watermark--bottom-right tr-watermark--on-brand"
+         src="assets/logo-traccia-outline.svg" alt="" aria-hidden="true">
 
-  <header class="tr-login__header">
-    <div class="tr-header">
-      <a class="tr-clientmark" href="/">
-        <img class="tr-clientmark__logo" src="logo-cliente.svg" alt="Nome cliente">
-        <span class="tr-clientmark__sep"></span>
-        <span class="tr-clientmark__product">Nome prodotto</span>
-      </a>
-      <span class="tr-eyebrow__label">Accesso riservato</span>
+    <p class="tr-login__client">Nome cliente</p>
+
+    <div>
+      <p class="tr-login__edition">Edizione</p>
+      <h1 class="tr-login__product">Nome prodotto</h1>
+      <p class="tr-login__claim">A cosa serve, in una riga.</p>
     </div>
-  </header>
 
-  <main class="tr-login__main">
-    <div class="tr-login__panel">
-      <div class="tr-eyebrow"><span class="tr-eyebrow__label">Accesso</span><span class="tr-eyebrow__line"></span></div>
-      <h1 class="tr-h2">Accedi al <em>registro</em></h1>
-      <!-- .tr-field / .tr-btn -->
-    </div>
-  </main>
+    <p class="tr-login__note">Accesso riservato al personale autorizzato</p>
+  </aside>
 
-  <div class="tr-login__footer"><footer class="tr-footer">...</footer></div>
+  <div class="tr-login__form">
+    <main class="tr-login__main">
+      <div class="tr-login__panel">
+        <div class="tr-eyebrow"><span class="tr-eyebrow__label">Accesso</span><span class="tr-eyebrow__line"></span></div>
+        <h2 class="tr-h2">Accedi al <em>registro</em></h2>
+        <!-- .tr-field / .tr-btn -->
+      </div>
+    </main>
+
+    <div class="tr-login__footer"><footer class="tr-footer">...</footer></div>
+  </div>
 </body>
 ```
 
+Per un prodotto di proprieta' il titolo e'
+`<h1 class="tr-login__product"><span class="tr-productmark tr-productmark--gepadial">Gepadial</span></h1>`.
+
 Ogni passo del flusso — credenziali, secondo fattore, configurazione 2FA,
-cambio password obbligatorio, recupero credenziali — usa la **stessa
-intestazione**: eyebrow mono con filetto, titolo `.tr-h2` con la parola chiave
-in blu, testo di servizio in body. Cambia il contenuto, non la struttura.
+cambio password obbligatorio, recupero credenziali — usa la **stessa meta' di
+marca** e la **stessa intestazione** del modulo: eyebrow mono con filetto,
+titolo `.tr-h2` con la parola chiave in blu, testo di servizio in body. Cambia
+il contenuto del modulo, non la pagina.
+
+`.tr-login__header` e `.tr-clientmark` in testata appartengono alla forma
+precedente (colonna aperta sul paper): le regole restano nel CSS per le pagine
+non ancora migrate, le nuove non le usano.
 
 ### Controlli
 

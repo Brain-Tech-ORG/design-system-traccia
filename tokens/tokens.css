@@ -259,6 +259,15 @@
   /* ---- Pagina di login (co-branding con il cliente) ---- */
   --tr-client-logo-h: 40px;   /* altezza del marchio cliente in testa (range 32-48px) */
   --tr-login-panel-w: 420px;  /* larghezza della colonna del form */
+  /* Le due meta' (.tr-login--split): a sinistra il piano di marca, a destra
+     il modulo. Il fondo e' brand/600 e non il blu logo: e' il primo blu che
+     regge il testo bianco (4,6:1), e sulla meta' di marca tutto il testo e'
+     bianco. Le quote sono 5 a 7: la meta' dove si lavora e' la piu' larga. */
+  --tr-login-brand-bg: var(--tr-brand-600);
+  --tr-login-brand-fr: 5fr;   /* quota della meta' di marca */
+  --tr-login-form-fr: 7fr;    /* quota della meta' del modulo */
+  --tr-login-watermark-w: 560px; /* sagoma a sbordo sulla meta' di marca */
+  --tr-text-login-product: clamp(48px, 7.2vw, 104px); /* nome del prodotto sulla meta' di marca */
 
   /* ---- Documenti formali (stampa A4) ----
      Preventivi, progetti tecnici, relazioni, documenti da protocollare.

@@ -31,6 +31,8 @@
 .tr-login__main,
 .tr-login__panel,
 .tr-login__footer,
+.tr-login__brand,
+.tr-login__form,
 .tr-select,
 .tr-select__trigger,
 .tr-select__panel,
@@ -711,11 +713,15 @@
 
 /* ========================================================================== 
    10 · Pagina di login
-   Testata con il marchio del CLIENTE, colonna del form senza box, footer
-   La Traccia. Vale la regola di co-branding: un solo marchio per lockup.
-   In testa sta il cliente — la pagina e' il suo prodotto; La Traccia firma
-   in basso nel footer e, quando serve presenza di marchio, compare come
-   sagoma outline nello sfondo (.tr-watermark). Mai i due marchi affiancati.
+   Ha una forma sola, a due meta' (.tr-login--split, piu' sotto): il piano di
+   marca a sinistra, il modulo su bianco a destra, il footer La Traccia in
+   fondo alla colonna del modulo. Vale la regola di co-branding: un solo
+   marchio per lockup. In testa sta il cliente — la pagina e' il suo
+   prodotto; La Traccia firma in basso nel footer e compare come sagoma
+   outline nello sfondo (.tr-watermark). Mai i due marchi affiancati.
+
+   .tr-login__header e la colonna aperta sul paper sono la forma precedente:
+   le regole restano per le pagine non ancora migrate, le nuove non le usano.
    ========================================================================== */
 .tr-login {
   min-height: 100vh;
@@ -747,6 +753,125 @@
   max-width: var(--tr-login-panel-w);
 }
 .tr-login__footer { padding-bottom: var(--tr-space-6); }
+
+/* ---- Le due meta' (.tr-login--split): la forma della pagina di accesso ----
+   A sinistra il piano di marca: blu pieno, il cliente in testa, il nome del
+   prodotto come titolo, la sagoma del fornitore a sbordo, in bianco. A destra
+   il modulo, su surface, con il footer in fondo alla propria colonna.
+
+   Il modulo sta sul bianco perche' i campi sono a filetto e a fondo
+   trasparente: sul paper — e peggio dove un prodotto lo scurisce per
+   contrasto — filetto, etichetta e segnaposto perdono lo stacco. Non e' una
+   card: e' mezza pagina che cambia piano, e come ogni contenitore che cambia
+   piano ridefinisce --tr-field-bg.
+
+   Sulla meta' di marca tutto il testo e' bianco pieno: un bianco attenuato
+   su brand/600 scende sotto 4,5:1. La gerarchia la fanno il corpo e il
+   carattere, non l'opacita'.
+
+   Sotto i 720px le due meta' si impilano: la fascia di marca in alto, corta
+   e senza la nota di accesso; il modulo sotto. */
+.tr-login--split { background: var(--tr-surface); }
+.tr-login__brand {
+  position: relative;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--tr-space-6);
+  padding: var(--tr-space-6) var(--tr-space-5);
+  background: var(--tr-login-brand-bg);
+  color: var(--tr-ink-on-solid);
+}
+.tr-login__brand > :not(.tr-watermark) { position: relative; z-index: 1; }
+.tr-login__brand .tr-watermark { width: var(--tr-login-watermark-w); max-width: none; }
+/* Il cliente, in testa alla meta' di marca: il nome in mono, oppure il suo
+   marchio in negativo se ne fornisce uno (.tr-clientmark__logo). Mai il
+   marchio a colori sul blu, mai dentro un riquadro bianco. */
+.tr-login__client {
+  display: flex;
+  align-items: center;
+  gap: var(--tr-space-4);
+  margin: 0;
+  font-family: var(--tr-font-mono);
+  font-weight: var(--tr-weight-semibold);
+  font-size: var(--tr-text-caption);
+  letter-spacing: var(--tr-tracking-mono-wide);
+  text-transform: uppercase;
+}
+/* Edizione o versione del prodotto, sopra il nome: la voce mono dell'eyebrow */
+.tr-login__edition {
+  margin: 0;
+  font-family: var(--tr-font-mono);
+  font-weight: var(--tr-weight-body);
+  font-size: var(--tr-text-caption);
+  letter-spacing: var(--tr-tracking-mono-wide);
+  text-transform: uppercase;
+}
+/* Il nome del prodotto e' il titolo della pagina: un <h1>. */
+.tr-login__product {
+  margin: var(--tr-space-3) 0 0;
+  font-family: var(--tr-font-display);
+  font-weight: var(--tr-weight-display);
+  font-size: var(--tr-text-login-product);
+  line-height: var(--tr-leading-figure);
+  letter-spacing: var(--tr-tracking-display);
+  text-transform: uppercase;
+  color: inherit;
+}
+/* Il tratto d'accento, bianco come il testo che ha sopra */
+.tr-login__product::after {
+  content: "";
+  display: block;
+  width: var(--tr-accent-dash-w);
+  height: var(--tr-rule-accent);
+  margin-top: var(--tr-space-5);
+  border-radius: var(--tr-radius-line);
+  background: currentColor;
+}
+/* Un prodotto di proprieta' porta qui il proprio nome disegnato
+   (.tr-productmark): bianco sul blu, alto quanto le maiuscole del titolo. */
+.tr-login__product .tr-productmark {
+  --tr-productmark-h: calc(var(--tr-text-login-product) * 0.7);
+  display: block;
+  color: var(--tr-color-wordmark-on-brand);
+}
+/* Una riga che dice a cosa serve il prodotto */
+.tr-login__claim {
+  margin: var(--tr-space-5) 0 0;
+  max-width: 34ch;
+  font-size: var(--tr-text-lead);
+  line-height: var(--tr-leading-body);
+}
+/* Nota di accesso riservato, in fondo alla meta' di marca */
+.tr-login__note {
+  display: none;
+  margin: 0;
+  font-family: var(--tr-font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tr-tracking-mono-mid);
+  text-transform: uppercase;
+}
+.tr-login__form {
+  --tr-field-bg: var(--tr-surface);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--tr-surface);
+}
+.tr-login--split .tr-login__main { align-items: center; }
+/* Nella mezza colonna l'elenco delle certificazioni non sta in riga con
+   etichetta, filetto e badge: scende sotto, a tutta larghezza. */
+.tr-login--split .tr-footer__certs-list { order: 1; flex-basis: 100%; }
+@media (min-width: 720px) {
+  .tr-login--split {
+    display: grid;
+    grid-template-columns: minmax(0, var(--tr-login-brand-fr)) minmax(0, var(--tr-login-form-fr));
+  }
+  .tr-login__brand { padding: var(--tr-space-7); }
+  .tr-login__note { display: block; }
+}
 
 /* Marchio del cliente: logo + nome del prodotto in mono, separati da un
    filetto verticale stondato. Il logo del cliente non si ricolora, non si
@@ -1930,6 +2055,11 @@ select.tr-field__control + .tr-field__label,
 /* Posizioni ricorrenti: angolo alto-destra o basso-sinistra, sempre a sbordo */
 .tr-watermark--top-right { top: -74px; right: -40px; }
 .tr-watermark--bottom-left { bottom: -80px; left: -60px; }
+.tr-watermark--bottom-right { bottom: -70px; right: -150px; }
+/* Sul blu pieno la sagoma e' bianca: il tratto blu logo su brand/600 non si
+   vedrebbe. Il file resta lo stesso, lo sbianca un filtro — vale solo per la
+   sagoma del fornitore, mai per il marchio di un cliente. */
+.tr-watermark--on-brand { filter: brightness(0) invert(1); }
 
 /* ==========================================================================
    Conchiglia (solo decorazione di sfondo)

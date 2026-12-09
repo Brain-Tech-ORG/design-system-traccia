@@ -411,91 +411,98 @@
       <span class="tr-accent-dash"></span>
       <h2 class="tr-h3">10 · Pagina di <em>login</em></h2>
       <p class="tr-body" style="margin-top:12px">
-        Unico punto in cui il sistema incontra il marchio di un cliente.
-        <strong>Un solo marchio per lockup</strong>: il cliente sta in testa — la pagina è il
-        suo prodotto — e La Traccia firma nel footer, con la sagoma outline nello sfondo come
-        presenza di marchio ambientale. Mai i due marchi affiancati.
+        Unico punto in cui il sistema incontra il marchio di un cliente, e ha
+        <strong>una forma sola, a due metà</strong>: a sinistra il piano di marca — blu pieno,
+        il cliente in testa, il nome del prodotto come titolo — a destra il modulo, su bianco.
+        <strong>Un solo marchio per lockup</strong>: il cliente sta in testa, La Traccia firma
+        nel footer, con la sagoma outline in bianco come presenza di marchio ambientale.
+        Mai i due marchi affiancati.
       </p>
     </div>
 
-    <div class="tr-photo-frame" style="display:block">
-      <div class="tr-watermark-host" style="border-radius:18px;background:var(--tr-paper);overflow:hidden">
-        <img class="tr-watermark tr-watermark--top-right" style="width:280px" src="assets/logo-traccia-outline.svg" alt="" aria-hidden="true">
+    <!-- Un filetto attorno e niente .tr-photo-frame: quella cornice e' per le foto, e
+         allargherebbe a tutta larghezza ogni <img> che contiene (sagoma, marchio, badge). -->
+    <div style="border:var(--tr-rule-thin) solid var(--tr-border-soft)">
+      <!-- min-height:0 solo qui, nella vetrina: nella pagina vera .tr-login prende tutta la finestra -->
+      <div class="tr-login tr-login--split" style="min-height:0">
+        <!-- Metà di marca -->
+        <aside class="tr-login__brand">
+          <img class="tr-watermark tr-watermark--bottom-right tr-watermark--on-brand" src="assets/logo-traccia-outline.svg" alt="" aria-hidden="true">
 
-        <!-- Testata: marchio del cliente -->
-        <div style="padding:24px 32px">
-          <div class="tr-header">
-            <span class="tr-clientmark">
-              <!-- Segnaposto: al suo posto va il file fornito dal cliente, non ricolorato -->
-              <svg class="tr-clientmark__logo" viewBox="0 0 120 40" role="img" aria-label="Logo cliente">
-                <rect x="0.5" y="0.5" width="119" height="39" rx="10" fill="none" stroke="var(--tr-border-soft-2)" stroke-dasharray="4 4"></rect>
-                <text x="60" y="24" text-anchor="middle" font-family="var(--tr-font-mono)" font-size="10" letter-spacing="1.6" fill="var(--tr-ink-400)">LOGO CLIENTE</text>
-              </svg>
-              <span class="tr-clientmark__sep"></span>
-              <span class="tr-clientmark__product">Nome prodotto</span>
-            </span>
-            <span class="tr-eyebrow__label">Accesso riservato</span>
+          <p class="tr-login__client">Nome cliente</p>
+
+          <div>
+            <p class="tr-login__edition">Edizione</p>
+            <p class="tr-login__product" style="--tr-text-login-product:clamp(40px,5vw,64px)">Prodotto</p>
+            <p class="tr-login__claim">A cosa serve il prodotto, in una riga.</p>
           </div>
-        </div>
 
-        <!-- Colonna del form: nessuna card -->
-        <div style="display:flex;justify-content:center;padding:40px 32px 48px">
-          <div style="width:100%;max-width:var(--tr-login-panel-w)">
-            <div class="tr-eyebrow" style="margin-bottom:20px">
-              <span class="tr-eyebrow__label">Accesso</span>
-              <span class="tr-eyebrow__line"></span>
+          <p class="tr-login__note">Accesso riservato al personale autorizzato</p>
+        </aside>
+
+        <!-- Metà del modulo: bianco pieno, il footer in fondo alla colonna -->
+        <div class="tr-login__form">
+          <div class="tr-login__main">
+            <div class="tr-login__panel">
+              <div class="tr-eyebrow" style="margin-bottom:20px">
+                <span class="tr-eyebrow__label">Accesso</span>
+                <span class="tr-eyebrow__line"></span>
+              </div>
+              <h3 class="tr-h2" style="font-size:28px">Accedi al <em>registro</em></h3>
+              <p class="tr-body" style="margin-top:16px;font-size:14px">Inserisci le tue credenziali per accedere.</p>
+
+              <div class="tr-notice tr-notice--danger" style="margin-top:24px">
+                <p>Credenziali non riconosciute.</p>
+              </div>
+
+              <div class="tr-field" style="margin-top:24px">
+                <input class="tr-field__control" id="demo-email" type="email" placeholder="nome@esempio.it">
+                <label class="tr-field__label" for="demo-email">Email</label>
+                <div class="tr-field__assist"></div>
+              </div>
+
+              <div class="tr-field tr-field--error" style="margin-top:20px">
+                <input class="tr-field__control" id="demo-pw" type="password" placeholder=" ">
+                <label class="tr-field__label" for="demo-pw">Password</label>
+                <div class="tr-field__assist"><p class="tr-field__error">Password obbligatoria</p></div>
+              </div>
+
+              <button class="tr-btn tr-btn--primary tr-btn--block" type="button" style="margin-top:24px">Accedi</button>
+
+              <hr class="tr-rule" style="margin:28px 0">
+
+              <button class="tr-btn tr-btn--quiet" type="button">Credenziali dimenticate?</button>
             </div>
-            <h3 class="tr-h2" style="font-size:28px">Accedi al <em>registro</em></h3>
-            <p class="tr-body" style="margin-top:16px;font-size:14px">Inserisci le tue credenziali per accedere.</p>
-
-            <div class="tr-notice tr-notice--danger" style="margin-top:24px">
-              <p>Credenziali non riconosciute.</p>
-            </div>
-
-            <div class="tr-field" style="margin-top:24px">
-              <input class="tr-field__control" id="demo-email" type="email" placeholder="nome@esempio.it">
-              <label class="tr-field__label" for="demo-email">Email</label>
-              <div class="tr-field__assist"></div>
-            </div>
-
-            <div class="tr-field tr-field--error" style="margin-top:20px">
-              <input class="tr-field__control" id="demo-pw" type="password" placeholder=" ">
-              <label class="tr-field__label" for="demo-pw">Password</label>
-              <div class="tr-field__assist"><p class="tr-field__error">Password obbligatoria</p></div>
-            </div>
-
-            <button class="tr-btn tr-btn--primary tr-btn--block" type="button" style="margin-top:24px">Accedi</button>
-
-            <hr class="tr-rule" style="margin:28px 0">
-
-            <button class="tr-btn tr-btn--quiet" type="button">Credenziali dimenticate?</button>
           </div>
-        </div>
 
-        <!-- Footer: firma La Traccia -->
-        <div style="padding:0 32px 24px">
-          <footer class="tr-footer">
-            <span class="tr-brandmark">
-              <img class="tr-brandmark__logo" src="assets/logo-traccia-mark.svg" alt="La Traccia">
-              <span class="tr-brandmark__wordmark">traccia</span>
-            </span>
-            <span class="tr-footer__contacts">
-              <a class="tr-footer__contact" href="#"><span class="tr-dot"></span>info@latraccia.it</a>
-            </span>
-            <div class="tr-footer__certs">
-              <span class="tr-footer__certs-label">Certificazioni</span>
-              <span class="tr-footer__certs-list">ISO 9001:2015 · ISO 13485:2016 · ISO/IEC 27001:2022 · UNI PdR 125 · UNI EN ISO 14001:2015 · UNI ISO 37001:2025 · PASS 24000:2022</span>
-              <span class="tr-footer__certs-line"></span>
-              <img class="tr-footer__certs-badges" src="assets/certificazioni.png" alt="IMQ Certified — SI Cert">
-            </div>
-          </footer>
+          <!-- Footer: firma La Traccia -->
+          <div class="tr-login__footer">
+            <footer class="tr-footer">
+              <span class="tr-brandmark">
+                <img class="tr-brandmark__logo" src="assets/logo-traccia-mark.svg" alt="La Traccia">
+                <span class="tr-brandmark__wordmark">traccia</span>
+              </span>
+              <span class="tr-footer__contacts">
+                <a class="tr-footer__contact" href="#"><span class="tr-dot"></span>info@latraccia.it</a>
+              </span>
+              <div class="tr-footer__certs">
+                <span class="tr-footer__certs-label">Certificazioni</span>
+                <span class="tr-footer__certs-list">ISO 9001:2015 · ISO 13485:2016 · ISO/IEC 27001:2022 · UNI PdR 125 · UNI EN ISO 14001:2015 · UNI ISO 37001:2025 · PASS 24000:2022</span>
+                <span class="tr-footer__certs-line"></span>
+                <img class="tr-footer__certs-badges" src="assets/certificazioni.png" alt="IMQ Certified — SI Cert">
+              </div>
+            </footer>
+          </div>
         </div>
       </div>
     </div>
 
     <p class="tr-body demo-note" style="font-size:13px">
+      Sulla metà di marca il testo è tutto bianco pieno, su
+      <code style="font-family:var(--tr-font-mono);font-size:12px">brand/600</code>.
       Il logo del cliente non si ricolora, non si ridisegna e non si mette dentro un riquadro:
-      si appoggia sul paper alla sua altezza nominale (<code style="font-family:var(--tr-font-mono);font-size:12px">--tr-client-logo-h</code>, 40px).
+      sul blu sta solo in negativo, se il cliente ne fornisce la versione; altrimenti lo
+      sostituisce il nome in mono. Sotto i 720px le due metà si impilano.
     </p>
   </section>
 
