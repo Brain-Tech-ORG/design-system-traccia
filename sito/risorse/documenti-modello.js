@@ -26,51 +26,132 @@
 
   /* ---- Note legali del preventivo ----
      Il testo e' quello del modello aziendale «Descrizione Servizi e Note
-     Legali» (agosto 2026), lo stesso allegato alle offerte.
+     Legali» (agosto 2026), lo stesso allegato alle offerte. Le clausole che il
+     modello non ha vengono dalle offerte precedenti e dal contratto di licenza.
+     `aRichiesta`: non nasce nel preventivo, si aggiunge con un tasto.
+     `alPostoDi`: entra e toglie l'altra, che dice la stessa cosa.
+     `tasto`: come si chiama nell'editor, se il titolo non basta.
      E' un testo contrattuale: si cambia solo con chi ne risponde, e si cambia
      qui. Da qui lo prendono l'editor e il modello Word vuoto. */
   var COOP = '“Cooperativa E.D.P. La Traccia”';
   var NOTE_LEGALI = [
-    { titolo: 'Pagamento', testo: [
+    { chiave: 'pagamento', titolo: 'Pagamento', testo: [
       'a) Il pagamento dovrà avvenire sul C/C indicato sulla fattura inviata dalla ' + COOP + ' per la somma complessiva indicata in offerta, non oltre sessanta (60) giorni dalla emissione della relativa fattura.',
       'b) In caso di mancato pagamento o di ritardo di pagamento da parte dell’Utente, è facoltà della ' + COOP + ' risolvere immediatamente il contratto in corso, senza alcun indennizzo per l’Utente, che il semplice avviso tramite lettera raccomandata o PEC.',
       'c) In caso di risoluzione anticipata del contratto per fatti imputabili all’Utente, la ' + COOP + ' avrà diritto al pagamento del canone ancora insoluto sino alla scadenza contrattuale.',
       'd) Qualsiasi controversia fra l’Utente e la ' + COOP + ' non può, in alcun caso, dar luogo a sospensione del pagamento delle altre fatture o della parte non controversa della fattura.',
       'e) Il mancato pagamento totale o parziale alla scadenza pattuita comporta l’applicazione degli interessi di mora ai sensi del D.Lgs. 231/02 e ss.mm.ii., oltre alle eventuali spese di insoluto.'
     ] },
-    { titolo: 'Reclami inerenti alle fatture', testo: [
+    { chiave: 'reclami', titolo: 'Reclami inerenti alle fatture', testo: [
       'a) Eventuali reclami relativi alle fatture emesse dalla ' + COOP + ' devono essere portati a conoscenza della stessa, a mezzo raccomandata o PEC all’indirizzo info@pec.latraccia.it, entro e non oltre dieci giorni dal ricevimento della fattura. In difetto, le fatture si intendono accettate senza alcuna riserva.',
       'b) Nessun reclamo può, in alcun caso, giustificare il ritardo o il mancato pagamento.'
     ] },
-    { titolo: 'Limiti di responsabilità', testo: [
+    { chiave: 'limiti', titolo: 'Limiti di responsabilità', testo: [
       'La manutenzione e l’assistenza non si applicano nei seguenti casi:',
       'a) qualora l’Utente voglia effettuare varianti oppure quando nuove disposizioni di legge rendano necessarie modifiche alla procedura che comportino una sostanziale ristrutturazione della procedura stessa. In tal caso la ' + COOP + ' si riserverà di valutarne l’esecuzione e comunque gli eventuali lavori svolti non sono compresi nel canone;',
       'b) qualora non siano osservate dall’Utente le norme operative previste dalla ' + COOP + ';',
       'c) qualora i programmi oggetto di manutenzione vengano modificati o vengano incorporati in altri programmi dall’Utente o dal suo personale, da cause di forza maggiore o da altre cause imputabili a terzi.'
     ] },
-    { titolo: 'Diritti di proprietà del software', testo: [
-      'L’Utente si impegna a rispettare i diritti di proprietà industriale ed intellettuale inerenti i prodotti hardware e software in uso e le disposizioni previste dalla L. n. 633/41 e dal D.Lgs. n. 518/1992 e ss.mm.ii.'
+    { chiave: 'licenza', titolo: 'Diritti di proprietà del software', testo: [
+      'a) I prodotti software in offerta sono forniti in licenza d’uso. La licenza attribuisce all’Utente un diritto d’uso non esclusivo e non trasferibile. Non trasferisce la titolarità dei diritti di proprietà intellettuale né il codice sorgente, che restano in capo alla ' + COOP + ' e/o ai rispettivi titolari delle componenti di terzi.',
+      'b) Non sono consentiti la copia, salvo che per scopi di sicurezza e salvaguardia dei dati, la rivendita, la sublicenza, la distribuzione a terzi, la rimozione delle indicazioni di titolarità e il reverse engineering, salvo quanto inderogabilmente ammesso dalla legge.',
+      'c) L’Utente si impegna a rispettare i diritti di proprietà industriale ed intellettuale inerenti i prodotti hardware e software in uso e le disposizioni previste dalla L. n. 633/41 e dal D.Lgs. n. 518/1992 e ss.mm.ii.'
     ] },
-    { titolo: 'Acconto', testo: [
+    { chiave: 'sorgenti', aRichiesta: true, titolo: 'Cessione dei sorgenti', testo: [
+      'a) Per il software sviluppato in esecuzione della presente offerta, la ' + COOP + ' consegna all’Utente tutto il codice sorgente, gli script di database, di installazione e di compilazione, le configurazioni di esempio prive di segreti, l’inventario delle dipendenze, la documentazione tecnica e i manuali.',
+      'b) Con il pagamento integrale del corrispettivo, la proprietà e i diritti di utilizzazione economica di tale software passano all’Utente, che potrà utilizzarlo, modificarlo ed evolverlo in autonomia, anche tramite terzi. Fino a quel momento l’Utente può usarlo solo per le prove e il collaudo.',
+      'c) La cessione non comprende i prodotti, i moduli e le librerie che la ' + COOP + ' aveva prima della presente offerta o che sviluppa al di fuori di essa. Se servono al funzionamento del software ceduto, l’Utente li usa in licenza d’uso non esclusiva; il loro elenco è consegnato con i sorgenti.',
+      'd) I componenti open source e di terzi restano soggetti alle rispettive licenze.',
+      'e) Nella quantificazione del prezzo si è tenuto espressamente conto delle citate previsioni.'
+    ] },
+    { chiave: 'acconto', titolo: 'Acconto', testo: [
       'Gli acconti versati dall’Utente sono da considerarsi come anticipo e non costituiscono una caparra. In caso di mancata esecuzione del contratto da parte dell’Utente, la ' + COOP + ' avrà facoltà di trattenere gli acconti versati tranne maggior danno.'
     ] },
-    { titolo: 'Foro competente e legge applicabile', testo: [
+    { chiave: 'foro', titolo: 'Foro competente e legge applicabile', testo: [
       'a) Il contratto tra la ' + COOP + ' e l’Utente, e così tutto quanto non previsto nelle presenti condizioni generali di assistenza e manutenzione software, è regolato dal diritto italiano.',
       'b) Per qualsiasi controversia è competente in via esclusiva il Foro di Matera.'
     ] },
-    { titolo: 'Trattamento dei dati personali', testo: [
+    { chiave: 'privacy', aRichiesta: true, alPostoDi: 'informativa', tasto: 'Dati personali, versione breve', titolo: 'Trattamento dei dati personali', testo: [
       'Eventuali dati personali oggetto della presente offerta contrattuale saranno trattati nel rispetto del Regolamento UE n. 2016/679 e del D.Lgs. n. 101/2018 in materia di trattamento dati personali.'
     ] },
-    { titolo: 'Disdetta anticipata', testo: [
+    { chiave: 'informativa', alPostoDi: 'privacy', titolo: 'Informativa sul trattamento dei dati personali', testo: [
+      'Ai sensi dell’art. 13 del Regolamento UE n. 2016/679 (GDPR), in relazione ai dati personali di cui la ' + COOP + ' entrerà nella disponibilità con la sottoscrizione della presente offerta, si comunica quanto segue.',
+      'a) Titolare e responsabile della protezione dei dati. Titolare del trattamento è la ' + COOP + ' in persona del legale rappresentante pro tempore, PEC info@pec.latraccia.it. Il responsabile della protezione dei dati risponde all’indirizzo dpo@latraccia.it.',
+      'b) Finalità e base giuridica. I dati sono trattati per eseguire il contratto e le misure precontrattuali richieste, e per adempiere agli obblighi di legge, amministrativi, fiscali e contabili. Il trattamento avviene con archivi cartacei e informatici, con modalità strettamente necessarie a tali finalità.',
+      'c) Conferimento. Senza i dati necessari al contratto e agli obblighi di legge il rapporto contrattuale non può perfezionarsi.',
+      'd) Comunicazione. I dati potranno essere comunicati, nei limiti strettamente necessari: a soggetti che possono accedervi per disposizione di legge, di regolamento o di normativa comunitaria; a consulenti, commercialisti, legali e altri soggetti che svolgono compiti ausiliari al rapporto; ai responsabili e agli incaricati del trattamento e della manutenzione dei sistemi; all’autorità giudiziaria o amministrativa.',
+      'e) Conservazione. I dati saranno conservati per la durata del contratto e, successivamente, per il tempo previsto dagli obblighi di legge, fino a un massimo di 10 anni, salvo contenziosi.',
+      'f) Diritti dell’interessato. L’interessato può chiedere al titolare, ai sensi degli artt. da 15 a 22 del GDPR, l’accesso ai propri dati, la rettifica, la cancellazione, la limitazione del trattamento e la portabilità, e può opporsi al trattamento. Può inoltre proporre reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).'
+    ] },
+    { chiave: 'disdetta', alPostoDi: 'rinnovo', titolo: 'Disdetta anticipata', testo: [
       'In caso di contratti pluriennali ovvero senza rinnovo tacito, eventuale disdetta va comunicata almeno 6 mesi prima della scadenza del contratto a mezzo PEC all’indirizzo commerciale@pec.latraccia.it. Eventuali penali per disdetta anticipata sono indicate nell’offerta di fornitura e/o manutenzione.'
+    ] },
+    { chiave: 'rinnovo', aRichiesta: true, alPostoDi: 'disdetta', titolo: 'Rinnovo tacito e disdetta', testo: [
+      'Il contratto si intende tacitamente rinnovato di anno in anno, salvo disdetta scritta di una delle parti almeno tre mesi prima della scadenza, a mezzo PEC; per la ' + COOP + ' l’indirizzo è commerciale@pec.latraccia.it.'
+    ] },
+    { chiave: 'riservatezza', titolo: 'Riservatezza', testo: [
+      'a) Le parti si impegnano alla riservatezza sulle informazioni tecniche, organizzative e cliniche non pubbliche conosciute nell’esecuzione del rapporto.',
+      'b) La ' + COOP + ' informa i propri dipendenti e collaboratori del carattere riservato di tali informazioni e vigila affinché non siano divulgate e/o utilizzate per fini diversi da quelli della fornitura del servizio.'
+    ] },
+    { chiave: 'prerequisiti', aRichiesta: true, titolo: 'Prerequisiti a carico dell’Utente', testo: [
+      'a) L’Utente mette a disposizione gli ambienti di test e di produzione, gli accessi, i dati iniziali e i referenti tecnici necessari. Restano a suo carico gli sviluppi sui propri sistemi e i relativi costi dei suoi fornitori.',
+      'b) La mancata disponibilità dei prerequisiti sospende i termini di consegna.',
+      'c) Restano in capo all’Utente la disponibilità e la sicurezza dell’infrastruttura, del sistema operativo, del database, della rete e delle copie di backup, salvo specifici servizi affidati alla ' + COOP + '.'
+    ] },
+    { chiave: 'collaudo', aRichiesta: true, titolo: 'Collaudo', testo: [
+      'a) Il collaudo si svolge sui casi di prova concordati tra le parti e si conclude con un verbale. Sono comprese le correzioni e la ripetizione delle prove sui difetti imputabili alla fornitura.',
+      'b) L’indisponibilità di sistemi di terzi o dell’infrastruttura dell’Utente non impedisce il collaudo positivo delle componenti che non ne dipendono.'
+    ] },
+    { chiave: 'garanzia', aRichiesta: true, titolo: 'Garanzia', testo: [
+      'a) La garanzia correttiva è compresa per …… mesi dal collaudo o, se non previsto, dalla messa in esercizio, e riguarda i malfunzionamenti riproducibili imputabili a quanto fornito.',
+      'b) Sono esclusi anomalie o danni derivanti da modifiche non autorizzate, uso difforme dalla documentazione, malfunzionamenti di sistemi di terzi, indisponibilità o alterazioni dell’infrastruttura, eventi esterni o inosservanza dei prerequisiti tecnici.',
+      'c) Adeguamenti normativi e nuove funzionalità non sono compresi, salvo separato ordine. Al termine della garanzia, manutenzione e assistenza sono oggetto di separata offerta.'
+    ] },
+    { chiave: 'livelli', aRichiesta: true, titolo: 'Livelli di servizio', testo: [
+      'a) I termini decorrono dalla ricezione del ticket negli orari di servizio; per i ticket ricevuti fuori orario, dalla prima apertura successiva:',
+      '- malfunzionamento bloccante, senza alternativa: presa in carico entro ……, risoluzione entro ……;',
+      '- malfunzionamento rilevante, con alternativa: presa in carico entro ……, risoluzione entro ……;',
+      '- difetto circoscritto: presa in carico entro ……, risoluzione entro …….',
+      'b) I termini riguardano i malfunzionamenti della fornitura. Le attese documentate di accessi, dati o interventi di terzi sospendono il conteggio per il tempo di effettivo impedimento.'
+    ] },
+    { chiave: 'forza', aRichiesta: true, titolo: 'Forza maggiore', testo: [
+      'La ' + COOP + ' non risponde di interruzioni o perdita di funzionalità causate da infrastrutture, servizi o applicazioni di terzi, interventi non autorizzati, uso improprio, indisponibilità di rete o eventi di forza maggiore. Restano ferme le responsabilità che non possono essere escluse o limitate per legge, inclusi i casi di dolo o colpa grave.'
+    ] },
+    { chiave: 'recupero', aRichiesta: true, titolo: 'Recupero dei dati', testo: [
+      'I dati da importare sono messi a disposizione dall’Utente in formato elettronico debitamente documentato. Non sono comprese la bonifica di dati incompleti, duplicati o incoerenti, l’interpretazione della base dati di origine e l’inserimento da materiale cartaceo, che saranno oggetto di stima separata.'
+    ] },
+    { chiave: 'dati', aRichiesta: true, titolo: 'Proprietà e restituzione dei dati', testo: [
+      'a) I dati e i documenti gestiti tramite il software restano nella piena titolarità e disponibilità dell’Utente, che al termine del contratto ne riceve copia completa in formati aperti.',
+      'b) Se installazione, migrazione o assistenza richiedono l’accesso a dati personali, le parti ne disciplinano preventivamente ruoli, istruzioni e misure, incluso, ove necessario, l’atto di nomina a responsabile del trattamento ai sensi dell’art. 28 del GDPR.'
+    ] },
+    { chiave: 'istat', aRichiesta: true, titolo: 'Adeguamento ISTAT', testo: [
+      'A ogni rinnovo o nuova annualità il canone è aggiornato in base alla variazione annua dell’indice ISTAT FOI al netto dei tabacchi, riferita al mese di …….'
+    ] },
+    { chiave: 'variazioni', aRichiesta: true, titolo: 'Efficacia dell’offerta e variazioni', testo: [
+      'a) L’offerta diviene efficace con l’accettazione dell’Utente o con il suo ordine o atto di affidamento.',
+      'b) Variazioni del perimetro, integrazioni, personalizzazioni ulteriori o servizi aggiuntivi richiedono preventiva stima e approvazione scritta.'
     ] }
+  ];
+  /* Le esclusioni stanno fra le condizioni, perche' cambiano a ogni offerta:
+     queste sono quelle che valgono quasi sempre. */
+  var ESCLUSIONI = [
+    'Si intendono escluse dalla presente proposta, se non esplicitamente indicate:',
+    '- fornitura e/o configurazione di hardware e/o software necessari all’attivazione del sistema, quali infrastruttura di rete, server, client, software applicativo di terze parti;',
+    '- tutto quanto non specificato nell’offerta economica.'
+  ].join('\n');
+  /* Di chi e' il software dell'offerta, e quali clausole lo dicono. */
+  var PROPRIETA = [
+    { valore: 'licenza', clausole: ['licenza'], nome: 'Prodotto in licenza d’uso', nota: 'Il cliente usa il prodotto, i sorgenti restano a La Traccia.' },
+    { valore: 'sorgenti', clausole: ['sorgenti'], nome: 'Cessione dei sorgenti', nota: 'Il software sviluppato per il cliente passa al cliente, con i sorgenti.' },
+    { valore: 'entrambe', clausole: ['licenza', 'sorgenti'], nome: 'Licenza e cessione dei sorgenti', nota: 'Un prodotto in licenza, più parti sviluppate e cedute al cliente.' },
+    { valore: 'nessuna', clausole: [], nome: 'Solo servizi', nota: 'L’offerta non fornisce software: nessuna clausola sulla proprietà.' }
   ];
   /* ---- Descrizione dei servizi ----
      La prima parte dello stesso modello aziendale. Il repository e il sito sono
      pubblici: le tariffe giornaliere non si scrivono qui, si compilano sul
      singolo preventivo. DA_COMPILARE segna il punto, e l'editor avvisa finche'
      ne resta uno. */
-  var DA_COMPILARE = '€ ……';
+  var PUNTINI = '……', DA_COMPILARE = '€ ' + PUNTINI;
   var SERVIZI = [
     { titolo: 'Hot line telefonica', testo: [
       'Con la hot line l’Utente potrà segnalare malfunzionamenti, richiedere chiarimenti sugli applicativi o richiedere assistenza sul loro utilizzo. Effettuata a seguito di richiesta da parte dell’Utente, sarà evasa in tempo reale: il servizio sarà disponibile tutti i giorni dal lunedì al venerdì nelle ore 9.00/18.00.'
@@ -108,7 +189,54 @@
   ];
   /* Una copia ogni volta: l'editor la modifica sul singolo preventivo. */
   function copia(testi) { return testi.map(function (c) { return { titolo: c.titolo, testo: c.testo.join('\n') }; }); }
-  var STANDARD = { noteLegali: function () { return copia(NOTE_LEGALI); }, descrizioneServizi: function () { return copia(SERVIZI); } };
+
+  /* ---- Clausole sul foglio ----
+     Ogni clausola del catalogo porta la sua chiave anche nel preventivo: cosi'
+     si sa quali ci sono gia', qualunque titolo o testo abbiano preso. */
+  var CHIAVI = NOTE_LEGALI.map(function (c) { return c.chiave; });
+  function clausola(k) { var c = NOTE_LEGALI[CHIAVI.indexOf(k)]; return { chiave: k, titolo: c.titolo, testo: c.testo.join('\n') }; }
+  function haClausola(note, k) { return note.some(function (c) { return c.chiave === k; }); }
+  function senzaClausole(note, chiavi) { return note.filter(function (c) { return chiavi.indexOf(c.chiave) < 0; }); }
+  /* Entra al suo posto nell'ordine del catalogo, non in fondo. */
+  function conClausola(note, k) {
+    if (haClausola(note, k)) { return note; }
+    var qui = CHIAVI.indexOf(k), i = 0, voce = NOTE_LEGALI[qui];
+    note = senzaClausole(note, voce.alPostoDi ? [voce.alPostoDi] : []);
+    note.forEach(function (c, n) { var x = CHIAVI.indexOf(c.chiave); if (x >= 0 && x < qui) { i = n + 1; } });
+    return note.slice(0, i).concat([clausola(k)], note.slice(i));
+  }
+  /* Di chi e' il software: lo dicono le clausole presenti, non un campo a
+     parte che potrebbe contraddirle. */
+  function proprieta(note) {
+    return PROPRIETA.filter(function (p) {
+      return ['licenza', 'sorgenti'].every(function (k) { return haClausola(note, k) === (p.clausole.indexOf(k) >= 0); });
+    })[0].valore;
+  }
+  function conProprieta(note, valore) {
+    var p = PROPRIETA.filter(function (x) { return x.valore === valore; })[0];
+    return p.clausole.reduce(conClausola, senzaClausole(note, ['licenza', 'sorgenti'].filter(function (k) { return p.clausole.indexOf(k) < 0; })));
+  }
+  /* Un preventivo salvato prima che le clausole avessero la chiave: la si
+     riconosce dal titolo. */
+  function conChiavi(note) {
+    note.forEach(function (c) {
+      if (c.chiave && CHIAVI.indexOf(c.chiave) >= 0) { return; }
+      c.chiave = (NOTE_LEGALI.filter(function (x) { return x.titolo === c.titolo; })[0] || { chiave: '' }).chiave;
+    });
+    return note;
+  }
+  var STANDARD = {
+    /* Rimettere il testo standard non cambia le scelte: restano di chi e' il
+       software e le clausole aggiunte dal catalogo. */
+    noteLegali: function (attuali) {
+      var base = CHIAVI.filter(function (k, i) { return !NOTE_LEGALI[i].aRichiesta; });
+      var note = base.reduce(conClausola, []);
+      if (!attuali) { return note; }
+      note = CHIAVI.filter(function (k) { return haClausola(attuali, k); }).reduce(conClausola, note);
+      return conProprieta(note, proprieta(attuali));
+    },
+    descrizioneServizi: function () { return copia(SERVIZI); }
+  };
 
   /* ---- Tipi di documento ----
      I codici modello sono quelli gia' in uso nelle copertine d'esempio
@@ -273,7 +401,7 @@
       doc.validita = '30';
       doc.voci = [voceVuota()];
       doc.condizioni = ['Tempi di consegna', 'Modalità di pagamento', 'Assistenza e garanzia', 'Esclusioni']
-        .map(function (x) { return { titolo: x, testo: '' }; });
+        .map(function (x) { return { titolo: x, testo: x === 'Esclusioni' ? ESCLUSIONI : '' }; });
       doc.legali = true;
       doc.noteLegali = STANDARD.noteLegali();
       doc.servizi = true;
@@ -376,7 +504,7 @@
          foglio, cosi' non resta indietro quando se ne toglie una. */
       v.approvazione = v.accettazione && v.haNoteLegali;
       v.approvazioneTesto = v.approvazione ? 'Il cliente dichiara di approvare espressamente, ai sensi degli artt. 1341 e 1342 del c.c., tutte le clausole, pattuizioni e condizioni ' +
-        (v.noteLegali.length > 1 ? 'degli artt. ' : 'dell’art. ') + v.noteLegali.map(function (x) { return x.n; }).join(', ') + ' del capitolo «Note legali» inserite nel presente contratto.' : '';
+        (v.noteLegali.length > 1 ? 'degli artt. ' : 'dell’art. ') + v.noteLegali.map(function (x) { return x.n + (x.titolo ? ' (' + x.titolo + ')' : ''); }).join(', ') + ' del capitolo «Note legali» inserite nel presente contratto.' : '';
     }
     if (doc.tipo === 'documento') {
       v.classificazione = doc.classificazione || '';
@@ -701,7 +829,8 @@
     EMITTENTE: EMITTENTE, TIPI: TIPI, STATI: STATI, ALIQUOTE: ALIQUOTE,
     leggiNumero: leggiNumero, numero: numero, euro: euro, data: data, dataEstesa: dataEstesa, oggi: oggi,
     importoRiga: importoRiga, totali: totali, scadenza: scadenza, statoEffettivo: statoEffettivo,
-    nuovo: nuovo, STANDARD: STANDARD, DA_COMPILARE: DA_COMPILARE, voceVuota: voceVuota, prossimo: prossimo, id: id,
+    nuovo: nuovo, STANDARD: STANDARD, PUNTINI: PUNTINI, NOTE_LEGALI: NOTE_LEGALI, PROPRIETA: PROPRIETA,
+    proprieta: proprieta, conProprieta: conProprieta, conClausola: conClausola, conChiavi: conChiavi, voceVuota: voceVuota, prossimo: prossimo, id: id,
     vista: vista, pezzi: pezzi, impagina: impagina, nomeFile: nomeFile, escape: h
   };
 });

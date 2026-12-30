@@ -41,6 +41,7 @@ niente gradienti, niente emoji, molto bianco.
 │   ├── carta-intestata.dotx      Carta intestata Word: il modello da usare
 │   ├── carta-intestata.docx      Lo stesso file, apribile come documento
 │   ├── preventivo.dotx .docx     Preventivo: copertina, voci, totali, condizioni, servizi, note legali, firme
+│   ├── preventivo-sorgenti.*     Lo stesso, con la cessione dei sorgenti al posto della licenza
 │   ├── documento-protocollato.*  Relazioni e progetti: copertina e sezioni numerate
 │   ├── verbale-riunione.*        Verbale: partecipanti, decisioni, attivita' concordate
 │   ├── computo-economico.xlsx    Computo con formule: sconto, importo, IVA per aliquota
@@ -2429,7 +2430,17 @@ volte: per accettazione e per approvare le clausole ai sensi degli artt. 1341 e 
 solo, `SERVIZI` e `NOTE_LEGALI` in [`sito/risorse/documenti-modello.js`](sito/risorse/documenti-modello.js):
 da li' lo prendono l'editor e il modello Word. E' un testo contrattuale: lo cambia chi ne
 risponde, non chi impagina. Un preventivo gia' inviato quando le note non c'erano resta
-com'era. Le tariffe giornaliere non stanno nel testo standard, perche' questo repository e'
+com'era.
+
+**Di chi e' il software si sceglie.** Le offerte sono di due tipi: un prodotto in licenza d'uso,
+che tiene i sorgenti in azienda, o software sviluppato per il cliente, che i sorgenti li
+riceve. Nell'editor il campo «Proprieta' del software» cambia la clausola; in `office/` ci
+sono due file, `preventivo` e `preventivo-sorgenti`. La scelta non e' un dato a parte: la
+dicono le clausole presenti, e quindi non puo' contraddirle. `NOTE_LEGALI` e' un catalogo:
+le voci con `aRichiesta` non nascono nel preventivo e si aggiungono con un tasto, quelle con
+`alPostoDi` ne sostituiscono un'altra. Nel testo i puntini `……` segnano un valore da scrivere.
+
+Le tariffe giornaliere non stanno nel testo standard, perche' questo repository e'
 pubblico: si scrivono sul singolo preventivo, e l'editor avvisa finche' mancano.
 
 ### Stampa

@@ -18,6 +18,7 @@ node esporta.js
 
 # La lettera vuota esiste gia': e' la carta intestata.
 python3 "$POST" build/preventivo.vuoto.docx ../preventivo.docx ../preventivo.dotx
+python3 "$POST" build/preventivo-sorgenti.vuoto.docx ../preventivo-sorgenti.docx ../preventivo-sorgenti.dotx
 python3 "$POST" build/documento.vuoto.docx ../documento-protocollato.docx ../documento-protocollato.dotx
 python3 "$POST" build/verbale.vuoto.docx ../verbale-riunione.docx ../verbale-riunione.dotx
 echo "scritti i modelli in office/"

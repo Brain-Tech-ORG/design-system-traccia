@@ -394,6 +394,8 @@ html { scroll-padding-top: var(--tr-space-6); }
 .parte__corpo .tr-field__assist:has(p:not(:empty)) { padding-bottom: var(--tr-space-4); }
 .fila { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 0 var(--tr-space-3); }
 .parte__nota { margin: 0 0 var(--tr-space-4); font-size: 14px; line-height: 1.5; color: var(--tr-ink-400); }
+.clausole { display: flex; flex-wrap: wrap; gap: var(--tr-space-1) var(--tr-space-5); margin-bottom: var(--tr-space-6); }
+#e-scelte .parte__nota { margin-bottom: var(--tr-space-2); }
 .tr-switch-row + .parte__nota { margin-top: var(--tr-space-3); }
 .scheda { margin-bottom: var(--tr-space-4); padding: 0 0 var(--tr-space-1) var(--tr-space-4); border-left: var(--tr-rule-medium) solid var(--tr-border-soft-2); }
 .scheda:focus-within { border-left-color: var(--tr-brand-500); }

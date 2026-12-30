@@ -64,16 +64,19 @@ const base = (tipo, extra) => {
   return d;
 };
 const DATA = "GG/MM/AAAA";
+const offerta = {
+  voci: [1, 2, 3].map(() => ({ descrizione: "Descrizione della voce", dettaglio: "Che cosa comprende, in una riga.", um: "a corpo", quantita: "1", prezzo: "0", iva: "22" })),
+  condizioni: [
+    { titolo: "Tempi di consegna", testo: "Decorrenza e durata delle attività." },
+    { titolo: "Modalità di pagamento", testo: "Scadenze, coordinate e riferimenti dell’ordine." },
+    { titolo: "Assistenza e garanzia", testo: "Che cosa è compreso e per quanto tempo." },
+    D.nuovo("preventivo", []).condizioni.find((c) => c.titolo === "Esclusioni"),
+  ],
+};
 const vuoti = {
-  preventivo: [base("preventivo", {
-    voci: [1, 2, 3].map(() => ({ descrizione: "Descrizione della voce", dettaglio: "Che cosa comprende, in una riga.", um: "a corpo", quantita: "1", prezzo: "0", iva: "22" })),
-    condizioni: [
-      { titolo: "Tempi di consegna", testo: "Decorrenza e durata delle attività." },
-      { titolo: "Modalità di pagamento", testo: "Scadenze, coordinate e riferimenti dell’ordine." },
-      { titolo: "Assistenza e garanzia", testo: "Che cosa è compreso e per quanto tempo." },
-      { titolo: "Esclusioni", testo: "Che cosa non è compreso nell’offerta." },
-    ],
-  }), "Preventivo La Traccia"],
+  preventivo: [base("preventivo", offerta), "Preventivo La Traccia"],
+  // Stesso scheletro, altra clausola: il software sviluppato passa al cliente.
+  "preventivo-sorgenti": [base("preventivo", { ...offerta, noteLegali: D.conProprieta(D.STANDARD.noteLegali(), "sorgenti") }), "Preventivo con cessione dei sorgenti La Traccia"],
   documento: [base("documento", {
     riferimenti: [{ etichetta: "Richiesta dell’ente", valore: "n. … del …" }, { etichetta: "Contratto o CIG", valore: "…" }],
     sezioni: [

@@ -14,7 +14,7 @@
      si riscrive sulla forma attesa: solo i campi conosciuti, solo testo. */
   function testo(x) { return typeof x === 'string' ? x : typeof x === 'number' ? String(x) : ''; }
   var RIGHE = {
-    firme: ['ruolo', 'nome', 'funzione'], condizioni: ['titolo', 'testo'], noteLegali: ['titolo', 'testo'], descrizioneServizi: ['titolo', 'testo'], sezioni: ['titolo', 'testo'],
+    firme: ['ruolo', 'nome', 'funzione'], condizioni: ['titolo', 'testo'], noteLegali: ['chiave', 'titolo', 'testo'], descrizioneServizi: ['titolo', 'testo'], sezioni: ['titolo', 'testo'],
     voci: ['descrizione', 'dettaglio', 'um', 'quantita', 'prezzo', 'sconto', 'iva'],
     riferimenti: ['etichetta', 'valore'], partecipanti: ['nome', 'ente'], azioni: ['attivita', 'responsabile', 'scadenza']
   };
@@ -40,6 +40,7 @@
     if (x.tipo === 'preventivo' && out.stato !== 'bozza') {
       ['legali', 'servizi'].forEach(function (k) { if (x[k] === undefined) { out[k] = false; } });
     }
+    if (out.noteLegali) { T.conChiavi(out.noteLegali); }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(out.data)) { out.data = ''; }
     (out.voci || []).forEach(function (v) { if (!T.ALIQUOTE.some(function (a) { return a.valore === v.iva; })) { v.iva = '22'; } });
     out.modificato = typeof x.modificato === 'number' && isFinite(x.modificato) ? x.modificato : 0;
