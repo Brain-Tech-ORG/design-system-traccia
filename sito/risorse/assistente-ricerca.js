@@ -2,7 +2,7 @@
    LA TRACCIA — Assistente: la ricerca nelle conoscenze
    Da una domanda scritta come si parla alle sezioni del sito che rispondono.
    Lo stesso file gira nel browser, dove basta da solo, e nel servizio, dove
-   sceglie i passi da dare a Claude: tools/sito/build.mjs lo copia la'.
+   sceglie i passi da dare all'AI: tools/sito/build.mjs lo copia la'.
 
    Una sezione: { p: pagina, t: titolo, u: indirizzo, x: [testi], c: [codici] }
    ========================================================================== */

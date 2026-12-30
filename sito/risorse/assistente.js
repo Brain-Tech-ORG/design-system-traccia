@@ -1,7 +1,7 @@
 /* ==========================================================================
    LA TRACCIA — Assistente: il pannello
    Due motori, la stessa finestra. Con un servizio configurato (data-assistente
-   sul body, da tools/sito/pagine.mjs) risponde Claude, che legge le sezioni
+   sul body, da tools/sito/pagine.mjs) risponde l'AI, che legge le sezioni
    scelte dal servizio. Senza, o se il servizio non risponde, risponde la ricerca
    di assistente-ricerca.js: estratti delle pagine, senza rete e senza AI, e il
    pannello lo dice.
@@ -142,7 +142,7 @@
     function esci(esito) { if (chiuso) { return; } chiuso = true; clearTimeout(tempo); fine(esito); }
     function aspetta() { clearTimeout(tempo); tempo = setTimeout(function () { esci('errore'); ferma.abort(); }, 45000); }
     aspetta();
-    fetch(servizio, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ domanda: domanda, storia: storia, qui: qui }), signal: ferma.signal })
+    fetch(servizio, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + D.body.getAttribute('data-chiave-pubblica') }, body: JSON.stringify({ domanda: domanda, storia: storia, qui: qui }), signal: ferma.signal })
       .then(function (r) {
         if (!r.ok) { esci(r.status === 429 ? 'attesa' : 'errore'); return null; }
         var lettore = r.body.getReader(), dec = new TextDecoder(), coda = '';
@@ -293,7 +293,7 @@
     campo = scatola.appendChild(el('textarea')); campo.id = 'assistente-testo'; campo.rows = 1; campo.maxLength = 1000; campo.placeholder = 'Che cosa cerchi?'; campo.setAttribute('aria-label', 'La tua domanda'); campo.setAttribute('aria-describedby', 'assistente-avviso');
     invia = scatola.appendChild(el('button', 'tr-btn tr-btn--icon')); invia.type = 'submit'; stato(false);
     var avviso = modulo.appendChild(el('p', 'assistente__avviso', servizio
-      ? 'Risponde un\'AI (Claude, di Anthropic) e può sbagliare: fa fede la pagina. Non scrivere dati di clienti o di pazienti.'
+      ? 'Risponde un\'AI (OpenAI) e può sbagliare: fa fede la pagina. Non scrivere dati di clienti o di pazienti.'
       : 'Risposte cercate nelle pagine del sito, senza AI. La domanda resta in questo browser.'));
     avviso.id = 'assistente-avviso';
     modulo.onsubmit = function (e) { e.preventDefault(); if (occupato) { occupato(); } else { chiedi(campo.value); } };

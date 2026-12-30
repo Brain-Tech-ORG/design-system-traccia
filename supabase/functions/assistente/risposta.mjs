@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LA TRACCIA — Assistente: la risposta di Claude, fondata sulle pagine del sito
+   LA TRACCIA — Assistente: la risposta dell'AI, fondata sulle pagine del sito
    Da Request a Response, con i soli oggetti del web: gira in Supabase (Deno) e
    si prova in Node con un client finto (tools/assistente/prova.mjs).
 
@@ -12,13 +12,11 @@
      {"fine":"ok"}   oppure "troncata", "rifiuto", "errore"
    ========================================================================== */
 import "./ricerca.js";
-import { CONOSCENZE, PAGINE } from "./conoscenze.mjs";
 
 const LIMITI = { corpo: 40000, domanda: 1000, battuta: 4000, battute: 6, sezioni: 9, sezione: 3500, codice: 1600, contesto: 18000 };
-const ricerca = globalThis.TrRicerca.crea(CONOSCENZE);
 
-/* Fisse, uguali per tutti: e' la parte che la cache tiene. */
-export const ISTRUZIONI = `Sei l'assistente del sito del design system de La Traccia, una software house che lavora per pubblica amministrazione, sanità e imprese. Ti scrivono colleghi di ogni ruolo: chi sviluppa, chi prepara un preventivo, chi cerca il logo. Li aiuti a trovare quello che cercano, li porti alla pagina giusta e spieghi come si usa.
+/* Uguali per tutti, e in testa alla richiesta: e' la parte che la cache tiene. */
+export const istruzioni = (pagine) => `Sei l'assistente del sito del design system de La Traccia, una software house che lavora per pubblica amministrazione, sanità e imprese. Ti scrivono colleghi di ogni ruolo: chi sviluppa, chi prepara un preventivo, chi cerca il logo. Li aiuti a trovare quello che cercano, li porti alla pagina giusta e spieghi come si usa.
 
 Insieme alla domanda ricevi alcune sezioni del sito, scelte da una ricerca. Rispondi con quelle:
 - Regole, valori, classi, token, codici e file si prendono dalle sezioni, senza inventarne. Se le sezioni non rispondono, dillo in una frase e indica dalla mappa la pagina più vicina.
@@ -33,11 +31,11 @@ Come rispondi:
 - Formattazione ammessa: paragrafi, elenchi, **grassetto**, \`codice\`, blocchi di codice con i tre apici inversi e il linguaggio. Niente titoli, niente tabelle.
 
 Mappa del sito:
-${PAGINE.map(([g, n, u, l]) => `- ${g}, ${n} (${u}): ${l}`).join("\n")}`;
+${pagine.map(([g, n, u, l]) => `- ${g}, ${n} (${u}): ${l}`).join("\n")}`;
 
 /* Le sezioni che rispondono, in testo. Per «e in errore?» la domanda da sola non
    basta: si cerca anche insieme a quella di prima. */
-export function contesto(domanda, prima, qui) {
+export function contesto(ricerca, domanda, prima, qui) {
   const viste = new Set(), pezzi = [];
   let resto = LIMITI.contesto;
   const trovate = [...ricerca.trova(domanda, 6, qui), ...(prima ? ricerca.trova(`${prima} ${domanda}`, 6, qui) : ricerca.trova(domanda, LIMITI.sezioni, qui))];
@@ -72,7 +70,7 @@ export function leggi(dati) {
 }
 
 /* Un freno, non una serratura: la memoria e' di una sola istanza e l'indirizzo
-   si puo' falsificare. Il tetto vero e' il limite di spesa nella Console. */
+   si puo' falsificare. Il tetto vero e' il limite di spesa del progetto OpenAI. */
 export function freno({ perMinuto = 8, alGiorno = 500, ora = Date.now } = {}) {
   const recenti = new Map();
   let giorno = 0, oggi = 0;
@@ -87,7 +85,23 @@ export function freno({ perMinuto = 8, alGiorno = 500, ora = Date.now } = {}) {
   };
 }
 
-export function crea({ client, modello, origini, passa = freno(), registra = console.error }) {
+/* Le conoscenze si leggono dal sito pubblicato: chi aggiorna una regola non deve
+   ricaricare il servizio. Si rileggono ogni ora; se il sito non risponde
+   valgono quelle di prima. */
+export function sapere(prendi, ora = Date.now) {
+  let ultimo = null, quando = 0;
+  return async () => {
+    if (ultimo && ora() - quando < 36e5) return ultimo;
+    try {
+      const { pagine, conoscenze } = await prendi();
+      ultimo = { istruzioni: istruzioni(pagine), ricerca: globalThis.TrRicerca.crea(conoscenze) };
+      quando = ora();
+    } catch (e) { if (!ultimo) throw e; }
+    return ultimo;
+  };
+}
+
+export function crea({ client, modello, origini, sa, passa = freno(), registra = console.error }) {
   return async function rispondi(richiesta) {
     const origine = richiesta.headers.get("origin") ?? "", ammessa = origini.includes(origine);
     const testate = { "cache-control": "no-store", vary: "Origin", ...(ammessa && { "access-control-allow-origin": origine }) };
@@ -95,7 +109,7 @@ export function crea({ client, modello, origini, passa = freno(), registra = con
 
     if (!ammessa) return nega(403, "origine");
     if (richiesta.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: { ...testate, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } });
+      return new Response(null, { status: 204, headers: { ...testate, "access-control-allow-methods": "POST", "access-control-allow-headers": "authorization, content-type", "access-control-max-age": "86400" } });
     }
     if (richiesta.method !== "POST") return nega(405, "metodo");
 
@@ -106,41 +120,49 @@ export function crea({ client, modello, origini, passa = freno(), registra = con
       dati = leggi(JSON.parse(corpo));
     } catch { return nega(400, "formato"); }
     if (!dati.domanda) return nega(400, "domanda");
-    if (!client || !modello) { registra("assistente: manca la chiave o il modello"); return nega(503, "configurazione"); }
+    if (!client || !modello) { registra("assistente: manca la chiave"); return nega(503, "configurazione"); }
     if (!passa((richiesta.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "?")) return nega(429, "attesa");
 
     const prima = dati.storia.filter((b) => b.role === "user").at(-1)?.content;
-    const flusso = client.beta.messages.stream({
-      model: modello,
-      max_tokens: 6000,
-      output_config: { effort: "low" },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      system: [{ type: "text", text: ISTRUZIONI, cache_control: { type: "ephemeral" } }],
-      messages: [...dati.storia, {
-        role: "user",
-        content: `<sezioni>\n${contesto(dati.domanda, prima, dati.qui)}\n</sezioni>\n${dati.qui ? `<pagina_aperta>${dati.qui}</pagina_aperta>\n` : ""}<domanda>\n${dati.domanda}\n</domanda>`,
-      }],
-    });
+    let noto;
+    try { noto = await sa(); } catch { registra("assistente: conoscenze non lette"); return nega(503, "conoscenze"); }
+    const ferma = new AbortController();
 
     const enc = new TextEncoder();
     const corpo = new ReadableStream({
       async start(uscita) {
         const manda = (o) => { try { uscita.enqueue(enc.encode(JSON.stringify(o) + "\n")); } catch { /* chi leggeva se n'e' andato */ } };
+        let fine = "errore", rifiuto = false;
         try {
+          const flusso = await client.responses.create({
+            model: modello,
+            stream: true,
+            store: false,
+            max_output_tokens: 6000,
+            reasoning: { effort: "low" },
+            instructions: noto.istruzioni,
+            input: [...dati.storia, {
+              role: "user",
+              content: `<sezioni>\n${contesto(noto.ricerca, dati.domanda, prima, dati.qui)}\n</sezioni>\n${dati.qui ? `<pagina_aperta>${dati.qui}</pagina_aperta>\n` : ""}<domanda>\n${dati.domanda}\n</domanda>`,
+            }],
+          }, { signal: ferma.signal });
           for await (const e of flusso) {
-            if (e.type === "content_block_delta" && e.delta.type === "text_delta") manda({ testo: e.delta.text });
+            if (e.type === "response.output_text.delta") manda({ testo: e.delta });
+            else if (e.type === "response.refusal.delta") rifiuto = true;
+            else if (e.type === "response.completed") fine = rifiuto ? "rifiuto" : "ok";
+            else if (e.type === "response.incomplete") fine = e.response.incomplete_details?.reason === "content_filter" ? "rifiuto" : "troncata";
+            else if (e.type === "response.failed") registra("assistente:", e.response.error?.code ?? "risposta fallita");
+            else if (e.type === "error") registra("assistente:", e.code ?? "errore nel flusso");
           }
-          const { stop_reason } = await flusso.finalMessage();
-          manda({ fine: stop_reason === "refusal" ? "rifiuto" : stop_reason === "max_tokens" ? "troncata" : "ok" });
         } catch (e) {
-          // nel registro lo stato e il tipo, mai la domanda
-          registra("assistente:", e?.status ?? "", e?.name ?? "errore");
-          manda({ fine: "errore" });
+          // nel registro lo stato e il codice, mai la domanda
+          if (!ferma.signal.aborted) registra("assistente:", e?.status ?? "", e?.code ?? e?.name ?? "errore");
+          fine = "errore";
         }
+        manda({ fine });
         try { uscita.close(); } catch { /* gia' chiusa */ }
       },
-      cancel() { flusso.abort(); },
+      cancel() { ferma.abort(); },
     });
     return new Response(corpo, { headers: { ...testate, "content-type": "application/x-ndjson; charset=utf-8", "x-accel-buffering": "no" } });
   };

@@ -57,7 +57,7 @@ niente gradienti, niente emoji, molto bianco.
 │   ├── assistente/prova.mjs      Le prove dell'assistente: ricerca e servizio, senza rete
 │   ├── conchiglia.py             Generatore della conchiglia: scrive assets/conchiglia*.svg
 │   └── wordmark/wordmark.py      TRACCIA e i nomi dei prodotti in tracciati: SVG e maschere CSS
-├── supabase/functions/assistente/  Il servizio dell'assistente: la domanda, le sezioni, Claude
+├── supabase/functions/assistente/  Il servizio dell'assistente: la domanda, le sezioni, OpenAI
 ├── print/
 │   └── stand-sin-2026/           Grafiche di stand (SIN 2026): sorgenti in scala 1:10, generatore, PDF CMYK in out/
 └── index.html                    Pagina iniziale del sito (generata)
@@ -102,11 +102,11 @@ protocollo: va verificato.
 Risponde a domande scritte come si parla («come faccio un preventivo?», «che blu uso per il testo
 piccolo?») e porta alla pagina, che resta accanto alla risposta. Ha due motori:
 
-| | Ricerca del sito | Claude |
+| | Ricerca del sito | AI |
 |---|---|---|
 | Quando | Sempre: e' quello di partenza, e la riserva se il servizio non risponde | Se in `tools/sito/pagine.mjs` c'e' l'indirizzo del servizio |
 | Che cosa da' | Estratti delle regole, il codice d'esempio, i collegamenti | Una spiegazione scritta per quella domanda, dalle stesse sezioni |
-| Rete | Nessuna: la domanda non esce dal browser | La domanda va al servizio e da li' ad Anthropic |
+| Rete | Nessuna: la domanda non esce dal browser | La domanda va al servizio e da li' a OpenAI |
 
 Il pannello dice sempre quale dei due sta rispondendo. **Le conoscenze sono le pagine del sito**,
 estratte dal generatore: chi cambia una regola e rigenera ha gia' aggiornato l'assistente. Di suo
@@ -116,19 +116,22 @@ c'e' solo `GUIDE`, in `pagine.mjs`: come si usa il sito, che le pagine non scriv
 `supabase/functions/assistente`. Per accenderlo:
 
 ```bash
-supabase link --project-ref <progetto>
-supabase secrets set ANTHROPIC_API_KEY=<chiave> ASSISTENTE_MODELLO=<modello>
+supabase link --project-ref tuhalftcjexevlaweiea   # design-system-traccia
 supabase functions deploy assistente
 ```
 
-poi si scrive `https://<progetto>.supabase.co/functions/v1/assistente` in `ASSISTENTE.servizio`, si
-rigenera e si pubblica. `ASSISTENTE_ORIGINI` elenca i siti che possono chiamarlo; senza, solo
+poi si inserisce la chiave di OpenAI nel pannello di Supabase (Edge Functions, Secrets, nome
+`OPENAI_API_KEY`), si scrivono in `ASSISTENTE` l'indirizzo del servizio,
+`https://tuhalftcjexevlaweiea.supabase.co/functions/v1/assistente`, e la chiave pubblica «anon» del
+progetto, si rigenera e si pubblica. Il servizio legge le conoscenze dal sito pubblicato, una volta
+all'ora: si ricarica solo se cambia il suo codice. `ASSISTENTE_MODELLO` sceglie un altro modello di
+OpenAI. `ASSISTENTE_ORIGINI` elenca i siti che possono chiamarlo; senza, solo
 quello su GitHub Pages.
 
 **Il servizio e' aperto a chiunque apra il sito.** Le istruzioni e le sezioni le mette lui, e
 dal browser accetta solo una domanda corta: non si presta ad altri usi. Ha un freno per
 indirizzo e per giorno, ma e' approssimativo: il tetto che conta e' il **limite di spesa**, da
-impostare nella Console di Anthropic prima di pubblicarlo.
+impostare nel progetto OpenAI prima di pubblicarlo.
 
 ```bash
 node --test tools/assistente/prova.mjs   # venti domande vere e il servizio con un client finto

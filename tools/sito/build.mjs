@@ -422,7 +422,7 @@ function guscio({ base, sito, slug, titolo, contenuto, classe = "", script = [],
 <link rel="icon" href="${base}assets/logo-traccia-mark.svg" type="image/svg+xml">
 ${["css/traccia-fonts.css", "tokens/tokens.css", "css/traccia.css", "css/traccia-icons.css", "css/traccia-states.css", "css/traccia-categories.css", "css/traccia-time.css", ...css, "sito/risorse/sito.css"].map((c) => `<link rel="stylesheet" href="${base}${c}">`).join("\n")}
 </head>
-<body class="tr-page sito ${classe}" data-base="${base}"${ASSISTENTE.servizio ? ` data-assistente="${esc(ASSISTENTE.servizio)}"` : ""}>
+<body class="tr-page sito ${classe}" data-base="${base}"${ASSISTENTE.servizio ? ` data-assistente="${esc(ASSISTENTE.servizio)}" data-chiave-pubblica="${esc(ASSISTENTE.chiavePubblica)}"` : ""}>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="lato" id="lato">
   <div class="lato__testa">
@@ -527,7 +527,7 @@ uscite.set("sito/dati/indice.js", "/* Generato da tools/sito/build.mjs: non modi
 
 
 // Le conoscenze dell'assistente: le sezioni, le guide all'uso del sito, i file.
-// Uno script per il browser, un modulo per il servizio.
+// Uno script per il browser, un JSON che il servizio legge dal sito pubblicato.
 const daSapere = [
   ...GUIDE.map((g) => ({ p: "Uso del sito", t: g.titolo, u: g.dove, x: g.testo, c: [] })),
   ...SAPERE,
@@ -540,8 +540,7 @@ for (const s of daSapere) {
 }
 const righeSapere = `[\n${daSapere.map((s) => JSON.stringify(s)).join(",\n")}\n]`, avvertenza = "/* Generato da tools/sito/build.mjs: non modificare a mano. */\n";
 uscite.set("sito/dati/conoscenze.js", `${avvertenza}window.TrConoscenze = ${righeSapere};\n`);
-uscite.set("supabase/functions/assistente/conoscenze.mjs", `${avvertenza}export const PAGINE = ${JSON.stringify(PAGINE.filter((p) => !p.nascosta).map((p) => [p.gruppo, p.nome, `sito/${p.slug}.html`, p.lead]), null, 1)};
-export const CONOSCENZE = ${righeSapere};\n`);
+uscite.set("sito/dati/assistente.json", `{"pagine":${JSON.stringify(PAGINE.filter((p) => !p.nascosta).map((p) => [p.gruppo, p.nome, `sito/${p.slug}.html`, p.lead]))},\n"conoscenze":${righeSapere}}\n`);
 uscite.set("supabase/functions/assistente/ricerca.js", "/* Copia di sito/risorse/assistente-ricerca.js, scritta da tools/sito/build.mjs: si modifica l'originale. */\n" + leggi("sito/risorse/assistente-ricerca.js"));
 
 // Ogni rimando interno deve arrivare da qualche parte

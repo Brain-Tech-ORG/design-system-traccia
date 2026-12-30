@@ -123,10 +123,11 @@ export const MODELLI = [
     file: ["office/carta-intestata.dotx", "office/carta-intestata.docx"] },
 ];
 
-// L'assistente. `servizio` e' l'indirizzo della funzione che parla con Claude
+// L'assistente. `servizio` e' l'indirizzo della funzione che parla con OpenAI
 // (supabase/functions/assistente). Vuoto: risponde la ricerca del browser, senza
-// rete. La chiave API non si scrive MAI qui: il sito e' pubblico.
-export const ASSISTENTE = { servizio: "" };
+// rete. `chiavePubblica` e' la chiave «anon» del progetto Supabase, fatta per stare
+// nelle pagine. Quella di OpenAI non si scrive MAI qui: il sito e' pubblico.
+export const ASSISTENTE = { servizio: "", chiavePubblica: "" };
 
 // Come si usa il sito: quello che le pagine non dicono perche' lo fanno. Serve
 // solo all'assistente. Le regole del design system non si scrivono qui.
