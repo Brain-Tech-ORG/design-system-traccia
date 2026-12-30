@@ -14,7 +14,7 @@
      si riscrive sulla forma attesa: solo i campi conosciuti, solo testo. */
   function testo(x) { return typeof x === 'string' ? x : typeof x === 'number' ? String(x) : ''; }
   var RIGHE = {
-    firme: ['ruolo', 'nome', 'funzione'], condizioni: ['titolo', 'testo'], sezioni: ['titolo', 'testo'],
+    firme: ['ruolo', 'nome', 'funzione'], condizioni: ['titolo', 'testo'], noteLegali: ['titolo', 'testo'], sezioni: ['titolo', 'testo'],
     voci: ['descrizione', 'dettaglio', 'um', 'quantita', 'prezzo', 'sconto', 'iva'],
     riferimenti: ['etichetta', 'valore'], partecipanti: ['nome', 'ente'], azioni: ['attivita', 'responsabile', 'scadenza']
   };
@@ -34,6 +34,9 @@
     });
     if (!/^[\w-]{1,40}$/.test(out.id)) { out.id = d.id; }
     if (T.TIPI[x.tipo].stati.indexOf(out.stato) < 0) { out.stato = 'bozza'; }
+    /* Un preventivo gia' partito prima che ci fossero le note legali resta com'era:
+       cio' che il cliente ha ricevuto non cambia. Una bozza invece le prende. */
+    if (x.tipo === 'preventivo' && x.legali === undefined && out.stato !== 'bozza') { out.legali = false; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(out.data)) { out.data = ''; }
     (out.voci || []).forEach(function (v) { if (!T.ALIQUOTE.some(function (a) { return a.valore === v.iva; })) { v.iva = '22'; } });
     out.modificato = typeof x.modificato === 'number' && isFinite(x.modificato) ? x.modificato : 0;

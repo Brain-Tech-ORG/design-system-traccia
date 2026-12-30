@@ -24,6 +24,50 @@
     certificazioni: 'ISO 9001:2015 · ISO 13485:2016 · ISO/IEC 27001:2022 · UNI PdR 125 · UNI EN ISO 14001:2015 · UNI ISO 37001:2025 · PASS 24000:2022'
   };
 
+  /* ---- Note legali del preventivo ----
+     Il testo e' quello del modello aziendale «Descrizione Servizi e Note
+     Legali» (agosto 2026), lo stesso allegato alle offerte.
+     E' un testo contrattuale: si cambia solo con chi ne risponde, e si cambia
+     qui. Da qui lo prendono l'editor e il modello Word vuoto. */
+  var COOP = '“Cooperativa E.D.P. La Traccia”';
+  var NOTE_LEGALI = [
+    { titolo: 'Pagamento', testo: [
+      'a) Il pagamento dovrà avvenire sul C/C indicato sulla fattura inviata dalla ' + COOP + ' per la somma complessiva indicata in offerta, non oltre sessanta (60) giorni dalla emissione della relativa fattura.',
+      'b) In caso di mancato pagamento o di ritardo di pagamento da parte dell’Utente, è facoltà della ' + COOP + ' risolvere immediatamente il contratto in corso, senza alcun indennizzo per l’Utente, che il semplice avviso tramite lettera raccomandata o PEC.',
+      'c) In caso di risoluzione anticipata del contratto per fatti imputabili all’Utente, la ' + COOP + ' avrà diritto al pagamento del canone ancora insoluto sino alla scadenza contrattuale.',
+      'd) Qualsiasi controversia fra l’Utente e la ' + COOP + ' non può, in alcun caso, dar luogo a sospensione del pagamento delle altre fatture o della parte non controversa della fattura.',
+      'e) Il mancato pagamento totale o parziale alla scadenza pattuita comporta l’applicazione degli interessi di mora ai sensi del D.Lgs. 231/02 e ss.mm.ii., oltre alle eventuali spese di insoluto.'
+    ] },
+    { titolo: 'Reclami inerenti alle fatture', testo: [
+      'a) Eventuali reclami relativi alle fatture emesse dalla ' + COOP + ' devono essere portati a conoscenza della stessa, a mezzo raccomandata o PEC all’indirizzo info@pec.latraccia.it, entro e non oltre dieci giorni dal ricevimento della fattura. In difetto, le fatture si intendono accettate senza alcuna riserva.',
+      'b) Nessun reclamo può, in alcun caso, giustificare il ritardo o il mancato pagamento.'
+    ] },
+    { titolo: 'Limiti di responsabilità', testo: [
+      'La manutenzione e l’assistenza non si applicano nei seguenti casi:',
+      'a) qualora l’Utente voglia effettuare varianti oppure quando nuove disposizioni di legge rendano necessarie modifiche alla procedura che comportino una sostanziale ristrutturazione della procedura stessa. In tal caso la ' + COOP + ' si riserverà di valutarne l’esecuzione e comunque gli eventuali lavori svolti non sono compresi nel canone;',
+      'b) qualora non siano osservate dall’Utente le norme operative previste dalla ' + COOP + ';',
+      'c) qualora i programmi oggetto di manutenzione vengano modificati o vengano incorporati in altri programmi dall’Utente o dal suo personale, da cause di forza maggiore o da altre cause imputabili a terzi.'
+    ] },
+    { titolo: 'Diritti di proprietà del software', testo: [
+      'L’Utente si impegna a rispettare i diritti di proprietà industriale ed intellettuale inerenti i prodotti hardware e software in uso e le disposizioni previste dalla L. n. 633/41 e dal D.Lgs. n. 518/1992 e ss.mm.ii.'
+    ] },
+    { titolo: 'Acconto', testo: [
+      'Gli acconti versati dall’Utente sono da considerarsi come anticipo e non costituiscono una caparra. In caso di mancata esecuzione del contratto da parte dell’Utente, la ' + COOP + ' avrà facoltà di trattenere gli acconti versati tranne maggior danno.'
+    ] },
+    { titolo: 'Foro competente e legge applicabile', testo: [
+      'a) Il contratto tra la ' + COOP + ' e l’Utente, e così tutto quanto non previsto nelle presenti condizioni generali di assistenza e manutenzione software, è regolato dal diritto italiano.',
+      'b) Per qualsiasi controversia è competente in via esclusiva il Foro di Matera.'
+    ] },
+    { titolo: 'Trattamento dei dati personali', testo: [
+      'Eventuali dati personali oggetto della presente offerta contrattuale saranno trattati nel rispetto del Regolamento UE n. 2016/679 e del D.Lgs. n. 101/2018 in materia di trattamento dati personali.'
+    ] },
+    { titolo: 'Disdetta anticipata', testo: [
+      'In caso di contratti pluriennali ovvero senza rinnovo tacito, eventuale disdetta va comunicata almeno 6 mesi prima della scadenza del contratto a mezzo PEC all’indirizzo commerciale@pec.latraccia.it. Eventuali penali per disdetta anticipata sono indicate nell’offerta di fornitura e/o manutenzione.'
+    ] }
+  ];
+  /* Una copia ogni volta: l'editor la modifica sul singolo preventivo. */
+  function noteLegali() { return NOTE_LEGALI.map(function (c) { return { titolo: c.titolo, testo: c.testo.join('\n') }; }); }
+
   /* ---- Tipi di documento ----
      I codici modello sono quelli gia' in uso nelle copertine d'esempio
      (examples/copertina-documenti.html). Il verbale non ne ha uno assegnato:
@@ -188,6 +232,8 @@
       doc.voci = [voceVuota()];
       doc.condizioni = ['Tempi di consegna', 'Modalità di pagamento', 'Assistenza e garanzia', 'Esclusioni']
         .map(function (x) { return { titolo: x, testo: '' }; });
+      doc.legali = true;
+      doc.noteLegali = noteLegali();
       doc.accettazione = true;
     }
     if (tipo === 'documento') {
@@ -274,7 +320,14 @@
       v.totale = euro(tot.totale);
       v.condizioni = sezioniPiene((doc.condizioni || []).filter(function (x) { return String(x.testo || '').trim(); }));
       v.haCondizioni = v.condizioni.length > 0;
+      v.noteLegali = doc.legali ? sezioniPiene((doc.noteLegali || []).filter(function (x) { return String(x.testo || '').trim(); })) : [];
+      v.haNoteLegali = v.noteLegali.length > 0;
       v.accettazione = !!doc.accettazione;
+      /* La seconda firma richiama le clausole per numero: il numero viene dal
+         foglio, cosi' non resta indietro quando se ne toglie una. */
+      v.approvazione = v.accettazione && v.haNoteLegali;
+      v.approvazioneTesto = v.approvazione ? 'Il cliente dichiara di approvare espressamente, ai sensi degli artt. 1341 e 1342 del c.c., tutte le clausole, pattuizioni e condizioni ' +
+        (v.noteLegali.length > 1 ? 'degli artt. ' : 'dell’art. ') + v.noteLegali.map(function (x) { return x.n; }).join(', ') + ' del capitolo «Note legali» inserite nel presente contratto.' : '';
     }
     if (doc.tipo === 'documento') {
       v.classificazione = doc.classificazione || '';
@@ -381,6 +434,13 @@
       }).join('') + '</div></div>';
   }
 
+  /* Il riquadro che firma il cliente: una frase, luogo e data, timbro e firma. */
+  function firmaCliente(titolo, frase) {
+    return '<div class="tr-doc-accettazione">' + eyebrow(titolo) + '<p class="tr-doc__p">' + h(frase) + '</p>' +
+      '<div class="tr-doc-accettazione__righe"><div><div class="tr-doc__sign-rule"></div><p class="tr-doc__sign-caption"><span>Luogo e data</span></p></div>' +
+      '<div><div class="tr-doc__sign-rule"></div><p class="tr-doc__sign-caption"><span>Timbro e firma</span></p></div></div></div>';
+  }
+
   function tabella(classe, colonne) {
     return '<table class="tr-doc-table ' + classe + '"><thead><tr>' + colonne.map(function (c) {
       return '<th scope="col"' + (c[1] ? ' class="' + c[1] + '"' : '') + '>' + h(c[0]) + '</th>';
@@ -427,12 +487,14 @@
         b.push({ html: eyebrow('Condizioni', 'tr-doc__stacco'), conProssimo: true });
         b.push.apply(b, sezioniHtml(v.condizioni));
       }
-      if (v.accettazione) {
-        b.push({ html: '<div class="tr-doc-accettazione">' + eyebrow('Per accettazione') +
-          '<p class="tr-doc__p">Il cliente accetta la presente offerta' + (v.numero ? ' n. ' + h(v.numero) : '') + (v.data ? ' del ' + v.data : '') + '.</p>' +
-          '<div class="tr-doc-accettazione__righe"><div><div class="tr-doc__sign-rule"></div><p class="tr-doc__sign-caption"><span>Luogo e data</span></p></div>' +
-          '<div><div class="tr-doc__sign-rule"></div><p class="tr-doc__sign-caption"><span>Timbro e firma</span></p></div></div></div>' });
+      if (v.haNoteLegali) {
+        b.push({ html: eyebrow('Note legali', 'tr-doc__stacco'), conProssimo: true });
+        b.push.apply(b, sezioniHtml(v.noteLegali, true));
       }
+      if (v.accettazione) {
+        b.push({ html: firmaCliente('Per accettazione', 'Il cliente accetta la presente offerta' + (v.numero ? ' n. ' + v.numero : '') + (v.data ? ' del ' + v.data : '') + '.') });
+      }
+      if (v.approvazione) { b.push({ html: firmaCliente('Approvazione delle note legali', v.approvazioneTesto) }); }
     }
 
     if (doc.tipo === 'documento') {
@@ -586,7 +648,7 @@
     EMITTENTE: EMITTENTE, TIPI: TIPI, STATI: STATI, ALIQUOTE: ALIQUOTE,
     leggiNumero: leggiNumero, numero: numero, euro: euro, data: data, dataEstesa: dataEstesa, oggi: oggi,
     importoRiga: importoRiga, totali: totali, scadenza: scadenza, statoEffettivo: statoEffettivo,
-    nuovo: nuovo, voceVuota: voceVuota, prossimo: prossimo, id: id,
+    nuovo: nuovo, noteLegali: noteLegali, voceVuota: voceVuota, prossimo: prossimo, id: id,
     vista: vista, pezzi: pezzi, impagina: impagina, nomeFile: nomeFile, escape: h
   };
 });

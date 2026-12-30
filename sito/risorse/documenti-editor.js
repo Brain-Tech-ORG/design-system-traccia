@@ -51,6 +51,9 @@
     condizioni: { una: 'Condizione', aggiungi: 'Aggiungi condizione', vuota: function () { return { titolo: '', testo: '' }; }, riga: function (p) {
       return campo(p + 'titolo', 'Titolo') + campo(p + 'testo', 'Testo', { righe: 3 });
     } },
+    noteLegali: { una: 'Clausola', aggiungi: 'Aggiungi clausola', vuota: function () { return { titolo: '', testo: '' }; }, riga: function (p) {
+      return campo(p + 'titolo', 'Titolo') + campo(p + 'testo', 'Testo', { righe: 6 });
+    } },
     sezioni: { una: 'Sezione', aggiungi: 'Aggiungi sezione', vuota: function () { return { titolo: '', testo: '' }; }, riga: function (p) {
       return campo(p + 'titolo', 'Titolo') + campo(p + 'testo', 'Testo', { righe: 6 });
     } },
@@ -76,6 +79,9 @@
     }).join('') + '<button class="tr-btn tr-btn--secondary tr-btn--sm" type="button" data-fai="aggiungi">' + ico('plus') + '<span>' + E.aggiungi + '</span></button>';
   }
 
+  function interruttore(p, nome) {
+    return '<div class="tr-switch-row"><button class="tr-switch" type="button" role="switch" data-interruttore="' + p + '" aria-checked="' + !!valore(p) + '" aria-labelledby="i-' + p + '"></button><span class="tr-switch-row__label" id="i-' + p + '">' + nome + '</span></div>';
+  }
   function parte(titolo, corpo, o) {
     o = o || {};
     return '<details class="parte"' + (o.chiusa ? '' : ' open') + '><summary>' + titolo + '</summary><div class="parte__corpo"' + (o.elenco ? ' data-elenco="' + o.elenco + '"' : '') + '>' + corpo + '</div></details>';
@@ -101,7 +107,12 @@
     if (doc.tipo === 'preventivo') {
       p.push(parteElenco('Voci economiche', 'voci'));
       p.push(parteElenco('Condizioni', 'condizioni', 'Quelle senza testo non vanno sul foglio.'));
-      p.push(parte('Accettazione', '<div class="tr-switch-row"><button class="tr-switch" type="button" role="switch" data-interruttore="accettazione" aria-checked="' + !!doc.accettazione + '" aria-labelledby="e-acc"></button><span class="tr-switch-row__label" id="e-acc">Riquadro per la firma del cliente</span></div>'));
+      p.push(parte('Note legali', interruttore('legali', 'Note legali sul foglio') +
+        '<p class="parte__nota">È il testo standard delle offerte. La clausola sul pagamento dice 60 giorni: se nelle Condizioni scrivi un termine diverso, correggila.</p>' +
+        '<div data-elenco="noteLegali">' + elenco('noteLegali') + '</div>' +
+        '<button class="tr-btn tr-btn--quiet tr-btn--sm" type="button" data-ripristina>Rimetti il testo standard</button>', { chiusa: true }));
+      p.push(parte('Accettazione', interruttore('accettazione', 'Riquadro per la firma del cliente') +
+        '<p class="parte__nota">Con le note legali c\'è anche la seconda firma, per gli artt. 1341 e 1342 del codice civile.</p>'));
     }
     if (doc.tipo === 'documento') { p.push(parteElenco('Riferimenti', 'riferimenti', 'CIG, CUP, contratto, vostro protocollo.')); p.push(parteElenco('Testo', 'sezioni', ELENCO_NOTA)); }
     if (doc.tipo === 'verbale') { p.push(parteElenco('Partecipanti', 'partecipanti')); p.push(parteElenco('Ordine del giorno e decisioni', 'sezioni', ELENCO_NOTA)); p.push(parteElenco('Attività concordate', 'azioni')); }
@@ -236,6 +247,12 @@
   modulo.addEventListener('click', function (e) {
     var sw = e.target.closest('[data-interruttore]');
     if (sw) { var on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', on); imposta(sw.getAttribute('data-interruttore'), on); cambiato(); return; }
+    if (e.target.closest('[data-ripristina]')) {
+      var prima = doc.noteLegali, note = function (l) { doc.noteLegali = l; modulo.querySelector('[data-elenco="noteLegali"]').innerHTML = elenco('noteLegali'); cambiato(); };
+      note(T.noteLegali());
+      S.messaggio('Note legali: rimesso il testo standard.', 'info', { nome: 'Annulla', fai: function () { note(prima); } });
+      return;
+    }
     var b = e.target.closest('[data-fai]');
     if (!b) { return; }
     var box = b.closest('[data-elenco]'), nome = box.getAttribute('data-elenco'), l = doc[nome], i = +b.getAttribute('data-i'), fai = b.getAttribute('data-fai'), va = i;

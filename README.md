@@ -40,7 +40,7 @@ niente gradienti, niente emoji, molto bianco.
 ├── office/
 │   ├── carta-intestata.dotx      Carta intestata Word: il modello da usare
 │   ├── carta-intestata.docx      Lo stesso file, apribile come documento
-│   ├── preventivo.dotx .docx     Preventivo: copertina, voci, totali, condizioni, accettazione
+│   ├── preventivo.dotx .docx     Preventivo: copertina, voci, totali, condizioni, note legali, firme
 │   ├── documento-protocollato.*  Relazioni e progetti: copertina e sezioni numerate
 │   ├── verbale-riunione.*        Verbale: partecipanti, decisioni, attivita' concordate
 │   ├── computo-economico.xlsx    Computo con formule: sconto, importo, IVA per aliquota
@@ -2413,7 +2413,7 @@ primo foglio, con `.tr-doc--prima`.
 | Titolo numerato, paragrafo, voce d'elenco | `.tr-doc__h`, `.tr-doc__p`, `.tr-doc__li` |
 | Tabella delle voci, a due colonne, delle attivita' | `.tr-doc-table` + `--voci` / `--due` / `--azioni` |
 | Totali dell'offerta | `.tr-doc-totali` |
-| Firma del cliente | `.tr-doc-accettazione` |
+| Firma del cliente, e seconda firma sulle note legali | `.tr-doc-accettazione` |
 
 L'altezza e' fissa, non minima: il foglio si misura e chi impagina ne apre un altro quando
 e' pieno. Lo fa l'editor del sito, che ripete l'intestazione della tabella a ogni pagina e
@@ -2422,6 +2422,14 @@ non lascia mai un titolo solo in fondo.
 **I conti si fanno in un modo solo**: l'importo si arrotonda sulla riga, l'IVA sul totale di
 ciascuna aliquota. E' la somma che chi riceve rifa' a mano dalle righe stampate, e deve
 tornargli. Editor, Word e computo Excel usano la stessa regola.
+
+**Le note legali fanno parte del preventivo.** Ogni preventivo nuovo le ha gia', numerate,
+dopo le condizioni; in fondo il cliente firma due volte, per accettazione e per approvare
+le clausole ai sensi degli artt. 1341 e 1342 del codice civile. Il testo sta in un posto
+solo, `NOTE_LEGALI` in [`sito/risorse/documenti-modello.js`](sito/risorse/documenti-modello.js):
+da li' lo prendono l'editor e il modello Word. E' un testo contrattuale: lo cambia chi ne
+risponde, non chi impagina. Un preventivo gia' inviato quando le note non c'erano resta
+com'era.
 
 ### Stampa
 

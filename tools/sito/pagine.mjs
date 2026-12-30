@@ -111,7 +111,7 @@ export const PAGINE = [
 
 // Descrizioni della pagina Modelli. `anteprima` e' il nome in sito/anteprime/.
 export const MODELLI = [
-  { nome: "Preventivo", codice: "MOD-07.03", testo: "Copertina con destinatario e firme, tabella delle voci, totali per aliquota, condizioni e accettazione.", anteprima: "preventivo", tipo: "preventivo",
+  { nome: "Preventivo", codice: "MOD-07.03", testo: "Copertina con destinatario e firme, tabella delle voci, totali per aliquota, condizioni, note legali e firme del cliente.", anteprima: "preventivo", tipo: "preventivo",
     file: ["office/preventivo.dotx", "office/preventivo.docx"] },
   { nome: "Computo economico", codice: "Excel", testo: "Trenta righe con formule: sconto, importo e IVA per aliquota. Arrotonda come l'editor, quindi i totali coincidono.", anteprima: "computo-economico",
     file: ["office/computo-economico.xlsx"] },
@@ -137,6 +137,8 @@ export const ASSISTENTE = {
 export const GUIDE = [
   { titolo: "Creare un preventivo", dove: "sito/documento.html?nuovo=preventivo",
     testo: ["Si apre un nuovo preventivo, si compilano i campi a sinistra e il foglio si aggiorna a destra.", "Le voci hanno quantità, prezzo, sconto e IVA: i totali si calcolano da soli.", "Il documento si salva da solo in questo browser e si ritrova nell'archivio. Il numero proposto non è un registro di protocollo: va verificato."] },
+  { titolo: "Note legali del preventivo", dove: "sito/documento.html?nuovo=preventivo",
+    testo: ["Ogni nuovo preventivo contiene già le note legali standard: pagamento, reclami, limiti di responsabilità, proprietà del software, acconto, foro di Matera, dati personali e disdetta.", "Nell'editor stanno nella sezione «Note legali»: ogni clausola si modifica o si toglie, l'interruttore le toglie tutte, «Rimetti il testo standard» le riporta com'erano.", "In fondo il cliente firma due volte: per accettazione e per approvare le note legali, ai sensi degli artt. 1341 e 1342 del codice civile."] },
   { titolo: "Esportare un documento in PDF o in Word", dove: "sito/documenti.html",
     testo: ["Nell'archivio si apre il documento. In alto a destra «Stampa o PDF» apre la stampa del browser: come destinazione si sceglie «Salva come PDF».", "Il pulsante «Word» scarica il file .docx compilato, da rifinire in Word."] },
   { titolo: "Creare un verbale, una lettera o un documento protocollato", dove: "sito/documenti.html",

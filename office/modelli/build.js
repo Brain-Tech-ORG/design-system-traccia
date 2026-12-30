@@ -114,6 +114,17 @@ const firme = () => {
     ] })]),
   ];
 };
+// Il riquadro che firma il cliente: una frase, luogo e data, timbro e firma
+const firmaCliente = (nome, frase) => [
+  eyebrow(nome),
+  new Paragraph({ keepNext: true, keepLines: true, spacing: { after: 140, line: 300 }, children: [sans(frase)] }),
+  table([CAMPO, GUTTER, CORSIA], [new TableRow({ cantSplit: true, children: [
+    cell([spacer(900), P([], { border: { bottom: filoPenna } }), P([mono("Luogo e data")], { before: 40 })], CAMPO),
+    cell([P([])], GUTTER),
+    cell([spacer(900), P([], { border: { bottom: filoPenna } }), P([mono("Timbro e firma")], { before: 40 })], CORSIA),
+  ] })]),
+  P([]),
+];
 const nuovaPagina = () => new Paragraph({ spacing: { before: 0, after: 0 }, children: [new PageBreak()] });
 
 // ---- tabelle ---------------------------------------------------------------
@@ -155,15 +166,9 @@ const preventivo = [
     ], CORSIA, { valign: VerticalAlign.TOP }),
   ] })]),
   ...blocco("haCondizioni", eyebrow("Condizioni"), ...sezioni("condizioni")),
-  ...blocco("accettazione",
-    eyebrow("Per accettazione"),
-    new Paragraph({ keepNext: true, spacing: { after: 140, line: 300 }, children: [sans("Il cliente accetta la presente offerta n. {{numero}} del {{data}}.")] }),
-    table([CAMPO, GUTTER, CORSIA], [new TableRow({ cantSplit: true, children: [
-      cell([spacer(900), P([], { border: { bottom: filoPenna } }), P([mono("Luogo e data")], { before: 40 })], CAMPO),
-      cell([P([])], GUTTER),
-      cell([spacer(900), P([], { border: { bottom: filoPenna } }), P([mono("Timbro e firma")], { before: 40 })], CORSIA),
-    ] })]),
-    P([])),
+  ...blocco("haNoteLegali", eyebrow("Note legali"), ...sezioni("noteLegali", true)),
+  ...blocco("accettazione", ...firmaCliente("Per accettazione", "Il cliente accetta la presente offerta n. {{numero}} del {{data}}.")),
+  ...blocco("approvazione", ...firmaCliente("Approvazione delle note legali", "{{approvazioneTesto}}")),
 ];
 
 const protocollato = [
