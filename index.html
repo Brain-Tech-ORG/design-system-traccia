@@ -24,6 +24,7 @@
     <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
   <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <button class="chiedi-apri" type="button" data-chiedi aria-controls="assistente" aria-expanded="false"><span>Chiedi<i> all'assistente</i></span><kbd>?</kbd></button>
   <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="sito/per-iniziare.html">Per iniziare</a><a href="sito/repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="sito/documenti.html">Archivio</a><a href="sito/modelli.html">Modelli da scaricare</a><a href="sito/firma-email.html">Firma email</a><a href="sito/regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="sito/marca.html">Marca</a><a href="sito/colore.html">Colore</a><a href="sito/categorie.html">Scala categoriale</a><a href="sito/tipografia.html">Tipografia</a><a href="sito/geometria.html">Geometria</a><a href="sito/icone.html">Icone</a><a href="sito/movimento.html">Movimento</a><a href="sito/token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="sito/componenti.html">Tutti i componenti</a><a href="sito/testata.html">Testata</a><a href="sito/introduttivo.html">Blocco introduttivo</a><a href="sito/footer.html">Footer</a><a href="sito/login.html">Pagina di accesso</a><a href="sito/eyebrow.html">Eyebrow</a><a href="sito/elenchi.html">Elenchi</a><a href="sito/passi.html">Passi di processo</a><a href="sito/card.html">Card</a><a href="sito/chip.html">Chip</a><a href="sito/tabella-dati.html">Tabella dati</a><a href="sito/cifra.html">Cifra e dati</a><a href="sito/cronologia.html">Cronologia</a><a href="sito/cronoprogramma.html">Cronoprogramma</a><a href="sito/disegno-tecnico.html">Disegno tecnico</a><a href="sito/azioni.html">Azioni</a><a href="sito/campo.html">Campo</a><a href="sito/select.html">Select</a><a href="sito/interruttore.html">Interruttore</a><a href="sito/tabs.html">Tabs</a><a href="sito/avvisi.html">Avvisi e stati</a><a href="sito/toast.html">Messaggio transitorio</a><a href="sito/spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="sito/download.html">Download</a></div></nav>
 </header>
 <div class="corpo corpo--largo">
@@ -34,6 +35,7 @@
     <h1 class="tr-h1">Un sistema, tre formati,<br>una sola <em>traccia</em></h1>
     <p class="pagina__lead">Regole, componenti e documenti de La Traccia: per chi progetta un'interfaccia, per chi scrive un preventivo, per chi cerca solo il logo.</p>
     <button class="home__cerca" type="button" data-cerca><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><span>Cerca un componente, un colore, un file</span><kbd>/</kbd></button>
+    <p class="home__chiedi">Non sai come si chiama? <button class="tr-btn tr-btn--primary" type="button" data-chiedi><span>Chiedi all'assistente</span><span class="tr-icon tr-icon--arrow-right" aria-hidden="true"></span></button></p>
   </section>
   <section class="home__sezioni">
     <div class="home__sezione"><h2 class="tr-h3">Docu<em>menti</em></h2><div class="righe">
@@ -57,13 +59,15 @@
 <dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
   <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
   <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
-  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+  <div class="cerca__piede"><p class="cerca__nota" id="cerca-nota" role="status"></p><button class="tr-btn tr-btn--primary tr-btn--sm" type="button" data-chiedi="cerca"><span>Chiedi all'assistente</span></button></div>
 </dialog>
+<aside class="assistente" id="assistente" aria-label="Assistente" hidden></aside>
 <div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
 <script src="js/tr-select.js"></script>
 <script src="js/tr-parallax.js"></script>
 <script src="sito/dati/indice.js" defer></script>
 <script src="sito/risorse/sito.js"></script>
+<script src="sito/risorse/assistente.js"></script>
 
 </body>
 </html>

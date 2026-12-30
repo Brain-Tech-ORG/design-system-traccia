@@ -50,12 +50,14 @@ niente gradienti, niente emoji, molto bianco.
 ├── sito/
 │   ├── *.html                    Le pagine del sito: GENERATE, non si editano a mano
 │   ├── risorse/                  Stile e script del sito, archivio ed editor dei documenti
-│   ├── dati/                     Indice della ricerca e modelli Word per il browser (generati)
+│   ├── dati/                     Indice, conoscenze dell'assistente e modelli Word per il browser (generati)
 │   └── anteprime/                Miniature dei modelli (generate)
 ├── tools/
 │   ├── sito/                     Generatore del sito: build.mjs, pagine.mjs, demo/ dei componenti
+│   ├── assistente/prova.mjs      Le prove dell'assistente: ricerca e servizio, senza rete
 │   ├── conchiglia.py             Generatore della conchiglia: scrive assets/conchiglia*.svg
 │   └── wordmark/wordmark.py      TRACCIA e i nomi dei prodotti in tracciati: SVG e maschere CSS
+├── supabase/functions/assistente/  Il servizio dell'assistente: la domanda, le sezioni, Claude
 ├── print/
 │   └── stand-sin-2026/           Grafiche di stand (SIN 2026): sorgenti in scala 1:10, generatore, PDF CMYK in out/
 └── index.html                    Pagina iniziale del sito (generata)
@@ -74,6 +76,7 @@ cartella `/`.
 | Token, icone | Elenchi con filtro: un clic copia il nome, il valore o il markup |
 | Documenti | Archivio, editor con export in PDF e Word, modelli da scaricare, firma email |
 | Ricerca | `/` da qualunque pagina: token, classi, icone, regole |
+| Assistente | `?` da qualunque pagina: si chiede a parole, spiega e porta alla pagina giusta — vedi [L'assistente](#lassistente) |
 
 **Il sito non ha testi suoi sulle regole.** Li prende da qui, da `COLORI-SEMANTICI.md`,
 da `tokens/tokens.css` e dai fogli di stile: chi cambia una regola la cambia nella fonte e
@@ -93,6 +96,43 @@ di chi li scrive: non passano dalla rete, i colleghi non li vedono, e svuotare i
 browser li cancella. *Esporta archivio* ne fa un file da conservare o da portare altrove.
 Il numero che l'editor propone segue quelli del proprio archivio e non e' un registro di
 protocollo: va verificato.
+
+### L'assistente
+
+Risponde a domande scritte come si parla («come faccio un preventivo?», «che blu uso per il testo
+piccolo?») e porta alla pagina, che resta accanto alla risposta. Ha due motori:
+
+| | Ricerca del sito | Claude |
+|---|---|---|
+| Quando | Sempre: e' quello di partenza, e la riserva se il servizio non risponde | Se in `tools/sito/pagine.mjs` c'e' l'indirizzo del servizio |
+| Che cosa da' | Estratti delle regole, il codice d'esempio, i collegamenti | Una spiegazione scritta per quella domanda, dalle stesse sezioni |
+| Rete | Nessuna: la domanda non esce dal browser | La domanda va al servizio e da li' ad Anthropic |
+
+Il pannello dice sempre quale dei due sta rispondendo. **Le conoscenze sono le pagine del sito**,
+estratte dal generatore: chi cambia una regola e rigenera ha gia' aggiornato l'assistente. Di suo
+c'e' solo `GUIDE`, in `pagine.mjs`: come si usa il sito, che le pagine non scrivono.
+
+**La chiave non sta mai nel sito**, che e' pubblico: sta nei segreti del servizio,
+`supabase/functions/assistente`. Per accenderlo:
+
+```bash
+supabase link --project-ref <progetto>
+supabase secrets set ANTHROPIC_API_KEY=<chiave> ASSISTENTE_MODELLO=<modello>
+supabase functions deploy assistente
+```
+
+poi si scrive `https://<progetto>.supabase.co/functions/v1/assistente` in `ASSISTENTE.servizio`, si
+rigenera e si pubblica. `ASSISTENTE_ORIGINI` elenca i siti che possono chiamarlo; senza, solo
+quello su GitHub Pages.
+
+**Il servizio e' aperto a chiunque apra il sito.** Le istruzioni e le sezioni le mette lui, e
+dal browser accetta solo una domanda corta: non si presta ad altri usi. Ha un freno per
+indirizzo e per giorno, ma e' approssimativo: il tetto che conta e' il **limite di spesa**, da
+impostare nella Console di Anthropic prima di pubblicarlo.
+
+```bash
+node --test tools/assistente/prova.mjs   # venti domande vere e il servizio con un client finto
+```
 
 ## Uso rapido
 

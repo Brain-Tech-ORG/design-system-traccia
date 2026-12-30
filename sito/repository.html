@@ -24,6 +24,7 @@
     <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
   <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <button class="chiedi-apri" type="button" data-chiedi aria-controls="assistente" aria-expanded="false"><span>Chiedi<i> all'assistente</i></span><kbd>?</kbd></button>
   <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html" aria-current="page">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
 </header>
 <div class="corpo">
@@ -75,12 +76,14 @@
 ├── sito/
 │   ├── *.html                    Le pagine del sito: GENERATE, non si editano a mano
 │   ├── risorse/                  Stile e script del sito, archivio ed editor dei documenti
-│   ├── dati/                     Indice della ricerca e modelli Word per il browser (generati)
+│   ├── dati/                     Indice, conoscenze dell'assistente e modelli Word per il browser (generati)
 │   └── anteprime/                Miniature dei modelli (generate)
 ├── tools/
 │   ├── sito/                     Generatore del sito: build.mjs, pagine.mjs, demo/ dei componenti
+│   ├── assistente/prova.mjs      Le prove dell'assistente: ricerca e servizio, senza rete
 │   ├── conchiglia.py             Generatore della conchiglia: scrive assets/conchiglia*.svg
 │   └── wordmark/wordmark.py      TRACCIA e i nomi dei prodotti in tracciati: SVG e maschere CSS
+├── supabase/functions/assistente/  Il servizio dell'assistente: la domanda, le sezioni, Claude
 ├── print/
 │   └── stand-sin-2026/           Grafiche di stand (SIN 2026): sorgenti in scala 1:10, generatore, PDF CMYK in out/
 └── index.html                    Pagina iniziale del sito (generata)</code></pre></div>
@@ -91,28 +94,46 @@
 <tr><td>Token, icone</td><td>Elenchi con filtro: un clic copia il nome, il valore o il markup</td></tr>
 <tr><td>Documenti</td><td>Archivio, editor con export in PDF e Word, modelli da scaricare, firma email</td></tr>
 <tr><td>Ricerca</td><td><code>/</code> da qualunque pagina: token, classi, icone, regole</td></tr>
+<tr><td>Assistente</td><td><code>?</code> da qualunque pagina: si chiede a parole, spiega e porta alla pagina giusta — vedi <a href="repository.html#lassistente">L'assistente</a></td></tr>
 </tbody></table></div>
 <p><strong>Il sito non ha testi suoi sulle regole.</strong> Li prende da qui, da <code>COLORI-SEMANTICI.md</code>, da <code>tokens/tokens.css</code> e dai fogli di stile: chi cambia una regola la cambia nella fonte e rigenera. Di suo ha solo gli esempi, in <code>tools/sito/demo/</code>, e l'elenco delle pagine, in <code>tools/sito/pagine.mjs</code>.</p>
 <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>node tools/sito/build.mjs           <i># scrive index.html, sito/*.html e l'indice della ricerca</i>
 node tools/sito/build.mjs --check   <i># non scrive: fallisce se le pagine non sono aggiornate</i></code></pre></div>
 <p>Il generatore non ha dipendenze e si ferma su un collegamento rotto, su una sezione che non esiste più, su una classe <code>tr-</code> usata in un esempio e assente dai fogli di stile.</p>
 <p><strong>I documenti creati nell'editor non stanno nel sito.</strong> Restano nella memoria del browser di chi li scrive: non passano dalla rete, i colleghi non li vedono, e svuotare i dati del browser li cancella. <em>Esporta archivio</em> ne fa un file da conservare o da portare altrove. Il numero che l'editor propone segue quelli del proprio archivio e non è un registro di protocollo: va verificato.</p>
+<h3 id="lassistente">L'assistente</h3>
+<p>Risponde a domande scritte come si parla («come faccio un preventivo?», «che blu uso per il testo piccolo?») e porta alla pagina, che resta accanto alla risposta. Ha due motori:</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Ricerca del sito</th><th scope="col">Claude</th></tr></thead><tbody>
+<tr><td>Quando</td><td>Sempre: è quello di partenza, e la riserva se il servizio non risponde</td><td>Se in <code>tools/sito/pagine.mjs</code> c'è l'indirizzo del servizio</td></tr>
+<tr><td>Che cosa dà</td><td>Estratti delle regole, il codice d'esempio, i collegamenti</td><td>Una spiegazione scritta per quella domanda, dalle stesse sezioni</td></tr>
+<tr><td>Rete</td><td>Nessuna: la domanda non esce dal browser</td><td>La domanda va al servizio e da lì ad Anthropic</td></tr>
+</tbody></table></div>
+<p>Il pannello dice sempre quale dei due sta rispondendo. <strong>Le conoscenze sono le pagine del sito</strong>, estratte dal generatore: chi cambia una regola e rigenera ha già aggiornato l'assistente. Di suo c'è solo <code>GUIDE</code>, in <code>pagine.mjs</code>: come si usa il sito, che le pagine non scrivono.</p>
+<p><strong>La chiave non sta mai nel sito</strong>, che è pubblico: sta nei segreti del servizio, <code>supabase/functions/assistente</code>. Per accenderlo:</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>supabase link --project-ref &lt;progetto&gt;
+supabase secrets set ANTHROPIC_API_KEY=&lt;chiave&gt; ASSISTENTE_MODELLO=&lt;modello&gt;
+supabase functions deploy assistente</code></pre></div>
+<p>poi si scrive <code>https://&lt;progetto&gt;.supabase.co/functions/v1/assistente</code> in <code>ASSISTENTE.servizio</code>, si rigenera e si pubblica. <code>ASSISTENTE_ORIGINI</code> elenca i siti che possono chiamarlo; senza, solo quello su GitHub Pages.</p>
+<p><strong>Il servizio è aperto a chiunque apra il sito.</strong> Le istruzioni e le sezioni le mette lui, e dal browser accetta solo una domanda corta: non si presta ad altri usi. Ha un freno per indirizzo e per giorno, ma è approssimativo: il tetto che conta è il <strong>limite di spesa</strong>, da impostare nella Console di Anthropic prima di pubblicarlo.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>node --test tools/assistente/prova.mjs   <i># venti domande vere e il servizio con un client finto</i></code></pre></div>
 </section>
   <nav class="vicini" aria-label="Pagine vicine"><a href="per-iniziare.html"><span>Prima</span><b>Per iniziare</b></a><a href="documenti.html"><span>Continua con</span><b>Archivio</b></a></nav>
   <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
 </main>
-
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#struttura-del-repository">Struttura del repository</a><a href="#il-sito">Il sito</a><a href="#lassistente" class="indice__sotto">L'assistente</a></nav>
 </div>
 <dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
   <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
   <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
-  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+  <div class="cerca__piede"><p class="cerca__nota" id="cerca-nota" role="status"></p><button class="tr-btn tr-btn--primary tr-btn--sm" type="button" data-chiedi="cerca"><span>Chiedi all'assistente</span></button></div>
 </dialog>
+<aside class="assistente" id="assistente" aria-label="Assistente" hidden></aside>
 <div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
 <script src="../js/tr-select.js"></script>
 <script src="../js/tr-parallax.js"></script>
 <script src="dati/indice.js" defer></script>
 <script src="risorse/sito.js"></script>
+<script src="risorse/assistente.js"></script>
 
 </body>
 </html>

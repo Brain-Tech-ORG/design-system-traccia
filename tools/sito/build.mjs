@@ -9,15 +9,16 @@
 // tools/sito/demo/. Le pagine generate non si modificano a mano. Quello che e'
 // scritto a mano sta in sito/risorse/ (stile e script del sito).
 //
-// Solo Node, nessuna dipendenza. Nessuna pagina fa richieste di rete e tutto
-// funziona anche aprendo index.html con un doppio clic: per questo i dati sono
-// script e non JSON da scaricare.
+// Solo Node, nessuna dipendenza. Nessuna pagina fa richieste di rete — tranne
+// l'assistente, se gli si da' un servizio in pagine.mjs, e solo quando gli si
+// scrive — e tutto funziona anche aprendo index.html con un doppio clic: per
+// questo i dati sono script e non JSON da scaricare.
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { markdown, inline, accenti, esc, ancora } from "./markdown.mjs";
-import { GRUPPI, PAGINE, MODELLI } from "./pagine.mjs";
+import { GRUPPI, PAGINE, MODELLI, GUIDE, ASSISTENTE } from "./pagine.mjs";
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(QUI, "..", "..");
@@ -134,7 +135,7 @@ function esempi(nome) {
       if (c.startsWith("tr-") && !CLASSI.has(c) && c !== "tr-toast__title") errori.push(`demo ${nome}: classe inesistente ${c}`);
     }
     const id = "esempio-" + ancora(titolo);
-    return { titolo, id, html: `
+    return { titolo, id, nota: altri[0] ?? "", codice, html: `
 <section class="esempio" id="${id}">
   <div class="esempio__testa">
     <h3 class="esempio__titolo">${esc(titolo)}</h3>${altri[0] ? `\n    <p class="esempio__nota">${esc(altri[0])}</p>` : ""}
@@ -314,23 +315,57 @@ function logo(p, nome, nota) {
 const INDICE = [];
 const indicizza = (tipo, titolo, dove, testo = "", copia) => INDICE.push({ t: tipo, n: titolo, u: dove, d: testo.slice(0, 140), ...(copia ? { c: copia } : {}) });
 
+// Quello che l'assistente sa: il testo delle pagine, a sezioni. Si ricava dalle
+// pagine stesse, cosi' non puo' dire una cosa diversa da loro.
+const SAPERE = [];
+const conosci = (p, t, id, x, c = []) => {
+  if (x.length || c.length) SAPERE.push({ p: p.nome, t, u: p.nascosta ? "sito/documenti.html" : `sito/${p.slug}.html${id ? "#" + id : ""}`, x, c });
+};
+// Una riga di tabella da sola non si capisce: porta con se' le intestazioni.
+const distesa = (t) => {
+  const celle = (r) => [...r.matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => m[1]);
+  const [testa, ...righe] = [...t.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => celle(m[1]));
+  return righe.map((r) => `<p>${r.map((c, i) => (i && testa[i]?.trim() ? `${testa[i]}: ${c}` : c)).filter((c) => c.trim()).join(" | ")}</p>`).join("");
+};
+const chiaro = (h) => h.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
+  .replace(/\s+/g, " ").replace(/ ([.,;:!?»)])(?![\w-])/g, "$1").replace(/([«(]) /g, "$1").trim();
+function sezioniDi(p, html) {
+  const codici = [];
+  const h = html.replace(/<(script|noscript|select)[\s\S]*?<\/\1>/g, "")
+    .replace(/<pre[^>]*><code>([\s\S]*?)<\/code><\/pre>/g, (_, c) => `\u0001${codici.push(c.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&")) - 1}\u0002`)
+    .replace(/<button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia"[\s\S]*?<\/button>/g, "");
+  const teste = [...h.matchAll(/<h([2-4])([^>]*)>([\s\S]*?)<\/h\1>/g)];
+  teste.forEach((m, i) => {
+    const id = m[2].match(/ id="([^"]+)"/)?.[1] ?? [...h.slice(0, m.index).matchAll(/<section[^>]* id="([^"]+)"/g)].at(-1)?.[1];
+    const dentro = h.slice(m.index + m[0].length, teste[i + 1]?.index), c = [];
+    const x = dentro.replace(/\u0001(\d+)\u0002/g, (_, n) => { c.push(codici[n]); return "\n"; })
+      .replace(/\n/g, " ").replace(/<table[\s\S]*?<\/table>/g, distesa).replace(/<\/(p|li|tr|dt|dd|div|a|button|h\d)>/g, "\n")
+      .replace(/<\/span>\s*<span/g, "</span> <span").split("\n").map(chiaro).filter((t) => t.length > 2);
+    // le classi e le icone sono un elenco solo, non una riga per nome
+    conosci(p, chiaro(m[3]), id, ["classi", "registro"].includes(id) ? [x.join(", ")] : x, c);
+  });
+}
+
 function corpo(p) {
   let html = "";
   const toc = [];
+  if (!p.nascosta) conosci(p, p.nome, "", [p.lead]);
   if (p.demo) {
     const e = esempi(p.demo);
     if (p.simbolo) html += risali(leggi("tools/sito/demo/_simbolo.html"));
     html += `<div class="esempi">${e.map((x) => x.html).join("\n")}</div>`;
-    e.forEach((x) => toc.push([x.titolo, x.id]));
+    e.forEach((x) => { toc.push([x.titolo, x.id]); conosci(p, x.titolo, x.id, x.nota ? [accenti(x.nota)] : [], [x.codice]); });
   }
   if (p.vista) {
     const v = VISTE[p.vista]();
+    if (!p.editor) sezioniDi(p, v);
     for (const m of v.matchAll(/<h2 class="(?:blocco__titolo|gruppo-token__titolo|modello__nome)"(?: id="([^"]+)")?>([\s\S]*?)<\/h2>/g)) {
       const id = m[1] ?? v.slice(0, m.index).match(/[\s\S]*<section class="(?:blocco|modello)" id="([^"]+)"/)?.[1];
       if (id) toc.push([m[2].replace(/<[^>]+>/g, ""), id]);
     }
     html = p.demo ? (["icone", "loghi"].includes(p.vista) ? v + html : html + v) : v;
   }
+  const prosa = html.length;
   if (p.regole) {
     html += `<section class="blocco prosa" id="regole"><h2>Regole</h2><ul>${p.regole.map((r) => `<li>${inl(r)}</li>`).join("")}</ul></section>`;
     toc.push(["Regole", "regole"]);
@@ -358,6 +393,7 @@ function corpo(p) {
     toc.push(["Le classi", "classi"]);
     c.forEach((x) => indicizza("Classe", "." + x, `sito/${p.slug}.html#classi`, p.nome, x));
   }
+  sezioniDi(p, html.slice(prosa));
   const visti = new Set();
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   ids.forEach((x) => visti.has(x) ? errori.push(`${p.slug}: id ripetuto ${x}`) : visti.add(x));
@@ -386,7 +422,7 @@ function guscio({ base, sito, slug, titolo, contenuto, classe = "", script = [],
 <link rel="icon" href="${base}assets/logo-traccia-mark.svg" type="image/svg+xml">
 ${["css/traccia-fonts.css", "tokens/tokens.css", "css/traccia.css", "css/traccia-icons.css", "css/traccia-states.css", "css/traccia-categories.css", "css/traccia-time.css", ...css, "sito/risorse/sito.css"].map((c) => `<link rel="stylesheet" href="${base}${c}">`).join("\n")}
 </head>
-<body class="tr-page sito ${classe}" data-base="${base}">
+<body class="tr-page sito ${classe}" data-base="${base}"${ASSISTENTE.servizio ? ` data-assistente="${esc(ASSISTENTE.servizio)}"` : ""}>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="lato" id="lato">
   <div class="lato__testa">
@@ -394,19 +430,22 @@ ${["css/traccia-fonts.css", "tokens/tokens.css", "css/traccia.css", "css/traccia
     <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
   <button class="cerca-apri" type="button" data-cerca>${ico("search")}<span>Cerca</span><kbd>/</kbd></button>
+  <button class="chiedi-apri" type="button" data-chiedi aria-controls="assistente" aria-expanded="false"><span>Chiedi<i> all'assistente</i></span><kbd>?</kbd></button>
   <nav class="menu" id="menu" aria-label="Sezioni">${menu(slug, sito)}</nav>
 </header>
 ${contenuto}
 <dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
   <div class="cerca__campo">${ico("search", " tr-icon--lg")}<input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca">${ico("close")}</button></div>
   <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
-  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+  <div class="cerca__piede"><p class="cerca__nota" id="cerca-nota" role="status"></p><button class="tr-btn tr-btn--primary tr-btn--sm" type="button" data-chiedi="cerca"><span>Chiedi all'assistente</span></button></div>
 </dialog>
+<aside class="assistente" id="assistente" aria-label="Assistente" hidden></aside>
 <div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
 <script src="${base}js/tr-select.js"></script>
 <script src="${base}js/tr-parallax.js"></script>
 <script src="${sito}dati/indice.js" defer></script>
 <script src="${sito}risorse/sito.js"></script>
+<script src="${sito}risorse/assistente.js"></script>
 ${script.map((s) => `<script src="${sito}risorse/${s}"></script>`).join("\n")}
 </body>
 </html>
@@ -452,6 +491,7 @@ function home() {
     <h1 class="tr-h1">Un sistema, tre formati,<br>una sola <em>traccia</em></h1>
     <p class="pagina__lead">Regole, componenti e documenti de La Traccia: per chi progetta un'interfaccia, per chi scrive un preventivo, per chi cerca solo il logo.</p>
     <button class="home__cerca" type="button" data-cerca>${ico("search", " tr-icon--lg")}<span>Cerca un componente, un colore, un file</span><kbd>/</kbd></button>
+    <p class="home__chiedi">Non sai come si chiama? <button class="tr-btn tr-btn--primary" type="button" data-chiedi><span>Chiedi all'assistente</span>${ico("arrow-right")}</button></p>
   </section>
   <section class="home__sezioni">
     <div class="home__sezione"><h2 class="tr-h3">Docu<em>menti</em></h2><div class="righe">
@@ -484,6 +524,25 @@ ICONE.forEach((n) => indicizza("Icona", n, "sito/icone.html?q=" + n, "tr-icon--"
 MODELLI.forEach((m) => m.file.forEach((f) => indicizza("File", `${m.nome} (.${f.split(".").pop()})`, f, m.testo)));
 ["logo-traccia-completo.svg", "logo-traccia-mark.svg", "logo-traccia-outline.svg", "conchiglia.svg"].forEach((f) => indicizza("File", f, "sito/download.html#loghi", "Logo e marchio"));
 uscite.set("sito/dati/indice.js", "/* Generato da tools/sito/build.mjs: non modificare a mano. */\nwindow.TrIndice = " + JSON.stringify(INDICE).replace(/\},\{/g, "},\n{") + ";\n");
+
+
+// Le conoscenze dell'assistente: le sezioni, le guide all'uso del sito, i file.
+// Uno script per il browser, un modulo per il servizio.
+const daSapere = [
+  ...GUIDE.map((g) => ({ p: "Uso del sito", t: g.titolo, u: g.dove, x: g.testo, c: [] })),
+  ...SAPERE,
+  ...MODELLI.flatMap((m) => m.file.map((f) => ({ p: "File da scaricare", t: `${m.nome}, .${f.split(".").pop()}`, u: f, x: [m.testo], c: [] }))),
+];
+for (const s of daSapere) {
+  const [f, a] = s.u.split("#"), g = f.split("?")[0];
+  if (!uscite.has(g) && !esiste(g)) errori.push(`conoscenze: «${s.t}» porta a ${s.u}, che non esiste`);
+  else if (a && !uscite.get(g)?.includes(` id="${a}"`)) errori.push(`conoscenze: «${s.t}» porta all'ancora rotta ${s.u}`);
+}
+const righeSapere = `[\n${daSapere.map((s) => JSON.stringify(s)).join(",\n")}\n]`, avvertenza = "/* Generato da tools/sito/build.mjs: non modificare a mano. */\n";
+uscite.set("sito/dati/conoscenze.js", `${avvertenza}window.TrConoscenze = ${righeSapere};\n`);
+uscite.set("supabase/functions/assistente/conoscenze.mjs", `${avvertenza}export const PAGINE = ${JSON.stringify(PAGINE.filter((p) => !p.nascosta).map((p) => [p.gruppo, p.nome, `sito/${p.slug}.html`, p.lead]), null, 1)};
+export const CONOSCENZE = ${righeSapere};\n`);
+uscite.set("supabase/functions/assistente/ricerca.js", "/* Copia di sito/risorse/assistente-ricerca.js, scritta da tools/sito/build.mjs: si modifica l'originale. */\n" + leggi("sito/risorse/assistente-ricerca.js"));
 
 // Ogni rimando interno deve arrivare da qualche parte
 for (const [f, h] of uscite) if (f.endsWith(".html")) for (const m of h.matchAll(/(?:href|src)="([^"#?]*)(\?[^"#]*)?(?:#([^"]*))?"/g)) {

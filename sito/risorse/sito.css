@@ -292,7 +292,57 @@ html { scroll-padding-top: var(--tr-space-6); }
 .cerca__esiti span { color: var(--tr-ink-400); }
 .cerca__esiti span:last-child { grid-column: 1 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cerca__esiti [aria-selected="true"] a { border-left-color: var(--tr-brand-500); background: var(--tr-paper); }
-.cerca__nota { margin: 0; padding: var(--tr-space-3) var(--tr-space-5); font-size: 13px; color: var(--tr-ink-400); }
+.cerca__piede { display: flex; align-items: center; justify-content: space-between; gap: var(--tr-space-4); min-height: 48px; padding: var(--tr-space-2) var(--tr-space-5); border-top: var(--tr-rule-thin) solid var(--tr-border-soft-2); }
+.cerca__piede .tr-btn { flex: none; }
+.cerca__nota { margin: 0; font-size: 13px; color: var(--tr-ink-400); }
+
+/* ---- Assistente ----
+   Una colonna accanto alla pagina, non sopra: chi segue un link legge la regola
+   con la risposta ancora davanti. Sotto i 1100px non c'e' posto e la copre. */
+.solo-voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chiedi-apri { display: flex; align-items: center; justify-content: space-between; margin: 0 var(--tr-space-5) var(--tr-space-4); padding: var(--tr-space-1) var(--tr-space-3) var(--tr-space-1) 0; border: 0; background: none; font: var(--tr-weight-semibold) 14px/1.4 var(--tr-font-display); color: var(--tr-brand-700); cursor: pointer; text-align: left; }
+.chiedi-apri i { font-style: normal; }
+.chiedi-apri:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.home__chiedi { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--tr-space-4); margin: var(--tr-space-3) 0 0; font-size: var(--tr-text-body); color: var(--tr-ink-600); }
+.assistente { --assistente-w: 420px; position: fixed; inset: 0 0 0 auto; z-index: 30; width: min(var(--assistente-w), 100vw); display: flex; flex-direction: column; background: var(--tr-surface); border-left: var(--tr-rule-thin) solid var(--tr-border-soft-2); color: var(--tr-ink-600); }
+.assistente__testa { display: flex; align-items: center; gap: var(--tr-space-3); padding: var(--tr-space-4) var(--tr-space-4) var(--tr-space-3) var(--tr-space-5); }
+.assistente__testa h2 { flex: 1; margin: 0; font-weight: var(--tr-weight-semibold); font-size: 16px; color: var(--tr-ink-900); }
+.assistente__lista { flex: 1; min-height: 0; overflow-y: auto; padding: var(--tr-space-3) var(--tr-space-5) var(--tr-space-6); font-size: 15px; line-height: 1.55; overflow-wrap: break-word; scrollbar-width: thin; }
+.assistente__inizio p { margin: 0 0 var(--tr-space-5); }
+.assistente__inizio ul { margin: 0; padding: 0; list-style: none; }
+.assistente__inizio .tr-btn { height: auto; min-height: var(--tr-btn-h-sm); padding-block: var(--tr-space-2); font: var(--tr-weight-body) 15px/1.4 var(--tr-font-display); letter-spacing: 0; text-transform: none; text-align: left; white-space: normal; }
+.assistente__domanda { margin-top: var(--tr-space-6); }
+.assistente__domanda:first-child { margin-top: 0; }
+.assistente__domanda p { margin: 0; font-weight: var(--tr-weight-semibold); font-size: 16px; line-height: 1.4; color: var(--tr-ink-900); white-space: pre-line; }
+.assistente__risposta, .assistente__attesa { margin-top: var(--tr-space-3); }
+.assistente__nota { margin: 0 0 var(--tr-space-3); font-size: 13px; line-height: 1.5; color: var(--tr-ink-400); }
+.assistente__testo > * { margin: 0 0 var(--tr-space-3); }
+.assistente__testo :is(ul, ol) { padding-left: var(--tr-space-5); }
+.assistente__testo li { margin-bottom: var(--tr-space-1); }
+.assistente__testo li::marker { color: var(--tr-brand-500); }
+.assistente__testo strong { font-weight: var(--tr-weight-semibold); color: var(--tr-ink-900); }
+.assistente__testo a { color: var(--tr-brand-700); text-underline-offset: 3px; text-decoration-color: var(--tr-brand-300); }
+.assistente .codice { background: var(--tr-paper); }
+.assistente .codice pre { padding: var(--tr-space-7) var(--tr-space-4) var(--tr-space-4); max-height: 300px; font-size: 12px; }
+.assistente .codice__copia { right: var(--tr-space-4); background: var(--tr-paper); }
+.assistente__fonti { margin: var(--tr-space-4) 0 0; padding: 0; list-style: none; border-top: var(--tr-rule-thin) solid var(--tr-border-soft-2); }
+.assistente__fonti a { display: flex; align-items: center; justify-content: space-between; gap: var(--tr-space-3); padding: var(--tr-space-3) 0; border-bottom: var(--tr-rule-thin) solid var(--tr-border-soft-2); font-size: 14px; line-height: 1.4; color: var(--tr-brand-700); text-decoration: none; }
+.assistente__fonti a:hover { border-bottom-color: var(--tr-brand-500); }
+.assistente__modulo { padding: var(--tr-space-3) var(--tr-space-5) var(--tr-space-4); }
+.assistente__campo { display: flex; align-items: flex-end; border: var(--tr-rule-thin) solid var(--tr-border-soft-2); border-radius: var(--tr-radius-ui); }
+.assistente__campo:focus-within { border-color: var(--tr-brand-500); }
+.assistente__campo textarea { flex: 1; min-width: 0; height: 42px; padding: 10px 0 10px var(--tr-space-3); border: 0; outline: 0 !important; background: none; resize: none; font: 16px/1.35 var(--tr-font-display); color: var(--tr-ink-900); }
+.assistente__campo textarea::placeholder { color: var(--tr-ink-400); }
+.assistente__avviso { margin: var(--tr-space-2) 0 0; font-size: 12px; line-height: 1.5; color: var(--tr-ink-400); }
+@media (min-width: 1101px) {
+  .ha-assistente:not(.sito--editor) .corpo { margin-right: 420px; }
+  .ha-assistente .tr-toast-region { right: calc(420px + var(--tr-space-6)); }
+}
+@media (min-width: 1101px) and (max-width: 1760px) {
+  .ha-assistente .corpo:not(.corpo--editor) { grid-template-columns: minmax(0, 860px); padding-inline: var(--tr-space-6); }
+  .ha-assistente .indice, .ha-assistente .home__testa > .tr-watermark { display: none; }
+  .ha-assistente .home__sezione { grid-template-columns: minmax(0, 1fr); gap: var(--tr-space-4); }
+}
 
 /* ---- Archivio ---- */
 .archivio { margin-top: var(--tr-space-6); }
@@ -367,7 +417,8 @@ html { scroll-padding-top: var(--tr-space-6); }
   .lato__testa { order: 1; flex: 1; padding: var(--tr-space-2) var(--tr-space-4); gap: var(--tr-space-4); }
   .lato__apri { display: inline-flex; order: 3; }
   .cerca-apri { order: 2; margin: 0 var(--tr-space-4) 0 0; border: 0; padding: 0; }
-  .cerca-apri span:nth-child(2), .cerca-apri kbd { display: none; }
+  .cerca-apri span:nth-child(2), .cerca-apri kbd, .chiedi-apri kbd, .chiedi-apri i { display: none; }
+  .chiedi-apri { order: 1; margin: 0 var(--tr-space-2) 0 0; padding: var(--tr-space-3) var(--tr-space-2); }
   .cerca-apri { width: var(--tr-field-h-compact); justify-content: center; }
   .menu { display: none; order: 4; flex: 1 0 100%; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); columns: 2; column-gap: 0; }
   .menu__gruppo { break-inside: auto; }
@@ -426,8 +477,8 @@ html { scroll-padding-top: var(--tr-space-6); }
    Dall'editor escono solo i fogli, a grandezza vera. Le pagine di regole si
    stampano senza cornice. */
 @media print {
-  .lato, .indice, .vicini, .cerca, .tr-toast-region, .esempio__codice, .codice__copia, .pagina__file { display: none !important; }
-  .corpo { display: block; margin: 0; padding: 0; }
+  .lato, .indice, .vicini, .cerca, .assistente, .tr-toast-region, .esempio__codice, .codice__copia, .pagina__file { display: none !important; }
+  .corpo { display: block; margin: 0 !important; padding: 0; }
   .sito:not(.sito--editor) .pagina { padding: 15mm; }
   .editor { display: block; height: auto; }
   .editor__barra, .editor__modulo, .editor__avvisi { display: none !important; }

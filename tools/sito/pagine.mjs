@@ -122,3 +122,27 @@ export const MODELLI = [
   { nome: "Carta intestata", codice: "Lettera", testo: "Lettere e comunicazioni: colophon completo sulla prima pagina, compatto dalla seconda.", anteprima: "carta-intestata", tipo: "lettera",
     file: ["office/carta-intestata.dotx", "office/carta-intestata.docx"] },
 ];
+
+// L'assistente. `servizio` e' l'indirizzo della funzione che parla con Claude
+// (supabase/functions/assistente). Vuoto: risponde la ricerca del browser, senza
+// rete. La chiave API non si scrive MAI qui: il sito e' pubblico.
+export const ASSISTENTE = { servizio: "" };
+
+// Come si usa il sito: quello che le pagine non dicono perche' lo fanno. Serve
+// solo all'assistente. Le regole del design system non si scrivono qui.
+export const GUIDE = [
+  { titolo: "Creare un preventivo", dove: "sito/documento.html?nuovo=preventivo",
+    testo: ["Si apre un nuovo preventivo, si compilano i campi a sinistra e il foglio si aggiorna a destra.", "Le voci hanno quantità, prezzo, sconto e IVA: i totali si calcolano da soli.", "Il documento si salva da solo in questo browser e si ritrova nell'archivio. Il numero proposto non è un registro di protocollo: va verificato."] },
+  { titolo: "Esportare un documento in PDF o in Word", dove: "sito/documenti.html",
+    testo: ["Nell'archivio si apre il documento. In alto a destra «Stampa o PDF» apre la stampa del browser: come destinazione si sceglie «Salva come PDF».", "Il pulsante «Word» scarica il file .docx compilato, da rifinire in Word."] },
+  { titolo: "Creare un verbale, una lettera o un documento protocollato", dove: "sito/documenti.html",
+    testo: ["Nell'archivio, in alto, c'è un pulsante per ciascun tipo: Preventivo, Documento protocollato, Verbale, Lettera.", "Chi preferisce lavorare in Word scarica il modello vuoto dalla pagina Modelli da scaricare."] },
+  { titolo: "Spostare o conservare l'archivio dei documenti", dove: "sito/documenti.html",
+    testo: ["I documenti stanno solo nel browser di chi li scrive: i colleghi non li vedono e svuotare i dati del browser li cancella.", "«Esporta archivio» ne fa un file; «Importa» lo ricarica su un altro computer."] },
+  { titolo: "Scaricare il logo in SVG o in PNG", dove: "sito/download.html#loghi",
+    testo: ["Sotto ogni logo ci sono due pulsanti: SVG per il web e la stampa, PNG a fondo trasparente per Word e PowerPoint.", "Quando il logo viaggia da solo, su fondo chiaro, si usa il logo completo."] },
+  { titolo: "Preparare la firma email", dove: "sito/firma-email.html#componi",
+    testo: ["Si compilano nome, ruolo e recapiti, si preme «Copia la firma» e si incolla in Gmail (Impostazioni, Generali, Firma) o in Outlook (Nuovo messaggio, Firma, Firme)."] },
+  { titolo: "Copiare un token o un'icona", dove: "sito/token.html",
+    testo: ["Nella pagina dei token un clic sulla riga copia var(--tr-…). Nella pagina delle icone un clic copia il markup, la classe o l'SVG, secondo la scelta in alto."] },
+];

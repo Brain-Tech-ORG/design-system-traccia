@@ -1,0 +1,4 @@
+# Il sito e' pubblico e non ha accessi: la funzione si chiama senza token.
+# A chi puo' chiamarla e quanto pensa supabase/functions/assistente/risposta.mjs.
+[functions.assistente]
+verify_jwt = false

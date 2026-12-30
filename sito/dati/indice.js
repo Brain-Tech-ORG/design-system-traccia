@@ -8,6 +8,7 @@ window.TrIndice = [{"t":"Pagina","n":"Per iniziare","u":"sito/per-iniziare.html"
 {"t":"Pagina","n":"Struttura e sito","u":"sito/repository.html","d":"Dove sta ogni cosa e come si rigenera ciò che è generato, questo sito compreso."},
 {"t":"Sezione","n":"Struttura del repository","u":"sito/repository.html#struttura-del-repository","d":"Struttura e sito"},
 {"t":"Sezione","n":"Il sito","u":"sito/repository.html#il-sito","d":"Struttura e sito"},
+{"t":"Sezione","n":"L'assistente","u":"sito/repository.html#lassistente","d":"Struttura e sito"},
 {"t":"Pagina","n":"Marca","u":"sito/marca.html","d":"Chevron, wordmark, nomi dei prodotti e i due asset di sfondo."},
 {"t":"Sezione","n":"Watermark","u":"sito/marca.html#esempio-watermark","d":"Marca"},
 {"t":"Sezione","n":"Conchiglia","u":"sito/marca.html#esempio-conchiglia","d":"Marca"},

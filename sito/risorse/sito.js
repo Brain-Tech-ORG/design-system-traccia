@@ -140,7 +140,7 @@
       if (!v.d) { a.children[2].remove(); }
       esiti.appendChild(li);
     });
-    nota.textContent = !campo.value.trim() ? '' : r.length ? r.length + (r.length === 1 ? ' risultato' : ' risultati') + (r.length > 40 ? ', i primi 40' : '') : 'Niente con «' + campo.value.trim() + '». Prova con meno lettere.';
+    nota.textContent = !campo.value.trim() ? '' : r.length ? r.length + (r.length === 1 ? ' risultato' : ' risultati') + (r.length > 40 ? ', i primi 40' : '') : 'Niente con «' + campo.value.trim() + '». Prova con meno lettere, oppure chiedilo a parole.';
     punta(0);
   }
   function punta(i) {
