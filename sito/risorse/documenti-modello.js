@@ -65,8 +65,50 @@
       'In caso di contratti pluriennali ovvero senza rinnovo tacito, eventuale disdetta va comunicata almeno 6 mesi prima della scadenza del contratto a mezzo PEC all’indirizzo commerciale@pec.latraccia.it. Eventuali penali per disdetta anticipata sono indicate nell’offerta di fornitura e/o manutenzione.'
     ] }
   ];
+  /* ---- Descrizione dei servizi ----
+     La prima parte dello stesso modello aziendale. Il repository e il sito sono
+     pubblici: le tariffe giornaliere non si scrivono qui, si compilano sul
+     singolo preventivo. DA_COMPILARE segna il punto, e l'editor avvisa finche'
+     ne resta uno. */
+  var DA_COMPILARE = '€ ……';
+  var SERVIZI = [
+    { titolo: 'Hot line telefonica', testo: [
+      'Con la hot line l’Utente potrà segnalare malfunzionamenti, richiedere chiarimenti sugli applicativi o richiedere assistenza sul loro utilizzo. Effettuata a seguito di richiesta da parte dell’Utente, sarà evasa in tempo reale: il servizio sarà disponibile tutti i giorni dal lunedì al venerdì nelle ore 9.00/18.00.'
+    ] },
+    { titolo: 'Teleassistenza', testo: [
+      'Effettuata su chiamata dell’Utente, fornisce una soluzione comprensiva di un numero di interventi illimitato; disponibile tutti i giorni dal lunedì al venerdì dalle ore 9.00/18.00.'
+    ] },
+    { titolo: 'Manutenzione adeguativa', testo: [
+      'Necessaria a seguito di disposizioni legislative regionali/nazionali, ovvero per miglioramenti che la scrivente deciderà di apportare in seguito a sviluppi tecnologici.'
+    ] },
+    { titolo: 'Manutenzione correttiva', testo: [
+      'Ha come obiettivo la piena funzionalità del sistema mediante:',
+      '- ripristino delle caratteristiche del software applicativo in esercizio venute meno a seguito di malfunzionamenti;',
+      '- mantenimento delle caratteristiche operative e/o di funzionamento a fronte di adeguamento e/o miglioramento dell’infrastruttura tecnologica dell’ente;',
+      '- miglioramento del sistema relativamente a prestazioni, facilità d’uso, robustezza del software e sicurezza;',
+      '- costante, efficace e tempestivo aggiornamento delle funzionalità del software in uso per esigenze derivanti da variazioni normative e/o organizzative previste da leggi e normative;',
+      '- supporto al salvataggio periodico ed eventuale ripristino della base dati;',
+      '- supporto alla diagnostica ed interventi di primo livello relativi all’RDBMS utilizzato.'
+    ] },
+    { titolo: 'Gestione ticket', testo: [
+      'Il servizio consente all’Utente di comunicare nuove richieste e anomalie riscontrate attraverso l’invio di una mail all’indirizzo gepadial@latraccia.it. La richiesta raggiunge i membri del team di progetto, che la valutano e la verificano. L’Utente potrà seguirne lo stato di avanzamento, qualora approvata dal gruppo di lavoro in accordo con l’Utente stesso.'
+    ] },
+    { titolo: 'Teleconferenza', testo: [
+      'Possibilità di concordare sessioni formative senza costi aggiuntivi.'
+    ] },
+    { titolo: 'Interventi in loco e da remoto', testo: [
+      'Su esplicita richiesta formalizzata con ordine tracciabile, la Cooperativa La Traccia fornisce servizi di:',
+      '- installazione delle nuove versioni del software;',
+      '- formazione del personale;',
+      '- supporto operativo all’utilizzo del software.',
+      'Il servizio, non previsto nel servizio di manutenzione e teleassistenza, verrà fornito dalla Cooperativa La Traccia alla tariffa, oltre ad I.V.A., per ogni giorno/uomo erogato, di:',
+      '- presso il cliente: ' + DA_COMPILARE + ' (' + DA_COMPILARE + ' per sabato e/o festivi), minimo fatturabile n. 2 gg;',
+      '- da remoto: ' + DA_COMPILARE + ' (' + DA_COMPILARE + ' per sabato e/o festivi).'
+    ] }
+  ];
   /* Una copia ogni volta: l'editor la modifica sul singolo preventivo. */
-  function noteLegali() { return NOTE_LEGALI.map(function (c) { return { titolo: c.titolo, testo: c.testo.join('\n') }; }); }
+  function copia(testi) { return testi.map(function (c) { return { titolo: c.titolo, testo: c.testo.join('\n') }; }); }
+  var STANDARD = { noteLegali: function () { return copia(NOTE_LEGALI); }, descrizioneServizi: function () { return copia(SERVIZI); } };
 
   /* ---- Tipi di documento ----
      I codici modello sono quelli gia' in uso nelle copertine d'esempio
@@ -233,7 +275,9 @@
       doc.condizioni = ['Tempi di consegna', 'Modalità di pagamento', 'Assistenza e garanzia', 'Esclusioni']
         .map(function (x) { return { titolo: x, testo: '' }; });
       doc.legali = true;
-      doc.noteLegali = noteLegali();
+      doc.noteLegali = STANDARD.noteLegali();
+      doc.servizi = true;
+      doc.descrizioneServizi = STANDARD.descrizioneServizi();
       doc.accettazione = true;
     }
     if (tipo === 'documento') {
@@ -288,6 +332,9 @@
     });
   }
 
+  /* Un titolo senza testo non va sul foglio. */
+  function conTesto(elenco) { return sezioniPiene((elenco || []).filter(function (x) { return String(x.testo || '').trim(); })); }
+
   function vista(doc) {
     var t = TIPI[doc.tipo], c = doc.cliente || {}, tit = chiave(doc.oggetto);
     var v = {
@@ -318,9 +365,11 @@
         return { nome: (r.senzaImposta ? r.nome : 'IVA ' + r.nome) + ' su ' + euro(r.base), imposta: euro(r.imposta) };
       });
       v.totale = euro(tot.totale);
-      v.condizioni = sezioniPiene((doc.condizioni || []).filter(function (x) { return String(x.testo || '').trim(); }));
+      v.condizioni = conTesto(doc.condizioni);
       v.haCondizioni = v.condizioni.length > 0;
-      v.noteLegali = doc.legali ? sezioniPiene((doc.noteLegali || []).filter(function (x) { return String(x.testo || '').trim(); })) : [];
+      v.descrizioneServizi = doc.servizi ? conTesto(doc.descrizioneServizi) : [];
+      v.haServizi = v.descrizioneServizi.length > 0;
+      v.noteLegali = doc.legali ? conTesto(doc.noteLegali) : [];
       v.haNoteLegali = v.noteLegali.length > 0;
       v.accettazione = !!doc.accettazione;
       /* La seconda firma richiama le clausole per numero: il numero viene dal
@@ -487,6 +536,10 @@
         b.push({ html: eyebrow('Condizioni', 'tr-doc__stacco'), conProssimo: true });
         b.push.apply(b, sezioniHtml(v.condizioni));
       }
+      if (v.haServizi) {
+        b.push({ html: eyebrow('Descrizione dei servizi', 'tr-doc__stacco'), conProssimo: true });
+        b.push.apply(b, sezioniHtml(v.descrizioneServizi));
+      }
       if (v.haNoteLegali) {
         b.push({ html: eyebrow('Note legali', 'tr-doc__stacco'), conProssimo: true });
         b.push.apply(b, sezioniHtml(v.noteLegali, true));
@@ -648,7 +701,7 @@
     EMITTENTE: EMITTENTE, TIPI: TIPI, STATI: STATI, ALIQUOTE: ALIQUOTE,
     leggiNumero: leggiNumero, numero: numero, euro: euro, data: data, dataEstesa: dataEstesa, oggi: oggi,
     importoRiga: importoRiga, totali: totali, scadenza: scadenza, statoEffettivo: statoEffettivo,
-    nuovo: nuovo, noteLegali: noteLegali, voceVuota: voceVuota, prossimo: prossimo, id: id,
+    nuovo: nuovo, STANDARD: STANDARD, DA_COMPILARE: DA_COMPILARE, voceVuota: voceVuota, prossimo: prossimo, id: id,
     vista: vista, pezzi: pezzi, impagina: impagina, nomeFile: nomeFile, escape: h
   };
 });

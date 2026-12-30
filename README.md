@@ -40,7 +40,7 @@ niente gradienti, niente emoji, molto bianco.
 ├── office/
 │   ├── carta-intestata.dotx      Carta intestata Word: il modello da usare
 │   ├── carta-intestata.docx      Lo stesso file, apribile come documento
-│   ├── preventivo.dotx .docx     Preventivo: copertina, voci, totali, condizioni, note legali, firme
+│   ├── preventivo.dotx .docx     Preventivo: copertina, voci, totali, condizioni, servizi, note legali, firme
 │   ├── documento-protocollato.*  Relazioni e progetti: copertina e sezioni numerate
 │   ├── verbale-riunione.*        Verbale: partecipanti, decisioni, attivita' concordate
 │   ├── computo-economico.xlsx    Computo con formule: sconto, importo, IVA per aliquota
@@ -2423,13 +2423,14 @@ non lascia mai un titolo solo in fondo.
 ciascuna aliquota. E' la somma che chi riceve rifa' a mano dalle righe stampate, e deve
 tornargli. Editor, Word e computo Excel usano la stessa regola.
 
-**Le note legali fanno parte del preventivo.** Ogni preventivo nuovo le ha gia', numerate,
-dopo le condizioni; in fondo il cliente firma due volte, per accettazione e per approvare
-le clausole ai sensi degli artt. 1341 e 1342 del codice civile. Il testo sta in un posto
-solo, `NOTE_LEGALI` in [`sito/risorse/documenti-modello.js`](sito/risorse/documenti-modello.js):
+**Descrizione dei servizi e note legali fanno parte del preventivo.** Ogni preventivo nuovo
+le ha gia', dopo le condizioni. Le clausole sono numerate, e in fondo il cliente firma due
+volte: per accettazione e per approvare le clausole ai sensi degli artt. 1341 e 1342 del codice civile. Il testo sta in un posto
+solo, `SERVIZI` e `NOTE_LEGALI` in [`sito/risorse/documenti-modello.js`](sito/risorse/documenti-modello.js):
 da li' lo prendono l'editor e il modello Word. E' un testo contrattuale: lo cambia chi ne
 risponde, non chi impagina. Un preventivo gia' inviato quando le note non c'erano resta
-com'era.
+com'era. Le tariffe giornaliere non stanno nel testo standard, perche' questo repository e'
+pubblico: si scrivono sul singolo preventivo, e l'editor avvisa finche' mancano.
 
 ### Stampa
 

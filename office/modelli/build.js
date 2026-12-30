@@ -166,6 +166,7 @@ const preventivo = [
     ], CORSIA, { valign: VerticalAlign.TOP }),
   ] })]),
   ...blocco("haCondizioni", eyebrow("Condizioni"), ...sezioni("condizioni")),
+  ...blocco("haServizi", eyebrow("Descrizione dei servizi"), ...sezioni("descrizioneServizi")),
   ...blocco("haNoteLegali", eyebrow("Note legali"), ...sezioni("noteLegali", true)),
   ...blocco("accettazione", ...firmaCliente("Per accettazione", "Il cliente accetta la presente offerta n. {{numero}} del {{data}}.")),
   ...blocco("approvazione", ...firmaCliente("Approvazione delle note legali", "{{approvazioneTesto}}")),

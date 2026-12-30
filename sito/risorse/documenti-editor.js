@@ -54,6 +54,9 @@
     noteLegali: { una: 'Clausola', aggiungi: 'Aggiungi clausola', vuota: function () { return { titolo: '', testo: '' }; }, riga: function (p) {
       return campo(p + 'titolo', 'Titolo') + campo(p + 'testo', 'Testo', { righe: 6 });
     } },
+    descrizioneServizi: { una: 'Servizio', aggiungi: 'Aggiungi servizio', vuota: function () { return { titolo: '', testo: '' }; }, riga: function (p) {
+      return campo(p + 'titolo', 'Titolo') + campo(p + 'testo', 'Testo', { righe: 6 });
+    } },
     sezioni: { una: 'Sezione', aggiungi: 'Aggiungi sezione', vuota: function () { return { titolo: '', testo: '' }; }, riga: function (p) {
       return campo(p + 'titolo', 'Titolo') + campo(p + 'testo', 'Testo', { righe: 6 });
     } },
@@ -89,6 +92,11 @@
   function parteElenco(titolo, nome, nota) {
     return parte(titolo, (nota ? '<p class="parte__nota">' + nota + '</p>' : '') + '<div data-elenco="' + nome + '">' + elenco(nome) + '</div>' + (nome === 'voci' ? '<div class="somma"><span>Totale IVA inclusa</span><output id="e-totale"></output></div>' : ''));
   }
+  /* Una sezione che nasce gia' scritta: si spegne, si ritocca, si riporta com'era. */
+  function parteStandard(titolo, acceso, nome, dice, nota) {
+    return parte(titolo, interruttore(acceso, dice) + '<p class="parte__nota">' + nota + '</p><div data-elenco="' + nome + '">' + elenco(nome) + '</div>' +
+      '<button class="tr-btn tr-btn--quiet tr-btn--sm" type="button" data-ripristina="' + nome + '" data-dice="' + titolo + '">Rimetti il testo standard</button>', { chiusa: true });
+  }
   var ELENCO_NOTA = 'Ogni a capo apre un paragrafo. Una riga che comincia con un trattino diventa una voce di elenco.';
 
   function costruisci() {
@@ -107,10 +115,10 @@
     if (doc.tipo === 'preventivo') {
       p.push(parteElenco('Voci economiche', 'voci'));
       p.push(parteElenco('Condizioni', 'condizioni', 'Quelle senza testo non vanno sul foglio.'));
-      p.push(parte('Note legali', interruttore('legali', 'Note legali sul foglio') +
-        '<p class="parte__nota">È il testo standard delle offerte. La clausola sul pagamento dice 60 giorni: se nelle Condizioni scrivi un termine diverso, correggila.</p>' +
-        '<div data-elenco="noteLegali">' + elenco('noteLegali') + '</div>' +
-        '<button class="tr-btn tr-btn--quiet tr-btn--sm" type="button" data-ripristina>Rimetti il testo standard</button>', { chiusa: true }));
+      p.push(parteStandard('Descrizione dei servizi', 'servizi', 'descrizioneServizi', 'Descrizione dei servizi sul foglio',
+        'Scrivi le tariffe giornaliere in «Interventi in loco e da remoto», al posto dei puntini. Se il prodotto non è GePaDial, cambia l\'indirizzo in «Gestione ticket».'));
+      p.push(parteStandard('Note legali', 'legali', 'noteLegali', 'Note legali sul foglio',
+        'È il testo standard delle offerte. La clausola sul pagamento dice 60 giorni: se nelle Condizioni scrivi un termine diverso, correggila.'));
       p.push(parte('Accettazione', interruttore('accettazione', 'Riquadro per la firma del cliente') +
         '<p class="parte__nota">Con le note legali c\'è anche la seconda firma, per gli artt. 1341 e 1342 del codice civile.</p>'));
     }
@@ -156,6 +164,9 @@
       if (e) { guai.push((m ? 'Voce ' + (+m[1] + 1) + ', ' + m[2].replace('quantita', 'quantità') : 'Validità') + ': «' + v + '» non è valido.'); }
       segna(el, e);
     });
+    if (doc.servizi && doc.descrizioneServizi.some(function (s) { return s.testo.indexOf(T.DA_COMPILARE) >= 0; })) {
+      guai.push('Nella descrizione dei servizi mancano le tariffe giornaliere.');
+    }
     var num = $('c-numero');
     if (num) {
       var doppio = doc.numero.trim() && altri.some(function (d) { return d.tipo === doc.tipo && d.numero.trim() === doc.numero.trim(); });
@@ -247,10 +258,12 @@
   modulo.addEventListener('click', function (e) {
     var sw = e.target.closest('[data-interruttore]');
     if (sw) { var on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', on); imposta(sw.getAttribute('data-interruttore'), on); cambiato(); return; }
-    if (e.target.closest('[data-ripristina]')) {
-      var prima = doc.noteLegali, note = function (l) { doc.noteLegali = l; modulo.querySelector('[data-elenco="noteLegali"]').innerHTML = elenco('noteLegali'); cambiato(); };
-      note(T.noteLegali());
-      S.messaggio('Note legali: rimesso il testo standard.', 'info', { nome: 'Annulla', fai: function () { note(prima); } });
+    var rip = e.target.closest('[data-ripristina]');
+    if (rip) {
+      var quale = rip.getAttribute('data-ripristina'), prima = doc[quale];
+      var metti = function (l) { doc[quale] = l; modulo.querySelector('[data-elenco="' + quale + '"]').innerHTML = elenco(quale); cambiato(); };
+      metti(T.STANDARD[quale]());
+      S.messaggio(rip.getAttribute('data-dice') + ': rimesso il testo standard.', 'info', { nome: 'Annulla', fai: function () { metti(prima); } });
       return;
     }
     var b = e.target.closest('[data-fai]');
