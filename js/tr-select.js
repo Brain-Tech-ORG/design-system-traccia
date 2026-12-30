@@ -429,6 +429,11 @@
     };
     this.panel.addEventListener('click', this.onPanelClick);
 
+    // Premere su una voce non deve togliere il fuoco al trigger: il blur
+    // chiuderebbe il pannello prima che arrivi il click, e la scelta andrebbe persa.
+    this.onPanelDown = function (e) { if (e.target !== self.searchInput) { e.preventDefault(); } };
+    this.panel.addEventListener('mousedown', this.onPanelDown);
+
     this.onPanelMove = function (e) {
       var li = e.target.closest ? e.target.closest('.tr-select__option') : null;
       if (li && li.getAttribute('aria-disabled') !== 'true') {
@@ -478,6 +483,7 @@
     this.trigger.removeEventListener('blur', this.onTriggerBlur);
     this.trigger.removeEventListener('keydown', this.onKeyDown);
     this.panel.removeEventListener('click', this.onPanelClick);
+    this.panel.removeEventListener('mousedown', this.onPanelDown);
     this.panel.removeEventListener('pointermove', this.onPanelMove);
     this.native.removeEventListener('change', this.onNativeChange);
     if (this.searchInput) {
