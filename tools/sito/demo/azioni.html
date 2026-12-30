@@ -1,0 +1,58 @@
+<!-- @esempio Gerarchia | A distinguerle è solo il colore dell'inchiostro. -->
+<div class="tr-btn-group">
+  <button class="tr-btn tr-btn--primary" type="button">Primaria</button>
+  <button class="tr-btn tr-btn--secondary" type="button">Secondaria</button>
+  <button class="tr-btn tr-btn--neutral" type="button">Annulla</button>
+  <button class="tr-btn tr-btn--quiet" type="button">Di servizio</button>
+  <button class="tr-btn tr-btn--danger" type="button">Elimina</button>
+</div>
+
+<!-- @esempio Con icona | In coda l'icona accompagna il gesto; da sola vuole aria-label. -->
+<div class="tr-btn-group">
+  <button class="tr-btn tr-btn--primary" type="button">
+    <span class="tr-icon tr-icon--download" aria-hidden="true"></span><span>Scarica il referto</span>
+  </button>
+  <button class="tr-btn tr-btn--secondary" type="button">
+    <span>Apri il registro</span><span class="tr-icon tr-icon--arrow-right" aria-hidden="true"></span>
+  </button>
+  <button class="tr-btn tr-btn--quiet tr-btn--sm" type="button">
+    <span class="tr-icon tr-icon--sliders" aria-hidden="true"></span><span>Filtri</span>
+  </button>
+  <button class="tr-btn tr-btn--danger" type="button">
+    <span class="tr-icon tr-icon--trash" aria-hidden="true"></span><span>Elimina</span>
+  </button>
+  <button class="tr-btn tr-btn--secondary" type="button">
+    <span class="tr-icon tr-icon--save" aria-hidden="true"></span><span>Salva</span>
+  </button>
+  <button class="tr-btn tr-btn--primary" type="button" disabled>
+    <span class="tr-icon tr-icon--upload" aria-hidden="true"></span><span>Carica</span>
+  </button>
+  <button class="tr-btn tr-btn--icon" type="button" aria-label="Modifica la voce">
+    <span class="tr-icon tr-icon--edit" aria-hidden="true"></span>
+  </button>
+  <button class="tr-btn tr-btn--icon tr-btn--danger" type="button" aria-label="Elimina la voce">
+    <span class="tr-icon tr-icon--trash" aria-hidden="true"></span>
+  </button>
+  <button class="tr-btn tr-btn--icon" type="button" aria-label="Chiudi il pannello" disabled>
+    <span class="tr-icon tr-icon--close" aria-hidden="true"></span>
+  </button>
+</div>
+
+<!-- @esempio Misure -->
+<div class="tr-btn-group">
+  <button class="tr-btn tr-btn--primary tr-btn--sm" type="button">Piccola</button>
+  <button class="tr-btn tr-btn--primary" type="button">Corrente</button>
+  <button class="tr-btn tr-btn--primary tr-btn--lg" type="button">Grande</button>
+</div>
+
+<!-- @esempio In attesa | aria-busy spegne il filetto e mette il cursore d'attesa. -->
+<button class="tr-btn tr-btn--primary" type="button" aria-busy="true">
+  <span class="tr-spinner tr-spinner--inherit">
+    <span class="tr-spinner__seq">
+      <svg class="tr-spinner__mark" width="12" height="15" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+      <svg class="tr-spinner__mark" width="12" height="15" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+      <svg class="tr-spinner__mark" width="12" height="15" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+    </span>
+  </span>
+  Verifica in corso
+</button>

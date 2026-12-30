@@ -1,0 +1,266 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocco introduttivo — La Traccia Design System</title>
+<meta name="description" content="Come si apre una pagina di contenuto: hero, pannello, dato e testo.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html" aria-current="page">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Struttura di pagina</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Blocco <em>introduttivo</em></h1>
+  <p class="pagina__lead">Come si apre una pagina di contenuto: hero, pannello, dato e testo.</p>
+  <p class="pagina__file"><a href="../css/traccia.css" download title="Scarica css/traccia.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia.css</a><a href="../js/tr-parallax.js" download title="Scarica js/tr-parallax.js"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>js/tr-parallax.js</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-hero-fotografico">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Hero fotografico</h3>
+    <p class="esempio__nota">L'immagine scorre più lenta della pagina: è l'unico movimento ammesso.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--nudo">
+<section class="tr-hero" data-tr-parallax="hero">
+  <div class="tr-hero__bg" data-tr-parallax="bg" style="background-image:url(../assets/sede.jpg)"></div>
+  <div class="tr-hero__overlay"></div>
+  <div class="tr-hero__content" data-tr-parallax="content">
+    <span class="tr-mono tr-mono--wide">Referenze</span>
+    <h2 class="tr-h1" style="margin-top:16px">Dove lavora <em>La Traccia</em></h2>
+    <p class="tr-body" style="margin-top:16px">
+      L'immagine scorre più lenta della pagina e il testo sfuma: è l'unico movimento ammesso.
+    </p>
+  </div>
+</section>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>section</b> class=<u>&quot;tr-hero&quot;</u> data-tr-parallax=<u>&quot;hero&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-hero__bg&quot;</u> data-tr-parallax=<u>&quot;bg&quot;</u> style=<u>&quot;background-image:url(assets/sede.jpg)&quot;</u>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-hero__overlay&quot;</u>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-hero__content&quot;</u> data-tr-parallax=<u>&quot;content&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-mono tr-mono--wide&quot;</u>&gt;Referenze&lt;/<b>span</b>&gt;
+    &lt;<b>h2</b> class=<u>&quot;tr-h1&quot;</u> style=<u>&quot;margin-top:16px&quot;</u>&gt;Dove lavora &lt;<b>em</b>&gt;La Traccia&lt;/<b>em</b>&gt;&lt;/<b>h2</b>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-body&quot;</u> style=<u>&quot;margin-top:16px&quot;</u>&gt;
+      L'immagine scorre più lenta della pagina e il testo sfuma: è l'unico movimento ammesso.
+    &lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>section</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-dato-e-testo">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Dato e testo</h3>
+    <p class="esempio__nota">Sopra l'hero il pannello prende tr-panel--over e gli sale addosso.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--nudo">
+<div class="tr-panel">
+  <div class="tr-intro">
+    <aside class="tr-intro__aside">
+      <div class="tr-eyebrow">
+        <span class="tr-eyebrow__label">Referenze</span>
+        <span class="tr-eyebrow__line"></span>
+      </div>
+      <p class="tr-figure">
+        <span class="tr-figure__number">672</span>
+        <span class="tr-figure__label tr-mono tr-mono--muted">installazioni<br>in tutta Italia</span>
+      </p>
+      <dl class="tr-facts">
+        <div><dt>Prodotti</dt><dd>9</dd></div>
+        <div><dt>Aree</dt><dd>2</dd></div>
+        <div><dt>Regioni</dt><dd>22</dd></div>
+      </dl>
+    </aside>
+    <div class="tr-intro__main">
+      <h3 class="tr-h3 tr-intro__title">Leader in Italia nel software per sanità e <em>pubblica amministrazione</em></h3>
+      <p class="tr-intro__lead">
+        Dal 1985 progettiamo e manteniamo sistemi informativi per aziende sanitarie, enti locali
+        e imprese: software installato, seguito e aggiornato nel tempo, non venduto e lasciato.
+      </p>
+      <ol class="tr-numbered-list">
+        <li class="tr-numbered">
+          <span class="tr-circle tr-circle--outline">01</span>
+          <div>
+            <p class="tr-numbered__title">Nefrologia e dialisi</p>
+            <p class="tr-numbered__body">Cartella clinica di reparto, gestione delle sedute e dei trattamenti domiciliari.</p>
+          </div>
+        </li>
+        <li class="tr-numbered">
+          <span class="tr-circle tr-circle--outline">02</span>
+          <div>
+            <p class="tr-numbered__title">Anatomia patologica</p>
+            <p class="tr-numbered__body">Tracciabilità del campione dall'accettazione al referto, con firma digitale.</p>
+          </div>
+        </li>
+        <li class="tr-numbered">
+          <span class="tr-circle tr-circle--outline">03</span>
+          <div>
+            <p class="tr-numbered__title">Presenze e controllo accessi</p>
+            <p class="tr-numbered__body">Rilevazione automatica delle presenze del personale e gestione dei varchi.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="tr-intro__prose">
+        <p class="tr-body">
+          La cooperativa nasce a Matera e cresce con i propri clienti: i primi reparti di dialisi
+          informatizzati negli anni Novanta sono ancora in produzione, aggiornati versione dopo
+          versione. È il motivo per cui il numero a sinistra è il dato che apre la pagina: non
+          una promessa, ma un conteggio.
+        </p>
+        <p class="tr-body">
+          Le due aree — sanità e pubblica amministrazione — condividono la stessa piattaforma di
+          integrazione, gli stessi standard di interoperabilità e lo stesso gruppo di assistenza.
+          Ogni installazione è seguita da un referente che conosce la struttura e il suo
+          personale.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-panel&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-intro&quot;</u>&gt;
+    &lt;<b>aside</b> class=<u>&quot;tr-intro__aside&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-eyebrow&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-eyebrow__label&quot;</u>&gt;Referenze&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-eyebrow__line&quot;</u>&gt;&lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-figure&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-figure__number&quot;</u>&gt;672&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-figure__label tr-mono tr-mono--muted&quot;</u>&gt;installazioni&lt;<b>br</b>&gt;in tutta Italia&lt;/<b>span</b>&gt;
+      &lt;/<b>p</b>&gt;
+      &lt;<b>dl</b> class=<u>&quot;tr-facts&quot;</u>&gt;
+        &lt;<b>div</b>&gt;&lt;<b>dt</b>&gt;Prodotti&lt;/<b>dt</b>&gt;&lt;<b>dd</b>&gt;9&lt;/<b>dd</b>&gt;&lt;/<b>div</b>&gt;
+        &lt;<b>div</b>&gt;&lt;<b>dt</b>&gt;Aree&lt;/<b>dt</b>&gt;&lt;<b>dd</b>&gt;2&lt;/<b>dd</b>&gt;&lt;/<b>div</b>&gt;
+        &lt;<b>div</b>&gt;&lt;<b>dt</b>&gt;Regioni&lt;/<b>dt</b>&gt;&lt;<b>dd</b>&gt;22&lt;/<b>dd</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;/<b>dl</b>&gt;
+    &lt;/<b>aside</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-intro__main&quot;</u>&gt;
+      &lt;<b>h3</b> class=<u>&quot;tr-h3 tr-intro__title&quot;</u>&gt;Leader in Italia nel software per sanità e &lt;<b>em</b>&gt;pubblica amministrazione&lt;/<b>em</b>&gt;&lt;/<b>h3</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-intro__lead&quot;</u>&gt;
+        Dal 1985 progettiamo e manteniamo sistemi informativi per aziende sanitarie, enti locali
+        e imprese: software installato, seguito e aggiornato nel tempo, non venduto e lasciato.
+      &lt;/<b>p</b>&gt;
+      &lt;<b>ol</b> class=<u>&quot;tr-numbered-list&quot;</u>&gt;
+        &lt;<b>li</b> class=<u>&quot;tr-numbered&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-circle tr-circle--outline&quot;</u>&gt;01&lt;/<b>span</b>&gt;
+          &lt;<b>div</b>&gt;
+            &lt;<b>p</b> class=<u>&quot;tr-numbered__title&quot;</u>&gt;Nefrologia e dialisi&lt;/<b>p</b>&gt;
+            &lt;<b>p</b> class=<u>&quot;tr-numbered__body&quot;</u>&gt;Cartella clinica di reparto, gestione delle sedute e dei trattamenti domiciliari.&lt;/<b>p</b>&gt;
+          &lt;/<b>div</b>&gt;
+        &lt;/<b>li</b>&gt;
+        &lt;<b>li</b> class=<u>&quot;tr-numbered&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-circle tr-circle--outline&quot;</u>&gt;02&lt;/<b>span</b>&gt;
+          &lt;<b>div</b>&gt;
+            &lt;<b>p</b> class=<u>&quot;tr-numbered__title&quot;</u>&gt;Anatomia patologica&lt;/<b>p</b>&gt;
+            &lt;<b>p</b> class=<u>&quot;tr-numbered__body&quot;</u>&gt;Tracciabilità del campione dall'accettazione al referto, con firma digitale.&lt;/<b>p</b>&gt;
+          &lt;/<b>div</b>&gt;
+        &lt;/<b>li</b>&gt;
+        &lt;<b>li</b> class=<u>&quot;tr-numbered&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-circle tr-circle--outline&quot;</u>&gt;03&lt;/<b>span</b>&gt;
+          &lt;<b>div</b>&gt;
+            &lt;<b>p</b> class=<u>&quot;tr-numbered__title&quot;</u>&gt;Presenze e controllo accessi&lt;/<b>p</b>&gt;
+            &lt;<b>p</b> class=<u>&quot;tr-numbered__body&quot;</u>&gt;Rilevazione automatica delle presenze del personale e gestione dei varchi.&lt;/<b>p</b>&gt;
+          &lt;/<b>div</b>&gt;
+        &lt;/<b>li</b>&gt;
+      &lt;/<b>ol</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-intro__prose&quot;</u>&gt;
+        &lt;<b>p</b> class=<u>&quot;tr-body&quot;</u>&gt;
+          La cooperativa nasce a Matera e cresce con i propri clienti: i primi reparti di dialisi
+          informatizzati negli anni Novanta sono ancora in produzione, aggiornati versione dopo
+          versione. È il motivo per cui il numero a sinistra è il dato che apre la pagina: non
+          una promessa, ma un conteggio.
+        &lt;/<b>p</b>&gt;
+        &lt;<b>p</b> class=<u>&quot;tr-body&quot;</u>&gt;
+          Le due aree — sanità e pubblica amministrazione — condividono la stessa piattaforma di
+          integrazione, gli stessi standard di interoperabilità e lo stesso gruppo di assistenza.
+          Ogni installazione è seguita da un referente che conosce la struttura e il suo
+          personale.
+        &lt;/<b>p</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="blocco-introduttivo">Blocco introduttivo</h2>
+<p>È <strong>il modo in cui si apre una pagina di contenuto</strong>, e nasce da una pagina uscita male con ogni classe a norma: l'eyebrow incollato al testo, un elenco di frasi composto in mono, due paragrafi di larghezza diversa e mezza pagina vuota a destra. La regola che ne discende è una: <strong>se una pagina ha un numero che la riassume, quel numero apre la pagina</strong>, e il testo gli sta accanto, non sotto.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>section</b> class=<u>&quot;tr-hero&quot;</u> data-tr-parallax=<u>&quot;hero&quot;</u>&gt;…&lt;/<b>section</b>&gt;
+
+&lt;<b>div</b> class=<u>&quot;tr-panel tr-panel--over&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-intro&quot;</u>&gt;
+    &lt;<b>aside</b> class=<u>&quot;tr-intro__aside&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-eyebrow&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-eyebrow__label&quot;</u>&gt;Referenze&lt;/<b>span</b>&gt;&lt;<b>span</b> class=<u>&quot;tr-eyebrow__line&quot;</u>&gt;&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-figure&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-figure__number&quot;</u>&gt;672&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-figure__label tr-mono tr-mono--muted&quot;</u>&gt;installazioni&lt;<b>br</b>&gt;in tutta Italia&lt;/<b>span</b>&gt;
+      &lt;/<b>p</b>&gt;
+      &lt;<b>dl</b> class=<u>&quot;tr-facts&quot;</u>&gt;
+        &lt;<b>div</b>&gt;&lt;<b>dt</b>&gt;Prodotti&lt;/<b>dt</b>&gt;&lt;<b>dd</b>&gt;9&lt;/<b>dd</b>&gt;&lt;/<b>div</b>&gt;
+        &lt;<b>div</b>&gt;&lt;<b>dt</b>&gt;Aree&lt;/<b>dt</b>&gt;&lt;<b>dd</b>&gt;2&lt;/<b>dd</b>&gt;&lt;/<b>div</b>&gt;
+        &lt;<b>div</b>&gt;&lt;<b>dt</b>&gt;Regioni&lt;/<b>dt</b>&gt;&lt;<b>dd</b>&gt;22&lt;/<b>dd</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;/<b>dl</b>&gt;
+    &lt;/<b>aside</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-intro__main&quot;</u>&gt;
+      &lt;<b>h2</b> class=<u>&quot;tr-h3 tr-intro__title&quot;</u>&gt;Leader in Italia nel software per sanita' e &lt;<b>em</b>&gt;pubblica amministrazione&lt;/<b>em</b>&gt;&lt;/<b>h2</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-intro__lead&quot;</u>&gt;…&lt;/<b>p</b>&gt;
+      &lt;<b>ol</b> class=<u>&quot;tr-numbered-list&quot;</u>&gt;
+        &lt;<b>li</b> class=<u>&quot;tr-numbered&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-circle tr-circle--outline&quot;</u>&gt;01&lt;/<b>span</b>&gt;&lt;<b>div</b>&gt;&lt;<b>p</b> class=<u>&quot;tr-numbered__title&quot;</u>&gt;Nefrologia e dialisi&lt;/<b>p</b>&gt;&lt;<b>p</b> class=<u>&quot;tr-numbered__body&quot;</u>&gt;…&lt;/<b>p</b>&gt;&lt;/<b>div</b>&gt;&lt;/<b>li</b>&gt;
+      &lt;/<b>ol</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-intro__prose&quot;</u>&gt;&lt;<b>p</b> class=<u>&quot;tr-body&quot;</u>&gt;…&lt;/<b>p</b>&gt;&lt;<b>p</b> class=<u>&quot;tr-body&quot;</u>&gt;…&lt;/<b>p</b>&gt;&lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<h3 id="le-due-colonne">Le due colonne</h3>
+<p><code>.tr-intro</code> è una griglia <code>minmax(200px, 5fr) minmax(0, 12fr)</code> con gap <code>--tr-space-6 --tr-space-8</code> e <code>align-items: start</code>. A sinistra <strong><code>.tr-intro__aside</code></strong>, la colonna di servizio: eyebrow, cifra, dati. È <code>position: sticky</code> a <code>--tr-space-9</code> dal bordo: il numero resta in vista mentre si legge ciò che lo spiega, e si ferma quando la colonna del testo finisce. A destra <strong><code>.tr-intro__main</code></strong>: titolo <code>.tr-h3</code> alla misura di titolo (<code>.tr-intro__title</code>, 22ch), lead a 60ch (<code>.tr-intro__lead</code>), poi <code>.tr-numbered-list</code> o <code>.tr-list</code>, poi la prosa in <code>.tr-intro__prose</code>: paragrafi <code>.tr-body</code> di pari misura, 66ch, uno sotto l'altro.</p>
+<p>Sotto i <strong>900px</strong> la griglia va su una colonna e l'aside torna nel flusso: fissa in testa coprirebbe il titolo.</p>
+<h3 id="la-cifra-in-evidenza">La cifra in evidenza</h3>
+<p><code>.tr-figure</code> è il dato che riassume la pagina: Archivo al peso display, <code>--tr-text-figure</code> (<code>clamp(56px, 7vw, 84px)</code>), interlinea <code>--tr-leading-figure</code> (0,95), <code>ink/900</code>, <strong>cifre tabellari</strong> — una cifra si confronta con un'altra e deve pesare uguale. Sotto il numero il tratto d'accento (<code>--tr-accent-dash-w</code> × <code>--tr-rule-accent</code>, <code>brand/500</code>), e sotto ancora l'etichetta mono <code>.tr-figure__label</code> in <code>.tr-mono--muted</code>, che va a capo dove decide il markup.</p>
+<p><code>.tr-facts</code> è la riga di due, tre o quattro dati piccoli: un <code>&lt;dl&gt;</code> con un <code>&lt;div&gt;</code> per dato, <code>dt</code> mono <code>ink/400</code>, <code>dd</code> Archivo semibold a <code>--tr-text-lead</code> in <code>ink/900</code>, tabellare; filetto sopra in <code>border/soft</code>, come <code>.tr-specs</code>, di cui è la variante con i numeri al posto delle voci.</p>
+<h3 id="i-tre-elenchi">I tre elenchi</h3>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Elenco</th><th scope="col">Classe</th><th scope="col">Quando</th></tr></thead><tbody>
+<tr><td>Tecnico</td><td><code>.tr-dotlist</code></td><td>Voci brevi (4–5 parole): specifiche, contatti, campi. Mono maiuscolo</td></tr>
+<tr><td>In frase</td><td><code>.tr-list</code></td><td>Contenuti dentro la prosa: sans, corpo body, <code>ink/600</code>, dot 6px alla prima riga, gap <code>--tr-space-2</code>, misura del body</td></tr>
+<tr><td>Linee di prodotto</td><td><code>.tr-numbered-list</code> &gt; <code>.tr-numbered</code></td><td>Le linee di offerta: <code>&lt;ol&gt;</code> senza marcatori, gap <code>--tr-space-4</code>, filetto sopra e sotto, padding <code>--tr-space-5</code>; cerchietto <code>--outline</code> con numero mono, titolo semibold in frase, una riga di descrizione a 56ch</td></tr>
+</tbody></table></div>
+<h3 id="il-pannello-sopra-lhero">Il pannello sopra l'hero</h3>
+<p><code>.tr-panel</code> è il piano 1 per una sezione intera: <code>--tr-surface</code>, padding <code>--tr-space-7</code>, nessun bordo, nessuna ombra, nessun raggio, e ridefinisce <code>--tr-field-bg</code> sul proprio bianco come chiede <a href="colore.html#superfici">Superfici</a>. Con <strong><code>--over</code></strong> ha <code>margin-top: calc(-1 * var(--tr-space-8))</code>, <code>position: relative</code> e <code>z-index: 1</code>: sale sopra l'hero fotografico che lo precede, ed è l'unico modo lecito di staccare il contenuto da una foto. L'hero e il suo movimento sono descritti in <a href="movimento.html">Movimento</a>.</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-hero">.tr-hero</button><button class="gettone" type="button" data-copia-testo="tr-hero__bg">.tr-hero__bg</button><button class="gettone" type="button" data-copia-testo="tr-hero__content">.tr-hero__content</button><button class="gettone" type="button" data-copia-testo="tr-hero__overlay">.tr-hero__overlay</button><button class="gettone" type="button" data-copia-testo="tr-intro">.tr-intro</button><button class="gettone" type="button" data-copia-testo="tr-intro__aside">.tr-intro__aside</button><button class="gettone" type="button" data-copia-testo="tr-intro__lead">.tr-intro__lead</button><button class="gettone" type="button" data-copia-testo="tr-intro__main">.tr-intro__main</button><button class="gettone" type="button" data-copia-testo="tr-intro__prose">.tr-intro__prose</button><button class="gettone" type="button" data-copia-testo="tr-intro__title">.tr-intro__title</button><button class="gettone" type="button" data-copia-testo="tr-panel">.tr-panel</button><button class="gettone" type="button" data-copia-testo="tr-panel--over">.tr-panel--over</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="testata.html"><span>Prima</span><b>Testata</b></a><a href="footer.html"><span>Continua con</span><b>Footer</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-hero-fotografico">Hero fotografico</a><a href="#esempio-dato-e-testo">Dato e testo</a><a href="#blocco-introduttivo">Blocco introduttivo</a><a href="#le-due-colonne" class="indice__sotto">Le due colonne</a><a href="#la-cifra-in-evidenza" class="indice__sotto">La cifra in evidenza</a><a href="#i-tre-elenchi" class="indice__sotto">I tre elenchi</a><a href="#il-pannello-sopra-lhero" class="indice__sotto">Il pannello sopra l'hero</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

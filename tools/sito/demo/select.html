@@ -1,0 +1,33 @@
+<!-- @esempio Listbox | Con segnaposto e voce disabilitata. | stretto -->
+<div class="tr-field tr-select tr-field--with-suffix">
+  <select class="tr-field__control" id="ds-coorte">
+    <option value="" disabled selected>Seleziona una coorte</option>
+    <option value="prev">Prevalenti</option>
+    <option value="inc">Incidenti</option>
+    <option value="tut">Tutti i pazienti</option>
+    <option value="na" disabled>Voce non disponibile</option>
+  </select>
+  <label class="tr-field__label" for="ds-coorte">Coorte</label>
+  <div class="tr-field__assist"><p class="tr-field__hint">Con segnaposto e voce disabilitata</p></div>
+</div>
+
+<!-- @esempio Con ricerca | Oltre dieci voci il campo di ricerca compare da solo. | stretto -->
+<div class="tr-field tr-select tr-field--with-suffix">
+  <select class="tr-field__control" id="ds-centro">
+    <option value="" disabled selected>Seleziona un centro</option>
+    <option>Basilicata &mdash; Matera, Ospedale Madonna delle Grazie</option>
+    <option>Basilicata &mdash; Potenza, Ospedale San Carlo</option>
+    <option>Puglia &mdash; Bari, Policlinico</option>
+    <option>Puglia &mdash; Altamura, Ospedale della Murgia</option>
+    <option>Puglia &mdash; Lecce, Vito Fazzi</option>
+    <option>Campania &mdash; Napoli, Cardarelli</option>
+    <option>Campania &mdash; Salerno, Ruggi d'Aragona</option>
+    <option>Emilia-Romagna &mdash; Parma, Maggiore</option>
+    <option>Lazio &mdash; Roma, Gemelli</option>
+    <option>Lombardia &mdash; Milano, Niguarda</option>
+    <option>Sicilia &mdash; Palermo, Civico</option>
+    <option>Sicilia &mdash; Caltanissetta, Sant'El&igrave;a</option>
+  </select>
+  <label class="tr-field__label" for="ds-centro">Centro referente</label>
+  <div class="tr-field__assist"><p class="tr-field__hint">Oltre 10 voci: la ricerca compare da sola</p></div>
+</div>

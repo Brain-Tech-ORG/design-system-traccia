@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movimento — La Traccia Design System</title>
+<meta name="description" content="Transizioni brevi nell'interfaccia e un solo movimento di pagina: l'immagine dell'hero.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html" aria-current="page">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Fondamenti</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo"><em>Movimento</em></h1>
+  <p class="pagina__lead">Transizioni brevi nell'interfaccia e un solo movimento di pagina: l'immagine dell'hero.</p>
+  <p class="pagina__file"><a href="../js/tr-parallax.js" download title="Scarica js/tr-parallax.js"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>js/tr-parallax.js</a></p>
+<section class="blocco prosa"><h2 id="movimento">Movimento</h2>
+<p>Il sistema aveva due token di movimento, <code>--tr-motion-fast</code> e <code>--tr-motion-ease</code>, e servivano alle transizioni di interfaccia: il filetto che cresce sotto un'azione, l'etichetta che sale. Il movimento <strong>di pagina</strong> è un'altra cosa, e ha regole sue.</p>
+<ul>
+<li><strong>Un elemento solo per pagina</strong>, ed è <strong>l'immagine dell'hero</strong>. Mai il testo corrente, mai le tabelle, mai più di un hero.
+</li>
+<li><strong>Fattori</strong>: lo sfondo scorre a <strong>0,4</strong> della pagina, il testo dell'hero a <strong>0,25</strong> e intanto sfuma. Stanno nei token <code>--tr-parallax-bg</code> e <code>--tr-parallax-content</code>, e <code>js/tr-parallax.js</code> li legge da CSS con <code>getComputedStyle</code>: si tarano lì, non nel codice.
+</li>
+<li><strong>Come si calcola</strong>: in <code>requestAnimationFrame</code>, un frame per volta, con listener <code>passive</code>; e solo finché l'hero è in vista — fuori dalla vista il listener non è nemmeno registrato.
+</li>
+<li><strong><code>prefers-reduced-motion: reduce</code> spegne tutto</strong>, due volte: in CSS (<code>transform: none !important</code> su sfondo e contenuto) e in JS (il listener non viene registrato, e se la preferenza cambia a pagina aperta si rimuove e gli stili in linea si ripuliscono).
+</li>
+<li><strong>Lo sfondo è un livello a parte</strong>, più alto del riquadro del <strong>22%</strong> sopra e sotto (<code>--tr-parallax-bleed</code>, applicato a <code>top</code> e <code>bottom</code>), con <code>will-change: transform</code>; l'hero ha <code>overflow: hidden</code> e <code>isolation: isolate</code>. Con il fattore a 0,4 lo sbordo è esattamente quanto serve perché il bordo della foto non si scopra mai finché l'hero è in vista.
+</li>
+<li><strong>Il velo</strong> sopra la foto è <code>ink/900</code> con alpha (<code>--tr-hero-overlay</code>, via <code>color-mix</code>), non un colore nuovo: il testo sopra è <code>ink/on-solid</code>.
+</li>
+</ul>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>section</b> class=<u>&quot;tr-hero&quot;</u> data-tr-parallax=<u>&quot;hero&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-hero__bg&quot;</u> data-tr-parallax=<u>&quot;bg&quot;</u> style=<u>&quot;background-image:url(…)&quot;</u>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-hero__overlay&quot;</u>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-hero__content&quot;</u> data-tr-parallax=<u>&quot;content&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-mono tr-mono--wide&quot;</u>&gt;Referenze&lt;/<b>span</b>&gt;
+    &lt;<b>h1</b> class=<u>&quot;tr-h1&quot;</u>&gt;Dove lavora &lt;<b>em</b>&gt;La Traccia&lt;/<b>em</b>&gt;&lt;/<b>h1</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>section</b>&gt;
+&lt;<b>script</b> src=<u>&quot;js/tr-parallax.js&quot;</u>&gt;&lt;/<b>script</b>&gt;
+&lt;<b>script</b>&gt;TrParallax.enhanceAll();&lt;/<b>script</b>&gt;</code></pre></div>
+<p>Senza lo script, o con la preferenza attiva, l'hero è semplicemente fermo: è uno stato lecito, non un degrado.</p>
+</section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="icone.html"><span>Prima</span><b>Icone</b></a><a href="token.html"><span>Continua con</span><b>Tutti i token</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

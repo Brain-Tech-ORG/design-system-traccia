@@ -1,0 +1,69 @@
+<!-- @esempio Campo di testo | Un clic dentro e l'etichetta sale sul filetto; il placeholder compare al suo posto. | stretto -->
+<div class="tr-field">
+  <input class="tr-field__control" id="demo-f1" type="text" placeholder="Esempio di formato">
+  <label class="tr-field__label" for="demo-f1">Etichetta</label>
+  <div class="tr-field__assist">
+    <p class="tr-field__hint">Nota di servizio</p>
+  </div>
+</div>
+
+<!-- @esempio Con icona e comando | stretto -->
+<div class="tr-field tr-field--with-prefix tr-field--with-suffix">
+  <input class="tr-field__control" id="demo-f2" type="email" placeholder="nome@esempio.it">
+  <label class="tr-field__label" for="demo-f2">Email <span class="tr-field__required">*</span></label>
+  <span class="tr-field__prefix" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+  </span>
+  <button class="tr-field__suffix tr-field__suffix--action" type="button" aria-label="Cancella">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <div class="tr-field__assist"></div>
+</div>
+
+<!-- @esempio In errore | stretto -->
+<div class="tr-field tr-field--error">
+  <input class="tr-field__control" id="demo-f3" type="password" value="abc" placeholder=" ">
+  <label class="tr-field__label" for="demo-f3">Password</label>
+  <div class="tr-field__assist">
+    <p class="tr-field__error">Almeno 12 caratteri</p>
+  </div>
+</div>
+
+<!-- @esempio Select nativo | stretto -->
+<div class="tr-field">
+  <select class="tr-field__control" id="demo-f4">
+    <option>Prevalenti</option>
+    <option>Incidenti</option>
+  </select>
+  <label class="tr-field__label" for="demo-f4">Coorte</label>
+  <span class="tr-field__suffix" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+  </span>
+  <div class="tr-field__assist">
+    <p class="tr-field__hint">Il select tiene l'etichetta sempre in alto</p>
+  </div>
+</div>
+
+<!-- @esempio Codice di verifica | stretto -->
+<div class="tr-field">
+  <input class="tr-field__control tr-field__control--code" id="demo-f5" type="text" maxlength="6" placeholder=" ">
+  <label class="tr-field__label" for="demo-f5">Codice di verifica</label>
+  <div class="tr-field__assist"></div>
+</div>
+
+<!-- @esempio Area di testo | stretto -->
+<div class="tr-field">
+  <textarea class="tr-field__control" id="demo-f6" rows="3" placeholder="Descrivi brevemente"></textarea>
+  <label class="tr-field__label" for="demo-f6">Note</label>
+  <div class="tr-field__assist">
+    <p class="tr-field__hint">Facoltativo</p>
+    <span class="tr-field__counter">0 / 1000</span>
+  </div>
+</div>
+
+<!-- @esempio Disabilitato | stretto -->
+<div class="tr-field">
+  <input class="tr-field__control" id="demo-f7" type="text" value="Non modificabile" placeholder=" " disabled>
+  <label class="tr-field__label" for="demo-f7">Campo disabilitato</label>
+  <div class="tr-field__assist"></div>
+</div>

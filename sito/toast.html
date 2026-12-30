@@ -1,0 +1,180 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messaggio transitorio — La Traccia Design System</title>
+<meta name="description" content="La conferma che passa: copiato, salvato, porta occupata.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html" aria-current="page">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Riscontri</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Messaggio <em>transitorio</em></h1>
+  <p class="pagina__lead">La conferma che passa: copiato, salvato, porta occupata.</p>
+  <p class="pagina__file"><a href="../css/traccia-states.css" download title="Scarica css/traccia-states.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia-states.css</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-le-varianti">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Le varianti</h3>
+    <p class="esempio__nota">Nella pagina vera la zona è fissa in basso a destra.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--toast">
+<div class="tr-toast-region">
+  <div class="tr-toast tr-toast--success">
+    <span class="tr-toast__icon" aria-hidden="true"></span>
+    <div class="tr-toast__content">
+      <p class="tr-toast__title">Salvato</p>
+      <p class="tr-toast__body">Revisione 03 archiviata nel fascicolo 2026/0412.</p>
+    </div>
+    <button class="tr-btn tr-btn--icon tr-btn--sm" type="button" aria-label="Chiudi il messaggio">
+      <span class="tr-icon tr-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="tr-toast tr-toast--danger">
+    <span class="tr-toast__icon" aria-hidden="true"></span>
+    <div class="tr-toast__content">
+      <p class="tr-toast__title">Porta occupata</p>
+      <p class="tr-toast__body">La 8443 è già in uso. Il servizio non è stato avviato.</p>
+    </div>
+    <button class="tr-btn tr-btn--sm" type="button">Riprova</button>
+  </div>
+
+  <div class="tr-toast tr-toast--warning">
+    <span class="tr-toast__icon" aria-hidden="true"></span>
+    <div class="tr-toast__content">
+      <p class="tr-toast__body">Il certificato scade fra 12 giorni.</p>
+    </div>
+  </div>
+
+  <div class="tr-toast tr-toast--info">
+    <span class="tr-toast__icon" aria-hidden="true"></span>
+    <div class="tr-toast__content">
+      <p class="tr-toast__body">Chiave copiata negli appunti.</p>
+    </div>
+  </div>
+
+  <div class="tr-toast">
+    <span class="tr-toast__icon" aria-hidden="true"></span>
+    <div class="tr-toast__content">
+      <p class="tr-toast__body">Nessuna variante: il messaggio neutro non colora nulla.</p>
+    </div>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-toast-region&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-toast tr-toast--success&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-toast__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-toast__content&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__title&quot;</u>&gt;Salvato&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__body&quot;</u>&gt;Revisione 03 archiviata nel fascicolo 2026/0412.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--icon tr-btn--sm&quot;</u> type=<u>&quot;button&quot;</u> aria-label=<u>&quot;Chiudi il messaggio&quot;</u>&gt;
+      &lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--close&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;/<b>button</b>&gt;
+  &lt;/<b>div</b>&gt;
+
+  &lt;<b>div</b> class=<u>&quot;tr-toast tr-toast--danger&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-toast__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-toast__content&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__title&quot;</u>&gt;Porta occupata&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__body&quot;</u>&gt;La 8443 è già in uso. Il servizio non è stato avviato.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--sm&quot;</u> type=<u>&quot;button&quot;</u>&gt;Riprova&lt;/<b>button</b>&gt;
+  &lt;/<b>div</b>&gt;
+
+  &lt;<b>div</b> class=<u>&quot;tr-toast tr-toast--warning&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-toast__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-toast__content&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__body&quot;</u>&gt;Il certificato scade fra 12 giorni.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+
+  &lt;<b>div</b> class=<u>&quot;tr-toast tr-toast--info&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-toast__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-toast__content&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__body&quot;</u>&gt;Chiave copiata negli appunti.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+
+  &lt;<b>div</b> class=<u>&quot;tr-toast&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-toast__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-toast__content&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__body&quot;</u>&gt;Nessuna variante: il messaggio neutro non colora nulla.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco" id="prova"><h2 class="blocco__titolo">Dal <em>vivo</em></h2><p class="tr-body">Compare in basso a destra, con l'entrata e la durata previste. L'errore resta finché non lo si chiude.</p><div class="tr-btn-group" style="margin-top:24px"><button class="tr-btn tr-btn--secondary" type="button" data-toast="success"><span class="tr-icon tr-icon--save" aria-hidden="true"></span><span>Conferma</span></button><button class="tr-btn tr-btn--secondary" type="button" data-toast="danger"><span class="tr-icon tr-icon--alert" aria-hidden="true"></span><span>Errore</span></button></div></section><section class="blocco prosa"><h2 id="messaggio-transitorio">Messaggio transitorio</h2>
+<p><code>.tr-toast</code> — la conferma che passa: <em>copiato</em>, <em>salvato</em>, <em>porta occupata</em>. <code>.tr-notice</code> copriva già il messaggio che resta in pagina; mancava il tempo breve, ed è una necessità universale in un prodotto software. Finché non c'era, ognuno se la inventava.</p>
+<h3 id="non-e-una-famiglia-nuova">Non è una famiglia nuova</h3>
+<p>Le variabili di variante — <code>--tr-notice-accent</code>, <code>--tr-notice-border</code>, <code>--tr-notice-icon</code> e le altre — sono dichiarate <strong>una volta sola</strong> in testa a <code>traccia-states.css</code>, su un selettore che nomina insieme <code>.tr-notice</code> e <code>.tr-toast</code>. Non è un dettaglio di implementazione: è l'unico modo perché i due componenti non divergano. Con due famiglie parallele, il primo che ritocca il giallo dell'allerta lo ritocca in un posto solo, e sei mesi dopo l'avviso in pagina e la conferma che passa hanno due gialli diversi.</p>
+<p>Dalla stessa variante arriva anche l'icona, quindi il riquadro <code>__icon</code> si lascia vuoto e si disegna da solo — vedi <a href="icone.html#icone">Icone</a>.</p>
+<h3 id="la-superficie-scura-e-uneccezione-e-si-paga">La superficie scura è un'eccezione, e si paga</h3>
+<p>Il sistema non ammette pannelli con fondo colorato dietro ai contenuti, e l'avviso in linea infatti non ne ha: gli basta un filetto sul fianco, perché sta <strong>dentro</strong> il flusso, e il flusso gli fa da contesto. Il messaggio transitorio no: arriva non richiesto sopra il contenuto, e senza un piano proprio il testo si mescolerebbe a quello che c'è sotto. Una conferma illeggibile non conferma niente.</p>
+<p>Il fondo è quindi <code>ink/900</code> pieno, e il filetto d'accento prende il <strong>gradino chiaro</strong> della stessa famiglia (<code>--tr-notice-border</code>) invece della tinta piena: su fondo scuro <code>danger</code> o <code>success</code> non si staccherebbero. Non è una variabile parallela — è un altro passo della stessa scala.</p>
+<h3 id="markup">Markup</h3>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code><i>&lt;!-- una sola zona per applicazione: i messaggi si impilano dentro --&gt;</i>
+&lt;<b>div</b> class=<u>&quot;tr-toast-region&quot;</u> role=<u>&quot;status&quot;</u> aria-live=<u>&quot;polite&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-toast tr-toast--success&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-toast__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-toast__content&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__title&quot;</u>&gt;Salvato&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__body&quot;</u>&gt;Revisione 03 archiviata nel fascicolo 2026/0412.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--icon tr-btn--sm&quot;</u> type=<u>&quot;button&quot;</u> aria-label=<u>&quot;Chiudi il messaggio&quot;</u>&gt;
+      &lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--close&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;/<b>button</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<h3 id="annunci-e-durata">Annunci e durata</h3>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Cosa</th><th scope="col">Ruolo</th><th scope="col">Chiusura</th></tr></thead><tbody>
+<tr><td>Conferma (<code>success</code>, <code>info</code>, neutro)</td><td><code>role=&quot;status&quot;</code> + <code>aria-live=&quot;polite&quot;</code> sulla zona</td><td>automatica</td></tr>
+<tr><td>Errore o allerta che interrompe il compito</td><td><code>role=&quot;alert&quot;</code> sul singolo messaggio</td><td><strong>solo a mano</strong></td></tr>
+</tbody></table></div>
+<p><code>polite</code> aspetta che la tecnologia assistiva finisca la frase in corso; è ciò che serve a una conferma, che non ha fretta. <code>alert</code> interrompe, ed è corretto solo quando il compito si è fermato davvero.</p>
+<p><strong>Durata minima: 4 secondi</strong>, più un secondo ogni cinque parole oltre le dieci. È il tempo di accorgersi che qualcosa è comparso, spostare lo sguardo e leggere. Un messaggio che sparisce prima ha fatto solo rumore.</p>
+<p><strong>Un errore non si chiude da solo.</strong> Un errore che sparisce prima di essere letto è un errore nascosto, e l'utente resta convinto che l'operazione sia riuscita. Se il messaggio porta un comando — <em>Riprova</em>, <em>Annulla</em> — il timer non parte affatto: nessuno insegue un pulsante che scappa.</p>
+<p><strong>Il conto si ferma sotto il puntatore e col focus dentro</strong>, e riparte quando si esce: è l'unico modo perché chi sta leggendo o sta per premere <em>Annulla</em> non si veda portare via il messaggio a metà.</p>
+<p>L'entrata è una traslazione di 8px in 180ms, spenta sotto <code>prefers-reduced-motion: reduce</code> — lì il messaggio compare, non entra.</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-toast">.tr-toast</button><button class="gettone" type="button" data-copia-testo="tr-toast--critical">.tr-toast--critical</button><button class="gettone" type="button" data-copia-testo="tr-toast--danger">.tr-toast--danger</button><button class="gettone" type="button" data-copia-testo="tr-toast--info">.tr-toast--info</button><button class="gettone" type="button" data-copia-testo="tr-toast--success">.tr-toast--success</button><button class="gettone" type="button" data-copia-testo="tr-toast--warning">.tr-toast--warning</button><button class="gettone" type="button" data-copia-testo="tr-toast-region">.tr-toast-region</button><button class="gettone" type="button" data-copia-testo="tr-toast__body">.tr-toast__body</button><button class="gettone" type="button" data-copia-testo="tr-toast__content">.tr-toast__content</button><button class="gettone" type="button" data-copia-testo="tr-toast__icon">.tr-toast__icon</button><button class="gettone" type="button" data-copia-testo="tr-toast__title">.tr-toast__title</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="avvisi.html"><span>Prima</span><b>Avvisi e stati</b></a><a href="spinner.html"><span>Continua con</span><b>Spinner</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-le-varianti">Le varianti</a><a href="#prova">Dal vivo</a><a href="#messaggio-transitorio">Messaggio transitorio</a><a href="#non-e-una-famiglia-nuova" class="indice__sotto">Non è una famiglia nuova</a><a href="#la-superficie-scura-e-uneccezione-e-si-paga" class="indice__sotto">La superficie scura è un'eccezione, e si paga</a><a href="#markup" class="indice__sotto">Markup</a><a href="#annunci-e-durata" class="indice__sotto">Annunci e durata</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

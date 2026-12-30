@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Per iniziare — La Traccia Design System</title>
+<meta name="description" content="Che cosa caricare, in che ordine, e i quattro vincoli che valgono ovunque.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html" aria-current="page">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Introduzione</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Per <em>iniziare</em></h1>
+  <p class="pagina__lead">Che cosa caricare, in che ordine, e i quattro vincoli che valgono ovunque.</p>
+  
+
+<section class="blocco" id="scegli">
+  <h2 class="blocco__titolo">Che cosa ti <em>serve</em></h2>
+  <div class="righe">
+    <a class="riga" href="#uso-rapido"><b>Costruisco un'interfaccia</b><span>I fogli da caricare e il primo markup.</span><span class="tr-icon tr-icon--arrow-right" aria-hidden="true"></span></a>
+    <a class="riga" href="documenti.html"><b>Preparo un preventivo o una relazione</b><span>L'editor compone il foglio e lo esporta in PDF e in Word.</span><span class="tr-icon tr-icon--arrow-right" aria-hidden="true"></span></a>
+    <a class="riga" href="download.html"><b>Mi serve il logo</b><span>SVG e PNG, con le regole d'uso accanto.</span><span class="tr-icon tr-icon--arrow-right" aria-hidden="true"></span></a>
+    <a class="riga" href="colore.html"><b>Cerco un colore o una misura</b><span>Palette, contrasti e tutti i token con ricerca.</span><span class="tr-icon tr-icon--arrow-right" aria-hidden="true"></span></a>
+  </div>
+</section>
+<section class="blocco" id="fogli">
+  <h2 class="blocco__titolo">I fogli di <em>stile</em></h2>
+  <p class="tr-body">L'ordine conta: font, token, libreria, poi solo i fogli che servono.</p>
+  <div class="prosa"><div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">File</th><th scope="col">Quando</th><th scope="col">Peso</th></tr></thead><tbody><tr><td><a href="../css/traccia-fonts.css" download><code>css/traccia-fonts.css</code></a></td><td>Prodotti offline o in rete chiusa; sul web pubblico si usa il CDN</td><td>3,7 KB</td></tr><tr><td><a href="../tokens/tokens.css" download><code>tokens/tokens.css</code></a></td><td>Sempre</td><td>16 KB</td></tr><tr><td><a href="../css/traccia.css" download><code>css/traccia.css</code></a></td><td>Sempre: è la libreria dei componenti</td><td>99 KB</td></tr><tr><td><a href="../css/traccia-icons.css" download><code>css/traccia-icons.css</code></a></td><td>Se ci sono icone, avvisi o messaggi transitori</td><td>12 KB</td></tr><tr><td><a href="../css/traccia-states.css" download><code>css/traccia-states.css</code></a></td><td>Interfacce software con esiti ed errori</td><td>11 KB</td></tr><tr><td><a href="../css/traccia-categories.css" download><code>css/traccia-categories.css</code></a></td><td>Categorie, legende, grafici</td><td>6,3 KB</td></tr><tr><td><a href="../css/traccia-time.css" download><code>css/traccia-time.css</code></a></td><td>Cronologia e cronoprogramma</td><td>20 KB</td></tr><tr><td><a href="../css/traccia-doc.css" download><code>css/traccia-doc.css</code></a></td><td>Documenti A4 da stampare</td><td>26 KB</td></tr></tbody></table></div></div>
+</section><section class="blocco prosa"><h2 id="uso-rapido">Uso rapido</h2>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code><i>&lt;!-- font: CDN per il web pubblico, oppure css/traccia-fonts.css se il prodotto
+     deve reggere senza rete. Vedi &quot;Tipografia · dove stanno i font&quot;. --&gt;</i>
+&lt;<b>link</b> href=<u>&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap&quot;</u> rel=<u>&quot;stylesheet&quot;</u>&gt;
+&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;tokens/tokens.css&quot;</u>&gt;
+&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;css/traccia.css&quot;</u>&gt;
+&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;css/traccia-icons.css&quot;</u>&gt;
+&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;css/traccia-states.css&quot;</u>&gt;
+
+&lt;<b>body</b> class=<u>&quot;tr-page&quot;</u>&gt;
+  &lt;<b>h1</b> class=<u>&quot;tr-h1&quot;</u>&gt;Titolo con parola &lt;<b>em</b>&gt;chiave&lt;/<b>em</b>&gt;&lt;/<b>h1</b>&gt;
+&lt;/<b>body</b>&gt;</code></pre></div>
+</section><section class="blocco prosa"><h2 id="vincoli">Vincoli</h2>
+<ul>
+<li><strong>Minimalismo</strong>: whitespace generoso; max un colore d'accento per composizione.
+</li>
+<li><strong>Multi-formato</strong>: lo stesso sistema serve brochure A4 stampata, schermo e slide 16:9.
+</li>
+<li><strong>Accessibilità</strong>: contrasto testo ≥ 4.5:1. Il blu <code>#4194d7</code> su bianco si usa solo a taglie ≥ 12px bold o per elementi non testuali; il testo body è sempre in ink. Per testo piccolo in blu e per i fondi pieni con testo bianco si usa <code>brand/600</code> (<code>#2f7ab8</code>).
+</li>
+<li><strong>Icone</strong>: solo il set del sistema (vedi <a href="icone.html#icone">Icone</a>) — griglia 24, tratto 2, nessun riempimento. Niente icone illustrative o a più colori: un simbolo disegnato su un'altra griglia si riconosce a colpo d'occhio ed è il modo più rapido per far sembrare disordinata un'interfaccia ordinata.
+</li>
+</ul>
+</section><section class="blocco prosa"><h2 id="nessun-valore-letterale-dove-esiste-un-token">Nessun valore letterale dove esiste un token</h2>
+<p>Il commento in cima a <code>tokens.css</code> dice che tenere lo spigolo «in un token solo permette di cambiarlo in un punto solo», e per un po' il sistema si è contraddetto da solo: <code>.tr-notice</code> e <code>.tr-tab</code> scrivevano <code>border-radius: 0</code> come numero, il pallino e i cerchietti scrivevano <code>50%</code> invece della pillola, e quattro componenti scrivevano <code>#ffffff</code> a mano. Sono token che avrebbero smesso di funzionare al primo cambio: chi avesse portato <code>--tr-radius-ui</code> a 2px si sarebbe ritrovato due componenti rimasti a zero, senza capire perché.</p>
+<p>La regola non è però «sostituire ogni numero che coincide con un token». <strong>Un token è un valore con un significato</strong>, e quando i due non coincidono si lascia il numero:</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Letterale</th><th scope="col">Token con lo stesso valore</th><th scope="col">Si sostituisce?</th></tr></thead><tbody>
+<tr><td><code>border-radius: 50%</code> sul dot</td><td><code>--tr-radius-pill</code> — «chip, dot e cerchietti»</td><td><strong>Sì</strong>: è proprio quel ruolo</td></tr>
+<tr><td><code>color: #ffffff</code> sul cerchietto pieno</td><td><code>--tr-ink-on-solid</code></td><td><strong>Sì</strong>: è inchiostro su superficie piena</td></tr>
+<tr><td><code>font-size: 13px</code> su <code>.tr-step__sub</code></td><td><code>--tr-text-mono</code> (13px)</td><td><strong>No</strong>: quel testo non è mono</td></tr>
+<tr><td><code>font-size: 13px</code> sulla firma del documento</td><td><code>--tr-doc-text</code> (13px)</td><td><strong>Sì</strong>: è il corpo del documento</td></tr>
+</tbody></table></div>
+<p>Sostituire per coincidenza numerica è peggio del letterale che si voleva togliere: lega due cose che non hanno ragione di muoversi insieme, e il giorno in cui il mono cambia misura si sposta anche un sottotitolo che col mono non c'entrava niente.</p>
+</section>
+  <nav class="vicini" aria-label="Pagine vicine"><span></span><a href="repository.html"><span>Continua con</span><b>Struttura e sito</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#scegli">Che cosa ti serve</a><a href="#fogli">I fogli di stile</a><a href="#uso-rapido">Uso rapido</a><a href="#vincoli">Vincoli</a><a href="#nessun-valore-letterale-dove-esiste-un-token">Nessun valore letterale dove esiste un token</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archivio documenti — La Traccia Design System</title>
+<meta name="description" content="Preventivi, documenti protocollati, verbali e lettere: si creano qui, si ritrovano qui, escono in PDF o in Word.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html" aria-current="page">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo corpo--largo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Documenti</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Archivio <em>documenti</em></h1>
+  <p class="pagina__lead">Preventivi, documenti protocollati, verbali e lettere: si creano qui, si ritrovano qui, escono in PDF o in Word.</p>
+  
+
+<div class="archivio" id="archivio">
+  <div class="archivio__nuovi" aria-label="Nuovo documento"><a class="tr-btn tr-btn--primary" href="documento.html?nuovo=preventivo"><span class="tr-icon tr-icon--plus" aria-hidden="true"></span><span>Preventivo</span></a><a class="tr-btn tr-btn--secondary" href="documento.html?nuovo=documento"><span class="tr-icon tr-icon--plus" aria-hidden="true"></span><span>Documento protocollato</span></a><a class="tr-btn tr-btn--secondary" href="documento.html?nuovo=verbale"><span class="tr-icon tr-icon--plus" aria-hidden="true"></span><span>Verbale</span></a><a class="tr-btn tr-btn--secondary" href="documento.html?nuovo=lettera"><span class="tr-icon tr-icon--plus" aria-hidden="true"></span><span>Lettera</span></a></div>
+  <dl class="tr-facts archivio__dati" id="a-dati"></dl>
+  <div class="barra-filtri">
+    <div class="tr-field tr-field--compact tr-field--with-prefix"><span class="tr-field__prefix"><span class="tr-icon tr-icon--search" aria-hidden="true"></span></span><input class="tr-field__control" id="a-cerca" type="search" placeholder="Numero, cliente, oggetto" aria-label="Cerca nell'archivio"></div>
+    <div class="tr-tabs" role="tablist" aria-label="Tipo di documento" id="a-tipi"></div>
+  </div>
+  <div id="a-elenco"></div>
+  <div class="archivio__piede">
+    <p class="tr-body">I documenti restano <strong>in questo browser</strong>, su questo computer: il sito non li invia a nessuno e non ne ha una copia. Per spostarli, o per non perderli, esporta l'archivio.</p>
+    <div class="tr-btn-group"><button class="tr-btn tr-btn--quiet" type="button" id="a-esporta"><span class="tr-icon tr-icon--download" aria-hidden="true"></span><span>Esporta archivio</span></button><button class="tr-btn tr-btn--quiet" type="button" id="a-importa"><span class="tr-icon tr-icon--upload" aria-hidden="true"></span><span>Importa</span></button><input type="file" id="a-file" accept=".json,application/json" hidden></div>
+  </div>
+</div>
+<noscript><div class="tr-notice tr-notice--warning"><p>L'archivio ha bisogno di JavaScript. I <a href="modelli.html">modelli da scaricare</a> funzionano comunque.</p></div></noscript>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="repository.html"><span>Prima</span><b>Struttura e sito</b></a><a href="modelli.html"><span>Continua con</span><b>Modelli da scaricare</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+<script src="risorse/documenti-modello.js"></script>
+<script src="risorse/documenti-archivio.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struttura del repository — La Traccia Design System</title>
+<meta name="description" content="Dove sta ogni cosa e come si rigenera ciò che è generato, questo sito compreso.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html" aria-current="page">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Introduzione</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Struttura del <em>repository</em></h1>
+  <p class="pagina__lead">Dove sta ogni cosa e come si rigenera ciò che è generato, questo sito compreso.</p>
+  
+<section class="blocco prosa"><h2 id="struttura-del-repository">Struttura del repository</h2>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>├── assets/
+│   ├── logo-traccia.svg          Logo (chevron blu, pieno)
+│   ├── logo-traccia-outline.svg  Sagoma outline per watermark negli sfondi
+│   ├── logo-traccia-mark.svg     Solo il marchio, normalizzato: sorgente dello spinner
+│   ├── logo-traccia-completo.svg Logo completo: marchio + TRACCIA in tracciati (fondi chiari)
+│   ├── prodotti/                 Nomi dei prodotti in tracciati (gepadial, teledial, lurto, gedon)
+│   ├── conchiglia.svg            La conchiglia: solo decorazione di sfondo (tratto blu logo)
+│   ├── conchiglia-mono.svg       La stessa, tratto currentColor (per l'SVG in linea)
+│   ├── certificazioni.png        Badge certificazioni (IMQ / SI Cert)
+│   ├── icons/                    Sorgenti SVG delle icone (stroke currentColor)
+│   ├── fonts/                    Archivo + IBM Plex Mono + Space Grotesk (solo stand SIN 2026), latino, con OFL
+│   └── fonts/ttf/                Gli stessi font in TrueType, per l'incorporazione in Word
+├── tokens/
+│   ├── tokens.css                Design token come CSS custom properties
+│   └── tokens.json               Design token in formato W3C draft
+├── css/
+│   ├── traccia-fonts.css         @font-face per i font in locale (prodotti offline)
+│   ├── traccia.css               Libreria componenti (prefisso .tr-)
+│   ├── traccia-icons.css         Registro icone (mascherature) + .tr-icon
+│   ├── traccia-states.css        Stati semantici UI (.tr-notice, .tr-toast, .tr-status)
+│   ├── traccia-categories.css    Scala categoriale (solo interfacce software)
+│   ├── traccia-time.css          Cronologia (.tr-timeline) e cronoprogramma (.tr-gantt)
+│   └── traccia-doc.css           Documenti formali a stampa (prefisso .tr-doc)
+├── js/
+│   ├── tr-select.js              Listbox del select (vanilla, per Angular e HTML)
+│   └── tr-parallax.js            Parallasse dell'hero (vanilla; legge i fattori dai token)
+├── email/
+│   ├── firma-email.html          Firma email (tabelle + stili inline)
+│   └── firma-email.txt           Firma email, versione testo semplice
+├── office/
+│   ├── carta-intestata.dotx      Carta intestata Word: il modello da usare
+│   ├── carta-intestata.docx      Lo stesso file, apribile come documento
+│   ├── preventivo.dotx .docx     Preventivo: copertina, voci, totali, condizioni, accettazione
+│   ├── documento-protocollato.*  Relazioni e progetti: copertina e sezioni numerate
+│   ├── verbale-riunione.*        Verbale: partecipanti, decisioni, attivita' concordate
+│   ├── computo-economico.xlsx    Computo con formule: sconto, importo, IVA per aliquota
+│   ├── foglio.js                 Testata, colophon e stili Word comuni a tutti i modelli
+│   ├── carta-intestata/          Il generatore della lettera: il .dotx non si edita a mano
+│   └── modelli/                  Il generatore degli altri modelli (build.sh, computo.py)
+├── sito/
+│   ├── *.html                    Le pagine del sito: GENERATE, non si editano a mano
+│   ├── risorse/                  Stile e script del sito, archivio ed editor dei documenti
+│   ├── dati/                     Indice della ricerca e modelli Word per il browser (generati)
+│   └── anteprime/                Miniature dei modelli (generate)
+├── tools/
+│   ├── sito/                     Generatore del sito: build.mjs, pagine.mjs, demo/ dei componenti
+│   ├── conchiglia.py             Generatore della conchiglia: scrive assets/conchiglia*.svg
+│   └── wordmark/wordmark.py      TRACCIA e i nomi dei prodotti in tracciati: SVG e maschere CSS
+├── print/
+│   └── stand-sin-2026/           Grafiche di stand (SIN 2026): sorgenti in scala 1:10, generatore, PDF CMYK in out/
+└── index.html                    Pagina iniziale del sito (generata)</code></pre></div>
+</section><section class="blocco prosa"><h2 id="il-sito">Il sito</h2>
+<p>Il sistema si consulta aprendo <a href="componenti.html"><code>index.html</code></a>, anche dal disco con un doppio clic: niente server, niente installazione, niente rete. Sono pagine statiche, quindi si pubblicano così come sono; con GitHub Pages basta <em>Deploy from a branch</em>, ramo principale, cartella <code>/</code>.</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Parte</th><th scope="col">Che cosa c'è</th></tr></thead><tbody>
+<tr><td>Fondamenti, Componenti</td><td>Le regole di questo file, accanto agli esempi vivi e al loro codice da copiare</td></tr>
+<tr><td>Token, icone</td><td>Elenchi con filtro: un clic copia il nome, il valore o il markup</td></tr>
+<tr><td>Documenti</td><td>Archivio, editor con export in PDF e Word, modelli da scaricare, firma email</td></tr>
+<tr><td>Ricerca</td><td><code>/</code> da qualunque pagina: token, classi, icone, regole</td></tr>
+</tbody></table></div>
+<p><strong>Il sito non ha testi suoi sulle regole.</strong> Li prende da qui, da <code>COLORI-SEMANTICI.md</code>, da <code>tokens/tokens.css</code> e dai fogli di stile: chi cambia una regola la cambia nella fonte e rigenera. Di suo ha solo gli esempi, in <code>tools/sito/demo/</code>, e l'elenco delle pagine, in <code>tools/sito/pagine.mjs</code>.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>node tools/sito/build.mjs           <i># scrive index.html, sito/*.html e l'indice della ricerca</i>
+node tools/sito/build.mjs --check   <i># non scrive: fallisce se le pagine non sono aggiornate</i></code></pre></div>
+<p>Il generatore non ha dipendenze e si ferma su un collegamento rotto, su una sezione che non esiste più, su una classe <code>tr-</code> usata in un esempio e assente dai fogli di stile.</p>
+<p><strong>I documenti creati nell'editor non stanno nel sito.</strong> Restano nella memoria del browser di chi li scrive: non passano dalla rete, i colleghi non li vedono, e svuotare i dati del browser li cancella. <em>Esporta archivio</em> ne fa un file da conservare o da portare altrove. Il numero che l'editor propone segue quelli del proprio archivio e non è un registro di protocollo: va verificato.</p>
+</section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="per-iniziare.html"><span>Prima</span><b>Per iniziare</b></a><a href="documenti.html"><span>Continua con</span><b>Archivio</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!-- @esempio Piano con fasi e avanzamento -->
+<div class="tr-gantt-scroll">
+  <div class="tr-gantt" role="table" aria-label="Piano di attivazione 2026"
+       style="--tr-gantt-cols: 12; --tr-gantt-today: 5.5">
+    <div class="tr-gantt__head" role="row">
+      <div class="tr-gantt__corner" role="columnheader">Attività</div>
+      <div class="tr-gantt__scale" role="columnheader" aria-label="Mesi del 2026">
+        <span class="tr-gantt__tick">Gen</span>
+        <span class="tr-gantt__tick">Feb</span>
+        <span class="tr-gantt__tick">Mar</span>
+        <span class="tr-gantt__tick">Apr</span>
+        <span class="tr-gantt__tick">Mag</span>
+        <span class="tr-gantt__tick">Giu</span>
+        <span class="tr-gantt__tick">Lug</span>
+        <span class="tr-gantt__tick tr-gantt__tick--off">Ago</span>
+        <span class="tr-gantt__tick">Set</span>
+        <span class="tr-gantt__tick">Ott</span>
+        <span class="tr-gantt__tick">Nov</span>
+        <span class="tr-gantt__tick">Dic</span>
+      </div>
+    </div>
+
+    <div class="tr-gantt__row tr-gantt__row--group" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Analisi</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--summary" style="--tr-gantt-start: 1; --tr-gantt-span: 3; --tr-gantt-progress: 100%">
+          <span class="tr-sr-only">Da gennaio a marzo, completata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Rilievo dei processi</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 1; --tr-gantt-span: 2; --tr-gantt-progress: 100%">
+          <span class="tr-sr-only">Da gennaio a febbraio, completata</span>
+          <span class="tr-gantt__bar-label" aria-hidden="true">8 sett.</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Vincoli normativi e privacy</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 2; --tr-gantt-span: 2; --tr-gantt-progress: 100%">
+          <span class="tr-sr-only">Da febbraio a marzo, completata</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="tr-gantt__row tr-gantt__row--group" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Progetto</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--summary" style="--tr-gantt-start: 3; --tr-gantt-span: 5; --tr-gantt-progress: 55%">
+          <span class="tr-sr-only">Da marzo a luglio, al 55 per cento</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Architettura</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 3; --tr-gantt-span: 2; --tr-gantt-progress: 100%">
+          <span class="tr-sr-only">Da marzo ad aprile, completata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Piano di attivazione</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 4; --tr-gantt-span: 3; --tr-gantt-progress: 60%">
+          <span class="tr-sr-only">Da aprile a giugno, al 60 per cento</span>
+          <span class="tr-gantt__bar-label" aria-hidden="true">60%</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader">
+        <span class="tr-gantt__name">Migrazione dati</span>
+        <span class="tr-status tr-status--warning">In ritardo</span>
+      </div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--warning" style="--tr-gantt-start: 4; --tr-gantt-span: 4; --tr-gantt-progress: 20%">
+          <span class="tr-sr-only">Da aprile a luglio, al 20 per cento, in ritardo</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="tr-gantt__row" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Collaudo</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--milestone" style="--tr-gantt-start: 8">
+          <span class="tr-sr-only">Primo agosto</span>
+          <span class="tr-gantt__bar-label" aria-hidden="true">1 ago</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="tr-gantt__row tr-gantt__row--group" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Avvio</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--summary" style="--tr-gantt-start: 9; --tr-gantt-span: 4">
+          <span class="tr-sr-only">Da settembre a dicembre, non iniziata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Formazione degli operatori</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 9; --tr-gantt-span: 2">
+          <span class="tr-sr-only">Da settembre a ottobre, non iniziata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Esercizio affiancato</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 11; --tr-gantt-span: 2">
+          <span class="tr-sr-only">Da novembre a dicembre, non iniziata</span>
+          <span class="tr-gantt__bar-label tr-gantt__bar-label--start" aria-hidden="true">8 sett.</span>
+        </span>
+      </div>
+    </div>
+
+    <span class="tr-gantt__now" data-label="Oggi" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- @esempio Più serie | La legenda sta sopra, come in un grafico. -->
+<div style="display:flex; flex-wrap:wrap; gap:12px 24px; margin-bottom:24px">
+  <span class="tr-cat-key tr-cat--1">Team funzionale</span>
+  <span class="tr-cat-key tr-cat--3">Sviluppo</span>
+  <span class="tr-cat-key tr-cat--5">Cliente</span>
+</div>
+
+<div class="tr-gantt-scroll">
+  <div class="tr-gantt" role="table" aria-label="Chi fa cosa nel secondo trimestre" style="--tr-gantt-cols: 13">
+    <div class="tr-gantt__head" role="row">
+      <div class="tr-gantt__corner" role="columnheader">Settimane</div>
+      <div class="tr-gantt__scale" role="columnheader" aria-label="Settimane da aprile a giugno">
+        <span class="tr-gantt__tick" style="--tr-gantt-span: 4">Apr</span>
+        <span class="tr-gantt__tick" style="--tr-gantt-span: 5">Mag</span>
+        <span class="tr-gantt__tick" style="--tr-gantt-span: 4">Giu</span>
+      </div>
+    </div>
+    <div class="tr-gantt__row" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Specifiche di dettaglio</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-cat--1" style="--tr-gantt-start: 1; --tr-gantt-span: 4; --tr-gantt-progress: 100%">
+          <span class="tr-sr-only">Team funzionale, settimane 1–4, completata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Integrazione anagrafica</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-cat--3" style="--tr-gantt-start: 4; --tr-gantt-span: 6; --tr-gantt-progress: 45%">
+          <span class="tr-sr-only">Sviluppo, settimane 4–9, al 45 per cento</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Verifica dei dati migrati</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-cat--5" style="--tr-gantt-start: 8; --tr-gantt-span: 4">
+          <span class="tr-sr-only">Cliente, settimane 8–11, non iniziata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Rilascio in produzione</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--milestone tr-cat--3" style="--tr-gantt-start: 12">
+          <span class="tr-sr-only">Sviluppo, settimana 12</span>
+          <span class="tr-gantt__bar-label" aria-hidden="true">v2.4</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<!-- @esempio Informazione -->
+<div class="tr-notice tr-notice--info" role="status">
+  <span class="tr-notice__icon" aria-hidden="true"></span>
+  <div class="tr-notice__content">
+    <p class="tr-notice__title">Informazione</p>
+    <p class="tr-notice__body">I dati sono aggiornati alle 14:32.</p>
+  </div>
+</div>
+
+<!-- @esempio Esito positivo -->
+<div class="tr-notice tr-notice--success" role="status">
+  <span class="tr-notice__icon" aria-hidden="true"></span>
+  <div class="tr-notice__content">
+    <p class="tr-notice__title">Operazione completata</p>
+    <p class="tr-notice__body">La configurazione è stata salvata correttamente.</p>
+  </div>
+</div>
+
+<!-- @esempio Attenzione, con fondo -->
+<div class="tr-notice tr-notice--warning tr-notice--tint" role="status">
+  <span class="tr-notice__icon" aria-hidden="true"></span>
+  <div class="tr-notice__content">
+    <p class="tr-notice__title">Attenzione</p>
+    <p class="tr-notice__body">La sincronizzazione è in ritardo di 12 minuti.</p>
+  </div>
+</div>
+
+<!-- @esempio Errore bloccante, pieno -->
+<div class="tr-notice tr-notice--danger tr-notice--solid" role="alert">
+  <span class="tr-notice__icon" aria-hidden="true"></span>
+  <div class="tr-notice__content">
+    <p class="tr-notice__title">Errore bloccante</p>
+    <p class="tr-notice__body">Impossibile completare l'operazione richiesta.</p>
+  </div>
+</div>
+
+<!-- @esempio Allarme critico -->
+<div class="tr-notice tr-notice--alarm" role="alert" aria-live="assertive">
+  <span class="tr-notice__icon" aria-hidden="true"></span>
+  <div class="tr-notice__content">
+    <p class="tr-notice__title">Allarme critico</p>
+    <p class="tr-notice__body">Servizio non raggiungibile. È richiesto un intervento immediato.</p>
+  </div>
+</div>
+
+<!-- @esempio Indicatori compatti | Pallino e parola insieme: il colore non è mai l'unico segnale. -->
+<div style="display:flex; flex-wrap:wrap; gap:20px 32px">
+  <span class="tr-status tr-status--info">Informativo</span>
+  <span class="tr-status tr-status--success">Operativo</span>
+  <span class="tr-status tr-status--warning">Degradato</span>
+  <span class="tr-status tr-status--danger">Errore</span>
+  <span class="tr-status tr-status--critical">Allarme</span>
+</div>

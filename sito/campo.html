@@ -1,0 +1,321 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campo — La Traccia Design System</title>
+<meta name="description" content="L'etichetta parte dentro il campo e sale sul filetto. Solo CSS, in qualunque framework.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html" aria-current="page">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Controlli</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo"><em>Campo</em></h1>
+  <p class="pagina__lead">L'etichetta parte dentro il campo e sale sul filetto. Solo CSS, in qualunque framework.</p>
+  <p class="pagina__file"><a href="../css/traccia.css" download title="Scarica css/traccia.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia.css</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-campo-di-testo">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Campo di testo</h3>
+    <p class="esempio__nota">Un clic dentro e l'etichetta sale sul filetto; il placeholder compare al suo posto.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--stretto">
+<div class="tr-field">
+  <input class="tr-field__control" id="demo-f1" type="text" placeholder="Esempio di formato">
+  <label class="tr-field__label" for="demo-f1">Etichetta</label>
+  <div class="tr-field__assist">
+    <p class="tr-field__hint">Nota di servizio</p>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field&quot;</u>&gt;
+  &lt;<b>input</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;demo-f1&quot;</u> type=<u>&quot;text&quot;</u> placeholder=<u>&quot;Esempio di formato&quot;</u>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;demo-f1&quot;</u>&gt;Etichetta&lt;/<b>label</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-field__hint&quot;</u>&gt;Nota di servizio&lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-con-icona-e-comando">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Con icona e comando</h3>
+  </div>
+  <div class="esempio__palco esempio__palco--stretto">
+<div class="tr-field tr-field--with-prefix tr-field--with-suffix">
+  <input class="tr-field__control" id="demo-f2" type="email" placeholder="nome@esempio.it">
+  <label class="tr-field__label" for="demo-f2">Email <span class="tr-field__required">*</span></label>
+  <span class="tr-field__prefix" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+  </span>
+  <button class="tr-field__suffix tr-field__suffix--action" type="button" aria-label="Cancella">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <div class="tr-field__assist"></div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field tr-field--with-prefix tr-field--with-suffix&quot;</u>&gt;
+  &lt;<b>input</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;demo-f2&quot;</u> type=<u>&quot;email&quot;</u> placeholder=<u>&quot;nome@esempio.it&quot;</u>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;demo-f2&quot;</u>&gt;Email &lt;<b>span</b> class=<u>&quot;tr-field__required&quot;</u>&gt;*&lt;/<b>span</b>&gt;&lt;/<b>label</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-field__prefix&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;
+    &lt;<b>svg</b> width=<u>&quot;16&quot;</u> height=<u>&quot;16&quot;</u> viewBox=<u>&quot;0 0 24 24&quot;</u> fill=<u>&quot;none&quot;</u> stroke=<u>&quot;currentColor&quot;</u> stroke-width=<u>&quot;2&quot;</u>&gt;&lt;<b>rect</b> x=<u>&quot;2&quot;</u> y=<u>&quot;4&quot;</u> width=<u>&quot;20&quot;</u> height=<u>&quot;16&quot;</u> rx=<u>&quot;2&quot;</u>/&gt;&lt;<b>path</b> d=<u>&quot;m2 7 10 6 10-6&quot;</u>/&gt;&lt;/<b>svg</b>&gt;
+  &lt;/<b>span</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-field__suffix tr-field__suffix--action&quot;</u> type=<u>&quot;button&quot;</u> aria-label=<u>&quot;Cancella&quot;</u>&gt;
+    &lt;<b>svg</b> width=<u>&quot;16&quot;</u> height=<u>&quot;16&quot;</u> viewBox=<u>&quot;0 0 24 24&quot;</u> fill=<u>&quot;none&quot;</u> stroke=<u>&quot;currentColor&quot;</u> stroke-width=<u>&quot;2&quot;</u>&gt;&lt;<b>path</b> d=<u>&quot;M18 6 6 18M6 6l12 12&quot;</u>/&gt;&lt;/<b>svg</b>&gt;
+  &lt;/<b>button</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;&lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-in-errore">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">In errore</h3>
+  </div>
+  <div class="esempio__palco esempio__palco--stretto">
+<div class="tr-field tr-field--error">
+  <input class="tr-field__control" id="demo-f3" type="password" value="abc" placeholder=" ">
+  <label class="tr-field__label" for="demo-f3">Password</label>
+  <div class="tr-field__assist">
+    <p class="tr-field__error">Almeno 12 caratteri</p>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field tr-field--error&quot;</u>&gt;
+  &lt;<b>input</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;demo-f3&quot;</u> type=<u>&quot;password&quot;</u> value=<u>&quot;abc&quot;</u> placeholder=<u>&quot; &quot;</u>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;demo-f3&quot;</u>&gt;Password&lt;/<b>label</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-field__error&quot;</u>&gt;Almeno 12 caratteri&lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-select-nativo">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Select nativo</h3>
+  </div>
+  <div class="esempio__palco esempio__palco--stretto">
+<div class="tr-field">
+  <select class="tr-field__control" id="demo-f4">
+    <option>Prevalenti</option>
+    <option>Incidenti</option>
+  </select>
+  <label class="tr-field__label" for="demo-f4">Coorte</label>
+  <span class="tr-field__suffix" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+  </span>
+  <div class="tr-field__assist">
+    <p class="tr-field__hint">Il select tiene l'etichetta sempre in alto</p>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field&quot;</u>&gt;
+  &lt;<b>select</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;demo-f4&quot;</u>&gt;
+    &lt;<b>option</b>&gt;Prevalenti&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Incidenti&lt;/<b>option</b>&gt;
+  &lt;/<b>select</b>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;demo-f4&quot;</u>&gt;Coorte&lt;/<b>label</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-field__suffix&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;
+    &lt;<b>svg</b> width=<u>&quot;16&quot;</u> height=<u>&quot;16&quot;</u> viewBox=<u>&quot;0 0 24 24&quot;</u> fill=<u>&quot;none&quot;</u> stroke=<u>&quot;currentColor&quot;</u> stroke-width=<u>&quot;2&quot;</u>&gt;&lt;<b>path</b> d=<u>&quot;m6 9 6 6 6-6&quot;</u>/&gt;&lt;/<b>svg</b>&gt;
+  &lt;/<b>span</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-field__hint&quot;</u>&gt;Il select tiene l'etichetta sempre in alto&lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-codice-di-verifica">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Codice di verifica</h3>
+  </div>
+  <div class="esempio__palco esempio__palco--stretto">
+<div class="tr-field">
+  <input class="tr-field__control tr-field__control--code" id="demo-f5" type="text" maxlength="6" placeholder=" ">
+  <label class="tr-field__label" for="demo-f5">Codice di verifica</label>
+  <div class="tr-field__assist"></div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field&quot;</u>&gt;
+  &lt;<b>input</b> class=<u>&quot;tr-field__control tr-field__control--code&quot;</u> id=<u>&quot;demo-f5&quot;</u> type=<u>&quot;text&quot;</u> maxlength=<u>&quot;6&quot;</u> placeholder=<u>&quot; &quot;</u>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;demo-f5&quot;</u>&gt;Codice di verifica&lt;/<b>label</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;&lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-area-di-testo">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Area di testo</h3>
+  </div>
+  <div class="esempio__palco esempio__palco--stretto">
+<div class="tr-field">
+  <textarea class="tr-field__control" id="demo-f6" rows="3" placeholder="Descrivi brevemente"></textarea>
+  <label class="tr-field__label" for="demo-f6">Note</label>
+  <div class="tr-field__assist">
+    <p class="tr-field__hint">Facoltativo</p>
+    <span class="tr-field__counter">0 / 1000</span>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field&quot;</u>&gt;
+  &lt;<b>textarea</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;demo-f6&quot;</u> rows=<u>&quot;3&quot;</u> placeholder=<u>&quot;Descrivi brevemente&quot;</u>&gt;&lt;/<b>textarea</b>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;demo-f6&quot;</u>&gt;Note&lt;/<b>label</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-field__hint&quot;</u>&gt;Facoltativo&lt;/<b>p</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-field__counter&quot;</u>&gt;0 / 1000&lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-disabilitato">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Disabilitato</h3>
+  </div>
+  <div class="esempio__palco esempio__palco--stretto">
+<div class="tr-field">
+  <input class="tr-field__control" id="demo-f7" type="text" value="Non modificabile" placeholder=" " disabled>
+  <label class="tr-field__label" for="demo-f7">Campo disabilitato</label>
+  <div class="tr-field__assist"></div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field&quot;</u>&gt;
+  &lt;<b>input</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;demo-f7&quot;</u> type=<u>&quot;text&quot;</u> value=<u>&quot;Non modificabile&quot;</u> placeholder=<u>&quot; &quot;</u> disabled&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;demo-f7&quot;</u>&gt;Campo disabilitato&lt;/<b>label</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;&lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="campo-etichetta-flottante">Campo: etichetta flottante</h2>
+<p>L'etichetta parte <strong>dentro</strong> il campo, al posto del placeholder, e sale sul filetto superiore quando il campo riceve il focus o contiene un valore. È la transizione che ci si aspetta da un form moderno; qui è resa nel linguaggio del sistema — etichetta mono maiuscola, filetto al posto della cornice piena, un solo accento.</p>
+<h3 id="il-comportamento-e-in-css-puro">Il comportamento è in CSS puro</h3>
+<p>Nessun JavaScript, nessuno stato di componente: <strong>lo stesso markup vale identico in HTML, React/Next, Angular, Vue, Svelte</strong>. Il meccanismo si regge su tre cose sole:</p>
+<ol>
+<li><strong>l'ordine nel DOM</strong>: il controllo viene <strong>prima</strong>, l'etichetta <strong>dopo</strong> (il CSS le raggiunge con il combinatore <code>+</code>);
+</li>
+<li><strong><code>:placeholder-shown</code></strong>: il controllo deve quindi avere <strong>sempre</strong> un placeholder — se non c'è niente di utile da mostrare, <code>placeholder=&quot; &quot;</code>;
+</li>
+<li><strong><code>:focus</code></strong>.
+</li>
+</ol>
+<p>Il legame etichetta/controllo resta quello standard (<code>for</code> / <code>id</code>), quindi l'ordine invertito non cambia nulla per gli screen reader.</p>
+<p>Si animano solo <code>transform</code> e <code>color</code>: nessun reflow, nessuno sfarfallio, e sotto <code>prefers-reduced-motion: reduce</code> l'etichetta raggiunge lo stesso stato finale senza corsa.</p>
+<h3 id="struttura">Struttura</h3>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field tr-field--with-prefix&quot;</u>&gt;
+  &lt;<b>input</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;email&quot;</u> type=<u>&quot;email&quot;</u> placeholder=<u>&quot;nome@esempio.it&quot;</u>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;email&quot;</u>&gt;Email &lt;<b>span</b> class=<u>&quot;tr-field__required&quot;</u>&gt;*&lt;/<b>span</b>&gt;&lt;/<b>label</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-field__prefix&quot;</u>&gt;<i>&lt;!-- icona --&gt;</i>&lt;/<b>span</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-field__hint&quot;</u>&gt;Nota di servizio&lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<h3 id="regole">Regole</h3>
+<ul>
+<li><strong>Il placeholder resta invisibile</strong> finché l'etichetta occupa il suo posto: compare solo a etichetta salita. Così i due testi non si sovrappongono mai e il placeholder può tornare a fare il suo mestiere — mostrare un <strong>esempio di formato</strong> (<code>nome@esempio.it</code>, <code>1.580,0</code>), non ripetere l'etichetta.
+</li>
+<li><strong>La riga di servizio ha altezza riservata</strong> anche da vuota: la comparsa di un errore non deve far saltare il layout del form.
+</li>
+<li><strong>Al focus il filetto vira al blu</strong> e raddoppia otticamente con un anello da 1px. Non è un'ombra decorativa: è l'anello di focus, e serve a non far scattare il layout di 1px come farebbe un bordo più spesso.
+</li>
+<li><strong>La tacca dell'etichetta</strong> salita ricopre il filetto con <code>--tr-field-bg</code>, che vale <code>paper</code>. Se il campo poggia su una superficie diversa, ridefinisci quella variabile sul contenitore: <code>.mia-superficie { --tr-field-bg: #fff; }</code>.
+</li>
+<li><strong>Un solo accento</strong>: il blu segnala il focus, il rosso di stato segnala l'errore. Niente altri colori dentro il campo.
+</li>
+</ul>
+<h3 id="compilazione-automatica-del-browser">Compilazione automatica del browser</h3>
+<p>Quando il browser compila un campo da sé, il valore si vede ma <code>:placeholder-shown</code> resta valido: nello stato di anteprima di Chrome il valore è solo dipinto, non è ancora nel DOM. Il foglio lo gestisce con <code>:autofill</code> e <code>:-webkit-autofill</code>, <strong>ognuno in una regola separata</strong> — un selettore non riconosciuto invaliderebbe l'intera lista, e con essa il comportamento sugli altri browser.</p>
+<p>Il fondo giallo/azzurro che Chrome dipinge sul campo compilato viene coperto: è un pannello pieno dietro al contenuto, e il sistema non lo ammette. Non si rimuove con <code>background-color</code>, serve un'ombra interna piena — motivo per cui l'anello di focus va ridichiarato insieme a essa.</p>
+<p>Niente di tutto questo richiede codice nel componente: vale in ogni framework.</p>
+<h3 id="controlli-senza-placeholder-shown">Controlli senza <code>:placeholder-shown</code></h3>
+<p><code>&lt;select&gt;</code> e gli input di data/ora mostrano sempre qualcosa e non conoscono <code>:placeholder-shown</code>: il foglio li riconosce da solo e ne tiene l'etichetta sempre in alto. Nessuna classe da aggiungere.</p>
+<p>Per i <strong>widget che un framework rende con un componente proprio</strong> — autocomplete, <code>ng-select</code>, <code>react-select</code>, date picker custom — non esiste un <code>&lt;input&gt;</code> da interrogare: in quel caso il componente aggiunge <code>tr-field--float</code> al contenitore quando ha un valore. È l'unico punto in cui serve una riga di codice, ed è la stessa in ogni framework.</p>
+<h3 id="uso-per-framework">Uso per framework</h3>
+<p>Il markup è identico ovunque; cambia solo la sintassi degli attributi.</p>
+<p><strong>HTML / Vue / Svelte</strong></p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field&quot;</u>&gt;
+  &lt;<b>input</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;nome&quot;</u> placeholder=<u>&quot; &quot;</u>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;nome&quot;</u>&gt;Nome&lt;/<b>label</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<p><strong>React / Next</strong></p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> className={`tr-field ${error ? 'tr-field--error' : ''}`}&gt;
+  &lt;<b>input</b> className=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;nome&quot;</u> placeholder=<u>&quot; &quot;</u>
+         value={value} onChange={(e) =&gt; setValue(e.target.value)} /&gt;
+  &lt;<b>label</b> className=<u>&quot;tr-field__label&quot;</u> htmlFor=<u>&quot;nome&quot;</u>&gt;Nome&lt;/<b>label</b>&gt;
+  &lt;<b>div</b> className=<u>&quot;tr-field__assist&quot;</u>&gt;
+    {error ? &lt;<b>p</b> className=<u>&quot;tr-field__error&quot;</u>&gt;{error}&lt;/<b>p</b>&gt; : &lt;<b>p</b> className=<u>&quot;tr-field__hint&quot;</u>&gt;{hint}&lt;/<b>p</b>&gt;}
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<p><strong>Angular</strong> (reactive forms)</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field&quot;</u> [class.tr-field--error]=<u>&quot;nome.invalid &amp;&amp; nome.touched&quot;</u>&gt;
+  &lt;<b>input</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;nome&quot;</u> placeholder=<u>&quot; &quot;</u> [formControl]=<u>&quot;nome&quot;</u>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;nome&quot;</u>&gt;Nome&lt;/<b>label</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-field__error&quot;</u> *ngIf=<u>&quot;nome.invalid &amp;&amp; nome.touched&quot;</u>&gt;Campo obbligatorio&lt;/<b>p</b>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-field__hint&quot;</u> *ngIf=<u>&quot;nome.valid || !nome.touched&quot;</u>&gt;Nota di servizio&lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<p>Nota per Angular: se incapsuli il campo in un componente, ricorda che l'incapsulamento di stile predefinito (<code>Emulated</code>) riscrive i selettori del componente ma <strong>non</strong> tocca <code>traccia.css</code> caricato globalmente — vanno quindi importati <code>tokens.css</code> e <code>traccia.css</code> a livello di applicazione (<code>angular.json</code> → <code>styles</code>), non dentro il singolo componente.</p>
+<h3 id="stati-e-modificatori">Stati e modificatori</h3>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Classe</th><th scope="col">Su</th><th scope="col">Effetto</th></tr></thead><tbody>
+<tr><td><code>.tr-field--with-prefix</code> / <code>--with-suffix</code></td><td>contenitore</td><td>Riserva lo spazio per l'icona e sposta l'etichetta di conseguenza</td></tr>
+<tr><td><code>.tr-field--error</code></td><td>contenitore</td><td>Filetto, etichetta, prefisso e messaggio in <code>state/danger</code></td></tr>
+<tr><td><code>.tr-field--float</code></td><td>contenitore</td><td>Forza l'etichetta in alto (widget di framework)</td></tr>
+<tr><td><code>.tr-field__control--code</code></td><td>controllo</td><td>Cifre mono distanziate e centrate, per OTP</td></tr>
+<tr><td><code>.tr-field__suffix--action</code></td><td>suffisso</td><td>Rende il suffisso cliccabile (mostra password, cancella, apri calendario)</td></tr>
+</tbody></table></div>
+<h3 id="gruppo-di-opzioni">Gruppo di opzioni</h3>
+<p>Radio e checkbox non hanno un controllo unico su cui far salire l'etichetta: il gruppo tiene la sua etichetta sopra, statica, nello stesso stile mono del campo. Va reso con <code>&lt;fieldset class=&quot;tr-fieldset&quot;&gt;</code> e <code>&lt;legend class=&quot;tr-fieldset__legend&quot;&gt;</code> — non per stile, ma perché è il markup che lega le opzioni fra loro per le tecnologie assistive. In errore si usa <code>.tr-fieldset--error</code> sul contenitore. | <code>disabled</code> / <code>readonly</code> | controllo | Gestiti dagli attributi nativi, nessuna classe |</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-field">.tr-field</button><button class="gettone" type="button" data-copia-testo="tr-field--compact">.tr-field--compact</button><button class="gettone" type="button" data-copia-testo="tr-field--disabled">.tr-field--disabled</button><button class="gettone" type="button" data-copia-testo="tr-field--error">.tr-field--error</button><button class="gettone" type="button" data-copia-testo="tr-field--float">.tr-field--float</button><button class="gettone" type="button" data-copia-testo="tr-field--with-prefix">.tr-field--with-prefix</button><button class="gettone" type="button" data-copia-testo="tr-field--with-suffix">.tr-field--with-suffix</button><button class="gettone" type="button" data-copia-testo="tr-field__assist">.tr-field__assist</button><button class="gettone" type="button" data-copia-testo="tr-field__control">.tr-field__control</button><button class="gettone" type="button" data-copia-testo="tr-field__control--code">.tr-field__control--code</button><button class="gettone" type="button" data-copia-testo="tr-field__control--error">.tr-field__control--error</button><button class="gettone" type="button" data-copia-testo="tr-field__counter">.tr-field__counter</button><button class="gettone" type="button" data-copia-testo="tr-field__error">.tr-field__error</button><button class="gettone" type="button" data-copia-testo="tr-field__hint">.tr-field__hint</button><button class="gettone" type="button" data-copia-testo="tr-field__label">.tr-field__label</button><button class="gettone" type="button" data-copia-testo="tr-field__prefix">.tr-field__prefix</button><button class="gettone" type="button" data-copia-testo="tr-field__required">.tr-field__required</button><button class="gettone" type="button" data-copia-testo="tr-field__suffix">.tr-field__suffix</button><button class="gettone" type="button" data-copia-testo="tr-field__suffix--action">.tr-field__suffix--action</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="azioni.html"><span>Prima</span><b>Azioni</b></a><a href="select.html"><span>Continua con</span><b>Select</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-campo-di-testo">Campo di testo</a><a href="#esempio-con-icona-e-comando">Con icona e comando</a><a href="#esempio-in-errore">In errore</a><a href="#esempio-select-nativo">Select nativo</a><a href="#esempio-codice-di-verifica">Codice di verifica</a><a href="#esempio-area-di-testo">Area di testo</a><a href="#esempio-disabilitato">Disabilitato</a><a href="#campo-etichetta-flottante">Campo: etichetta flottante</a><a href="#il-comportamento-e-in-css-puro" class="indice__sotto">Il comportamento è in CSS puro</a><a href="#struttura" class="indice__sotto">Struttura</a><a href="#regole" class="indice__sotto">Regole</a><a href="#compilazione-automatica-del-browser" class="indice__sotto">Compilazione automatica del browser</a><a href="#controlli-senza-placeholder-shown" class="indice__sotto">Controlli senza :placeholder-shown</a><a href="#uso-per-framework" class="indice__sotto">Uso per framework</a><a href="#stati-e-modificatori" class="indice__sotto">Stati e modificatori</a><a href="#gruppo-di-opzioni" class="indice__sotto">Gruppo di opzioni</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

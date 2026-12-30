@@ -1,0 +1,522 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronoprogramma — La Traccia Design System</title>
+<meta name="description" content="Il Gantt con i pezzi del sistema: attività su righe, tempo su colonne.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html" aria-current="page">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Dati</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Crono<em>programma</em></h1>
+  <p class="pagina__lead">Il Gantt con i pezzi del sistema: attività su righe, tempo su colonne.</p>
+  <p class="pagina__file"><a href="../css/traccia-time.css" download title="Scarica css/traccia-time.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia-time.css</a><a href="../css/traccia-categories.css" download title="Scarica css/traccia-categories.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia-categories.css</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-piano-con-fasi-e-avanzamento">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Piano con fasi e avanzamento</h3>
+  </div>
+  <div class="esempio__palco">
+<div class="tr-gantt-scroll">
+  <div class="tr-gantt" role="table" aria-label="Piano di attivazione 2026"
+       style="--tr-gantt-cols: 12; --tr-gantt-today: 5.5">
+    <div class="tr-gantt__head" role="row">
+      <div class="tr-gantt__corner" role="columnheader">Attività</div>
+      <div class="tr-gantt__scale" role="columnheader" aria-label="Mesi del 2026">
+        <span class="tr-gantt__tick">Gen</span>
+        <span class="tr-gantt__tick">Feb</span>
+        <span class="tr-gantt__tick">Mar</span>
+        <span class="tr-gantt__tick">Apr</span>
+        <span class="tr-gantt__tick">Mag</span>
+        <span class="tr-gantt__tick">Giu</span>
+        <span class="tr-gantt__tick">Lug</span>
+        <span class="tr-gantt__tick tr-gantt__tick--off">Ago</span>
+        <span class="tr-gantt__tick">Set</span>
+        <span class="tr-gantt__tick">Ott</span>
+        <span class="tr-gantt__tick">Nov</span>
+        <span class="tr-gantt__tick">Dic</span>
+      </div>
+    </div>
+
+    <div class="tr-gantt__row tr-gantt__row--group" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Analisi</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--summary" style="--tr-gantt-start: 1; --tr-gantt-span: 3; --tr-gantt-progress: 100%">
+          <span class="tr-sr-only">Da gennaio a marzo, completata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Rilievo dei processi</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 1; --tr-gantt-span: 2; --tr-gantt-progress: 100%">
+          <span class="tr-sr-only">Da gennaio a febbraio, completata</span>
+          <span class="tr-gantt__bar-label" aria-hidden="true">8 sett.</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Vincoli normativi e privacy</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 2; --tr-gantt-span: 2; --tr-gantt-progress: 100%">
+          <span class="tr-sr-only">Da febbraio a marzo, completata</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="tr-gantt__row tr-gantt__row--group" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Progetto</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--summary" style="--tr-gantt-start: 3; --tr-gantt-span: 5; --tr-gantt-progress: 55%">
+          <span class="tr-sr-only">Da marzo a luglio, al 55 per cento</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Architettura</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 3; --tr-gantt-span: 2; --tr-gantt-progress: 100%">
+          <span class="tr-sr-only">Da marzo ad aprile, completata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Piano di attivazione</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 4; --tr-gantt-span: 3; --tr-gantt-progress: 60%">
+          <span class="tr-sr-only">Da aprile a giugno, al 60 per cento</span>
+          <span class="tr-gantt__bar-label" aria-hidden="true">60%</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader">
+        <span class="tr-gantt__name">Migrazione dati</span>
+        <span class="tr-status tr-status--warning">In ritardo</span>
+      </div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--warning" style="--tr-gantt-start: 4; --tr-gantt-span: 4; --tr-gantt-progress: 20%">
+          <span class="tr-sr-only">Da aprile a luglio, al 20 per cento, in ritardo</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="tr-gantt__row" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Collaudo</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--milestone" style="--tr-gantt-start: 8">
+          <span class="tr-sr-only">Primo agosto</span>
+          <span class="tr-gantt__bar-label" aria-hidden="true">1 ago</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="tr-gantt__row tr-gantt__row--group" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Avvio</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--summary" style="--tr-gantt-start: 9; --tr-gantt-span: 4">
+          <span class="tr-sr-only">Da settembre a dicembre, non iniziata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Formazione degli operatori</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 9; --tr-gantt-span: 2">
+          <span class="tr-sr-only">Da settembre a ottobre, non iniziata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row tr-gantt__row--sub" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Esercizio affiancato</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar" style="--tr-gantt-start: 11; --tr-gantt-span: 2">
+          <span class="tr-sr-only">Da novembre a dicembre, non iniziata</span>
+          <span class="tr-gantt__bar-label tr-gantt__bar-label--start" aria-hidden="true">8 sett.</span>
+        </span>
+      </div>
+    </div>
+
+    <span class="tr-gantt__now" data-label="Oggi" aria-hidden="true"></span>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-gantt-scroll&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-gantt&quot;</u> role=<u>&quot;table&quot;</u> aria-label=<u>&quot;Piano di attivazione 2026&quot;</u>
+       style=<u>&quot;--tr-gantt-cols: 12; --tr-gantt-today: 5.5&quot;</u>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__head&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__corner&quot;</u> role=<u>&quot;columnheader&quot;</u>&gt;Attività&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__scale&quot;</u> role=<u>&quot;columnheader&quot;</u> aria-label=<u>&quot;Mesi del 2026&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Gen&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Feb&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Mar&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Apr&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Mag&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Giu&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Lug&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick tr-gantt__tick--off&quot;</u>&gt;Ago&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Set&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Ott&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Nov&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Dic&lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--group&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Analisi&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-gantt__bar--summary&quot;</u> style=<u>&quot;--tr-gantt-start: 1; --tr-gantt-span: 3; --tr-gantt-progress: 100%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da gennaio a marzo, completata&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--sub&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Rilievo dei processi&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar&quot;</u> style=<u>&quot;--tr-gantt-start: 1; --tr-gantt-span: 2; --tr-gantt-progress: 100%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da gennaio a febbraio, completata&lt;/<b>span</b>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-gantt__bar-label&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;8 sett.&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--sub&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Vincoli normativi e privacy&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar&quot;</u> style=<u>&quot;--tr-gantt-start: 2; --tr-gantt-span: 2; --tr-gantt-progress: 100%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da febbraio a marzo, completata&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--group&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Progetto&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-gantt__bar--summary&quot;</u> style=<u>&quot;--tr-gantt-start: 3; --tr-gantt-span: 5; --tr-gantt-progress: 55%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da marzo a luglio, al 55 per cento&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--sub&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Architettura&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar&quot;</u> style=<u>&quot;--tr-gantt-start: 3; --tr-gantt-span: 2; --tr-gantt-progress: 100%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da marzo ad aprile, completata&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--sub&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Piano di attivazione&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar&quot;</u> style=<u>&quot;--tr-gantt-start: 4; --tr-gantt-span: 3; --tr-gantt-progress: 60%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da aprile a giugno, al 60 per cento&lt;/<b>span</b>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-gantt__bar-label&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;60%&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--sub&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Migrazione dati&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-status tr-status--warning&quot;</u>&gt;In ritardo&lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-gantt__bar--warning&quot;</u> style=<u>&quot;--tr-gantt-start: 4; --tr-gantt-span: 4; --tr-gantt-progress: 20%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da aprile a luglio, al 20 per cento, in ritardo&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Collaudo&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-gantt__bar--milestone&quot;</u> style=<u>&quot;--tr-gantt-start: 8&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Primo agosto&lt;/<b>span</b>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-gantt__bar-label&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;1 ago&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--group&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Avvio&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-gantt__bar--summary&quot;</u> style=<u>&quot;--tr-gantt-start: 9; --tr-gantt-span: 4&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da settembre a dicembre, non iniziata&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--sub&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Formazione degli operatori&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar&quot;</u> style=<u>&quot;--tr-gantt-start: 9; --tr-gantt-span: 2&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da settembre a ottobre, non iniziata&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--sub&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Esercizio affiancato&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar&quot;</u> style=<u>&quot;--tr-gantt-start: 11; --tr-gantt-span: 2&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da novembre a dicembre, non iniziata&lt;/<b>span</b>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-gantt__bar-label tr-gantt__bar-label--start&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;8 sett.&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+
+    &lt;<b>span</b> class=<u>&quot;tr-gantt__now&quot;</u> data-label=<u>&quot;Oggi&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-più-serie">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Più serie</h3>
+    <p class="esempio__nota">La legenda sta sopra, come in un grafico.</p>
+  </div>
+  <div class="esempio__palco">
+<div style="display:flex; flex-wrap:wrap; gap:12px 24px; margin-bottom:24px">
+  <span class="tr-cat-key tr-cat--1">Team funzionale</span>
+  <span class="tr-cat-key tr-cat--3">Sviluppo</span>
+  <span class="tr-cat-key tr-cat--5">Cliente</span>
+</div>
+
+<div class="tr-gantt-scroll">
+  <div class="tr-gantt" role="table" aria-label="Chi fa cosa nel secondo trimestre" style="--tr-gantt-cols: 13">
+    <div class="tr-gantt__head" role="row">
+      <div class="tr-gantt__corner" role="columnheader">Settimane</div>
+      <div class="tr-gantt__scale" role="columnheader" aria-label="Settimane da aprile a giugno">
+        <span class="tr-gantt__tick" style="--tr-gantt-span: 4">Apr</span>
+        <span class="tr-gantt__tick" style="--tr-gantt-span: 5">Mag</span>
+        <span class="tr-gantt__tick" style="--tr-gantt-span: 4">Giu</span>
+      </div>
+    </div>
+    <div class="tr-gantt__row" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Specifiche di dettaglio</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-cat--1" style="--tr-gantt-start: 1; --tr-gantt-span: 4; --tr-gantt-progress: 100%">
+          <span class="tr-sr-only">Team funzionale, settimane 1–4, completata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Integrazione anagrafica</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-cat--3" style="--tr-gantt-start: 4; --tr-gantt-span: 6; --tr-gantt-progress: 45%">
+          <span class="tr-sr-only">Sviluppo, settimane 4–9, al 45 per cento</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Verifica dei dati migrati</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-cat--5" style="--tr-gantt-start: 8; --tr-gantt-span: 4">
+          <span class="tr-sr-only">Cliente, settimane 8–11, non iniziata</span>
+        </span>
+      </div>
+    </div>
+    <div class="tr-gantt__row" role="row">
+      <div class="tr-gantt__label" role="rowheader"><span class="tr-gantt__name">Rilascio in produzione</span></div>
+      <div class="tr-gantt__lane" role="cell">
+        <span class="tr-gantt__bar tr-gantt__bar--milestone tr-cat--3" style="--tr-gantt-start: 12">
+          <span class="tr-sr-only">Sviluppo, settimana 12</span>
+          <span class="tr-gantt__bar-label" aria-hidden="true">v2.4</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> style=<u>&quot;display:flex; flex-wrap:wrap; gap:12px 24px; margin-bottom:24px&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--1&quot;</u>&gt;Team funzionale&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--3&quot;</u>&gt;Sviluppo&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--5&quot;</u>&gt;Cliente&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;
+
+&lt;<b>div</b> class=<u>&quot;tr-gantt-scroll&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-gantt&quot;</u> role=<u>&quot;table&quot;</u> aria-label=<u>&quot;Chi fa cosa nel secondo trimestre&quot;</u> style=<u>&quot;--tr-gantt-cols: 13&quot;</u>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__head&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__corner&quot;</u> role=<u>&quot;columnheader&quot;</u>&gt;Settimane&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__scale&quot;</u> role=<u>&quot;columnheader&quot;</u> aria-label=<u>&quot;Settimane da aprile a giugno&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u> style=<u>&quot;--tr-gantt-span: 4&quot;</u>&gt;Apr&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u> style=<u>&quot;--tr-gantt-span: 5&quot;</u>&gt;Mag&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u> style=<u>&quot;--tr-gantt-span: 4&quot;</u>&gt;Giu&lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Specifiche di dettaglio&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-cat--1&quot;</u> style=<u>&quot;--tr-gantt-start: 1; --tr-gantt-span: 4; --tr-gantt-progress: 100%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Team funzionale, settimane 1–4, completata&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Integrazione anagrafica&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-cat--3&quot;</u> style=<u>&quot;--tr-gantt-start: 4; --tr-gantt-span: 6; --tr-gantt-progress: 45%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Sviluppo, settimane 4–9, al 45 per cento&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Verifica dei dati migrati&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-cat--5&quot;</u> style=<u>&quot;--tr-gantt-start: 8; --tr-gantt-span: 4&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Cliente, settimane 8–11, non iniziata&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Rilascio in produzione&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-gantt__bar--milestone tr-cat--3&quot;</u> style=<u>&quot;--tr-gantt-start: 12&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Sviluppo, settimana 12&lt;/<b>span</b>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-gantt__bar-label&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;v2.4&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="cronologia-e-cronoprogramma">Cronologia e cronoprogramma</h2>
+<p>Il sistema sapeva già rappresentare il tempo, solo non lo diceva. Il segmento verticale è «pieno sopra il contenuto, tinta chiara sotto», cioè fatto e da fare; il dot è un istante; il mono è la voce delle date; la riga di un grafico a barre è alta circa 40px. Chi doveva mostrare la storia di una pratica o il piano di un'attivazione si costruiva il componente da sé, ogni volta diverso. I due componenti di <a href="../css/traccia-time.css"><code>css/traccia-time.css</code></a> non inventano una forma: mettono in fila quelle che c'erano.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;tokens/tokens.css&quot;</u>&gt;
+&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;css/traccia.css&quot;</u>&gt;
+&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;css/traccia-time.css&quot;</u>&gt;
+<i>&lt;!-- il cronoprogramma prende le serie da traccia-categories.css e lo stato
+     da traccia-states.css, quando servono --&gt;</i></code></pre></div>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Cronologia <code>.tr-timeline</code></th><th scope="col">Cronoprogramma <code>.tr-gantt</code></th></tr></thead><tbody>
+<tr><td>Cosa mostra</td><td>eventi datati, uno dopo l'altro</td><td>attività con una durata, in parallelo</td></tr>
+<tr><td>Domanda a cui risponde</td><td>«cosa è successo, e a che punto siamo»</td><td>«chi fa cosa, quando, e quanto manca»</td></tr>
+<tr><td>Esempi</td><td>storia di una pratica, registro delle revisioni, tappe di un'offerta</td><td>piano di attivazione, cronoprogramma di un'offerta, carico di un trimestre</td></tr>
+<tr><td>Dove</td><td>interfacce, brochure, documenti formali</td><td>interfacce e documenti formali; su brochure e slide solo di marca</td></tr>
+</tbody></table></div>
+<h3 id="cronoprogramma-la-barra-e-il-tassello-allungato">Cronoprogramma: la barra è il tassello allungato</h3>
+<p>Attività su righe, tempo su colonne, una barra per attività. Il diagramma di Gantt, ma con i pezzi del sistema:</p>
+<ul>
+<li><strong>La barra è il tassello categoriale allungato</strong> — fondo tenue, filetto attorno, come <code>.tr-cat-key::before</code> — e <strong>si riempie con l'avanzamento</strong> (<code>--tr-gantt-progress</code>): una barra piena è finita, una vuota non è iniziata. È la pienezza a dire «fatto», non un secondo colore.
+</li>
+<li><strong>La riga è alta 40px</strong> (<code>--tr-gantt-row-h</code>), come la barra di un grafico: un piano che cresce in basso è sempre meglio di uno che si comprime. Il nome va a capo, non si tronca: è la colonna dei nomi, non l'asse di un grafico.
+</li>
+<li><strong>La colonna è l'unità minima del piano.</strong> Se il piano si misura in giorni le colonne sono giorni (<code>--tr-gantt-cols</code>), e la scala in testa raggruppa le tacche per settimana o per mese con <code>--tr-gantt-span</code>. Scala e corsie hanno la stessa griglia, quindi tacche e barre non possono sfasarsi. Quando le colonne sono troppe per la larghezza, <code>--tr-gantt-col-min</code> dà a ciascuna una misura minima e il piano scorre dentro <code>.tr-gantt-scroll</code>.
+</li>
+<li><strong>La fase</strong> (<code>.tr-gantt__bar--summary</code>) è il segmento del sistema in orizzontale: pieno per quanto è fatto, tinta chiara per il resto. È sempre di marca — una fase non è una serie. La riga della fase è <code>--group</code>, in display maiuscolo come lo step di processo; le attività che contiene sono <code>--sub</code> e rientrano di un passo e mezzo.
+</li>
+<li><strong>La pietra miliare</strong> (<code>.tr-gantt__bar--milestone</code>) è un istante, quindi un dot, seduto sul filetto della colonna in cui cade. Non ha durata e non ha avanzamento.
+</li>
+<li><strong>«Oggi»</strong> (<code>.tr-gantt__now</code>) è un segmento di marca a tutta altezza, sulla colonna in cui cade la data — anche frazionaria: <code>--tr-gantt-today: 5.5</code> è metà della quinta. Si scrive dopo le righe, così passa sopra le barre; l'etichetta la porta <code>data-label</code>.
+</li>
+<li><strong>Il fondo di un piano resta il paper.</strong> Un periodo non lavorativo spegne l'etichetta della tacca (<code>.tr-gantt__tick--off</code>), non colora la colonna.
+</li>
+<li><strong>La didascalia della barra sta fuori</strong>, in coda (<code>.tr-gantt__bar-label</code>): dentro 14px non ci sta niente. Con <code>--start</code> si mette in testa, per le barre in fondo al piano.
+</li>
+</ul>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-gantt-scroll&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-gantt&quot;</u> role=<u>&quot;table&quot;</u> aria-label=<u>&quot;Piano di attivazione 2026&quot;</u>
+       style=<u>&quot;--tr-gantt-cols: 12; --tr-gantt-today: 5.5&quot;</u>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__head&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__corner&quot;</u> role=<u>&quot;columnheader&quot;</u>&gt;Attivita'&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__scale&quot;</u> role=<u>&quot;columnheader&quot;</u> aria-label=<u>&quot;Mesi del 2026&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Gen&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__tick&quot;</u>&gt;Feb&lt;/<b>span</b>&gt;
+        <i>&lt;!-- … una tacca per colonna, o --tr-gantt-span per raggrupparle --&gt;</i>
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--group&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Analisi&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-gantt__bar--summary&quot;</u>
+              style=<u>&quot;--tr-gantt-start: 1; --tr-gantt-span: 3; --tr-gantt-progress: 100%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da gennaio a marzo, completata&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row tr-gantt__row--sub&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Migrazione dati&lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-status tr-status--warning&quot;</u>&gt;In ritardo&lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-gantt__bar--warning&quot;</u>
+              style=<u>&quot;--tr-gantt-start: 4; --tr-gantt-span: 4; --tr-gantt-progress: 20%&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Da aprile a luglio, al 20 per cento, in ritardo&lt;/<b>span</b>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-gantt__bar-label&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;20%&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-gantt__row&quot;</u> role=<u>&quot;row&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__label&quot;</u> role=<u>&quot;rowheader&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-gantt__name&quot;</u>&gt;Collaudo&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-gantt__lane&quot;</u> role=<u>&quot;cell&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-gantt__bar tr-gantt__bar--milestone&quot;</u> style=<u>&quot;--tr-gantt-start: 8&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-sr-only&quot;</u>&gt;Primo agosto&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+
+    &lt;<b>span</b> class=<u>&quot;tr-gantt__now&quot;</u> data-label=<u>&quot;Oggi&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Variabile</th><th scope="col">Dove</th><th scope="col">Cosa regge</th></tr></thead><tbody>
+<tr><td><code>--tr-gantt-cols</code></td><td><code>.tr-gantt</code></td><td>quante colonne ha il piano: l'unità minima</td></tr>
+<tr><td><code>--tr-gantt-today</code></td><td><code>.tr-gantt</code></td><td>colonna in cui cade oggi, anche frazionaria</td></tr>
+<tr><td><code>--tr-gantt-span</code></td><td><code>.tr-gantt__tick</code>, <code>.tr-gantt__bar</code></td><td>quante colonne copre</td></tr>
+<tr><td><code>--tr-gantt-start</code></td><td><code>.tr-gantt__bar</code></td><td>colonna di inizio, da 1</td></tr>
+<tr><td><code>--tr-gantt-progress</code></td><td><code>.tr-gantt__bar</code></td><td>avanzamento, in percentuale</td></tr>
+</tbody></table></div>
+<p>Le variabili <code>--tr-gantt-track</code> e <code>--tr-gantt-fill</code> <strong>non sono token</strong>: vivono dentro la barra e le ridefiniscono le varianti. I token sono le misure in <code>tokens.css</code> (<code>--tr-gantt-row-h</code>, <code>--tr-gantt-bar-h</code>, <code>--tr-gantt-label-col</code>, <code>--tr-gantt-col-min</code>, <code>--tr-timeline-when-col</code>, <code>--tr-dot-size-lg</code>).</p>
+<h3 id="serie-e-stato-due-canali-due-famiglie">Serie e stato: due canali, due famiglie</h3>
+<p>Sono le stesse regole della <a href="categorie.html#scala-categoriale">scala categoriale</a> e degli <a href="../COLORI-SEMANTICI.md">stati semantici</a>, e non c'è niente da imparare di nuovo:</p>
+<ul>
+<li><strong>Le serie</strong> — chi fa cosa, quale sistema — prendono la scala categoriale: <code>.tr-cat--3</code> sulla barra, e i tre ruoli arrivano da lì (fondo, filetto, riempimento). La legenda sta sopra il piano, con <code>.tr-cat-key</code>, come in un grafico. Senza classe la barra è di marca.
+</li>
+<li><strong>Lo stato</strong> — in ritardo, bloccata — prende la famiglia semantica al posto della serie (<code>.tr-gantt__bar--warning</code>, <code>--danger</code>) e <strong>obbliga</strong> un <code>.tr-status</code> accanto al nome della riga. Senza quello il rosso è l'unico segnale, e il sistema non lo ammette. «Fatto» non è uno stato: è la barra piena.
+</li>
+<li><strong>Su brochure, slide e documenti formali</strong> la regola non cambia: un solo hue. Un cronoprogramma dentro un'offerta è di marca, con fasi e pietre miliari, e senza serie colorate.
+</li>
+</ul>
+<h3 id="accessibilita">Accessibilità</h3>
+<p>Il cronoprogramma è una tabella e si dichiara come tale: <code>role=&quot;table&quot;</code>, <code>row</code>, <code>rowheader</code>, <code>cell</code>. La barra non dice niente da sola — è un rettangolo — quindi porta dentro un <code>.tr-sr-only</code> con periodo e avanzamento; la didascalia visibile è <code>aria-hidden</code>, perché ripeterebbe. Il segmento di «oggi» è decorativo. In <code>forced-colors: active</code> restano il filetto della barra e la pienezza, e nella cronologia resta la forma — pieno, anello, vuoto — che già distingueva gli stati. In stampa barre, dot e binari sono contenuto e si tengono con <code>print-color-adjust: exact</code>.</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-gantt">.tr-gantt</button><button class="gettone" type="button" data-copia-testo="tr-gantt-scroll">.tr-gantt-scroll</button><button class="gettone" type="button" data-copia-testo="tr-gantt__bar">.tr-gantt__bar</button><button class="gettone" type="button" data-copia-testo="tr-gantt__bar--danger">.tr-gantt__bar--danger</button><button class="gettone" type="button" data-copia-testo="tr-gantt__bar--milestone">.tr-gantt__bar--milestone</button><button class="gettone" type="button" data-copia-testo="tr-gantt__bar--summary">.tr-gantt__bar--summary</button><button class="gettone" type="button" data-copia-testo="tr-gantt__bar--warning">.tr-gantt__bar--warning</button><button class="gettone" type="button" data-copia-testo="tr-gantt__bar-label">.tr-gantt__bar-label</button><button class="gettone" type="button" data-copia-testo="tr-gantt__bar-label--start">.tr-gantt__bar-label--start</button><button class="gettone" type="button" data-copia-testo="tr-gantt__corner">.tr-gantt__corner</button><button class="gettone" type="button" data-copia-testo="tr-gantt__head">.tr-gantt__head</button><button class="gettone" type="button" data-copia-testo="tr-gantt__label">.tr-gantt__label</button><button class="gettone" type="button" data-copia-testo="tr-gantt__lane">.tr-gantt__lane</button><button class="gettone" type="button" data-copia-testo="tr-gantt__name">.tr-gantt__name</button><button class="gettone" type="button" data-copia-testo="tr-gantt__now">.tr-gantt__now</button><button class="gettone" type="button" data-copia-testo="tr-gantt__row">.tr-gantt__row</button><button class="gettone" type="button" data-copia-testo="tr-gantt__row--group">.tr-gantt__row--group</button><button class="gettone" type="button" data-copia-testo="tr-gantt__row--sub">.tr-gantt__row--sub</button><button class="gettone" type="button" data-copia-testo="tr-gantt__scale">.tr-gantt__scale</button><button class="gettone" type="button" data-copia-testo="tr-gantt__tick">.tr-gantt__tick</button><button class="gettone" type="button" data-copia-testo="tr-gantt__tick--off">.tr-gantt__tick--off</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="cronologia.html"><span>Prima</span><b>Cronologia</b></a><a href="disegno-tecnico.html"><span>Continua con</span><b>Disegno tecnico</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-piano-con-fasi-e-avanzamento">Piano con fasi e avanzamento</a><a href="#esempio-più-serie">Più serie</a><a href="#cronologia-e-cronoprogramma">Cronologia e cronoprogramma</a><a href="#cronoprogramma-la-barra-e-il-tassello-allungato" class="indice__sotto">Cronoprogramma: la barra è il tassello allungato</a><a href="#serie-e-stato-due-canali-due-famiglie" class="indice__sotto">Serie e stato: due canali, due famiglie</a><a href="#accessibilita" class="indice__sotto">Accessibilità</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

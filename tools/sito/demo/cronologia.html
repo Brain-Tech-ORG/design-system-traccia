@@ -1,0 +1,99 @@
+<!-- @esempio Storia di una pratica | L'evento in corso porta aria-current="step": quelli sopra sono passati. -->
+<ol class="tr-timeline">
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-03-14">14 mar 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Protocollo aperto</p>
+      <p class="tr-timeline__text">Istanza ricevuta via PEC e registrata al n. 2026/0412.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-03-20">20 mar 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Istruttoria avviata</p>
+      <p class="tr-timeline__text">Assegnata all'ufficio tecnico, richiesta integrazione documentale.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event" aria-current="step">
+    <time class="tr-timeline__when" datetime="2026-04-02">2 apr 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Parere tecnico</p>
+      <p class="tr-timeline__text">In attesa del sopralluogo: la pratica non può proseguire senza.</p>
+      <div class="tr-timeline__meta">
+        <span class="tr-status tr-status--warning">In attesa</span>
+      </div>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when">Da definire</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Determina</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when">Da definire</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Notifica al richiedente</p>
+    </div>
+  </li>
+</ol>
+
+<!-- @esempio Registro delle revisioni | Senza aria-current è tutto già accaduto. -->
+<ol class="tr-timeline">
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-02-03">3 feb 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Revisione 01</p>
+      <p class="tr-timeline__text">Prima emissione.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-02-19">19 feb 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Revisione 02</p>
+      <p class="tr-timeline__text">Recepite le osservazioni del committente sui capitoli 3 e 5.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-03-11">11 mar 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Revisione 03</p>
+      <p class="tr-timeline__text">Archiviata nel fascicolo 2026/0412.</p>
+      <div class="tr-timeline__meta">
+        <span class="tr-status tr-status--success">Approvata</span>
+      </div>
+    </div>
+  </li>
+</ol>
+
+<!-- @esempio In riga -->
+<ol class="tr-timeline tr-timeline--row">
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-01">Gen 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Analisi</p>
+      <p class="tr-timeline__text">Rilievo dei processi e dei vincoli normativi.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-03">Mar 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Progetto</p>
+      <p class="tr-timeline__text">Architettura e piano di attivazione.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event" aria-current="step">
+    <time class="tr-timeline__when" datetime="2026-06">Giu 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Avvio</p>
+      <p class="tr-timeline__text">Installazione, migrazione e formazione.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-10">Ott 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Supporto</p>
+      <p class="tr-timeline__text">Assistenza continuativa e aggiornamenti.</p>
+    </div>
+  </li>
+</ol>

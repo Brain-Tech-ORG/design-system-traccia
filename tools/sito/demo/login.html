@@ -1,0 +1,72 @@
+<!-- @esempio Pagina di accesso | Nella pagina vera si toglie min-height:0 e il blocco prende tutta la finestra. | nudo -->
+<div class="tr-login tr-login--split" style="min-height:0">
+  <!-- Metà di marca -->
+  <aside class="tr-login__brand">
+    <img class="tr-watermark tr-watermark--bottom-right tr-watermark--on-brand" src="assets/logo-traccia-outline.svg" alt="" aria-hidden="true">
+
+    <p class="tr-login__client">Nome cliente</p>
+
+    <div>
+      <p class="tr-login__edition">Edizione</p>
+      <p class="tr-login__product" style="--tr-text-login-product:clamp(40px,5vw,64px)">Prodotto</p>
+      <p class="tr-login__claim">A cosa serve il prodotto, in una riga.</p>
+    </div>
+
+    <p class="tr-login__note">Accesso riservato al personale autorizzato</p>
+  </aside>
+
+  <!-- Metà del modulo: bianco pieno, il footer in fondo alla colonna -->
+  <div class="tr-login__form">
+    <div class="tr-login__main">
+      <div class="tr-login__panel">
+        <div class="tr-eyebrow" style="margin-bottom:20px">
+          <span class="tr-eyebrow__label">Accesso</span>
+          <span class="tr-eyebrow__line"></span>
+        </div>
+        <h3 class="tr-h2" style="font-size:28px">Accedi al <em>registro</em></h3>
+        <p class="tr-body" style="margin-top:16px;font-size:14px">Inserisci le tue credenziali per accedere.</p>
+
+        <div class="tr-notice tr-notice--danger" style="margin-top:24px">
+          <p>Credenziali non riconosciute.</p>
+        </div>
+
+        <div class="tr-field" style="margin-top:24px">
+          <input class="tr-field__control" id="demo-email" type="email" placeholder="nome@esempio.it">
+          <label class="tr-field__label" for="demo-email">Email</label>
+          <div class="tr-field__assist"></div>
+        </div>
+
+        <div class="tr-field tr-field--error" style="margin-top:20px">
+          <input class="tr-field__control" id="demo-pw" type="password" placeholder=" ">
+          <label class="tr-field__label" for="demo-pw">Password</label>
+          <div class="tr-field__assist"><p class="tr-field__error">Password obbligatoria</p></div>
+        </div>
+
+        <button class="tr-btn tr-btn--primary tr-btn--block" type="button" style="margin-top:24px">Accedi</button>
+
+        <hr class="tr-rule" style="margin:28px 0">
+
+        <button class="tr-btn tr-btn--quiet" type="button">Credenziali dimenticate?</button>
+      </div>
+    </div>
+
+    <!-- Footer: firma La Traccia -->
+    <div class="tr-login__footer">
+      <footer class="tr-footer">
+        <span class="tr-brandmark">
+          <img class="tr-brandmark__logo" src="assets/logo-traccia-mark.svg" alt="La Traccia">
+          <span class="tr-brandmark__wordmark">traccia</span>
+        </span>
+        <span class="tr-footer__contacts">
+          <a class="tr-footer__contact" href="#"><span class="tr-dot"></span>info@latraccia.it</a>
+        </span>
+        <div class="tr-footer__certs">
+          <span class="tr-footer__certs-label">Certificazioni</span>
+          <span class="tr-footer__certs-list">ISO 9001:2015 · ISO 13485:2016 · ISO/IEC 27001:2022 · UNI PdR 125 · UNI EN ISO 14001:2015 · UNI ISO 37001:2025 · PASS 24000:2022</span>
+          <span class="tr-footer__certs-line"></span>
+          <img class="tr-footer__certs-badges" src="assets/certificazioni.png" alt="IMQ Certified — SI Cert">
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>

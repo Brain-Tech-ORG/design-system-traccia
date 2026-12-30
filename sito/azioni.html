@@ -1,0 +1,244 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azioni — La Traccia Design System</title>
+<meta name="description" content="Solo l'etichetta: il filetto cresce sotto il puntatore.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html" aria-current="page">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Controlli</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo"><em>Azioni</em></h1>
+  <p class="pagina__lead">Solo l'etichetta: il filetto cresce sotto il puntatore.</p>
+  <p class="pagina__file"><a href="../css/traccia.css" download title="Scarica css/traccia.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia.css</a></p>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="tr-mark" viewBox="0 0 594 717">
+    <path d="M197.4 0.6 593 351.7 396.1 526.2 0.5 175.2Z"></path>
+    <path d="M183.2 714.5C183.7 649.2 183.8 531.5 183.1 362.4L386 538.4C386 538.4 185.3 716.3 183.2 714.5Z"></path>
+  </symbol>
+</svg>
+<div class="esempi">
+<section class="esempio" id="esempio-gerarchia">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Gerarchia</h3>
+    <p class="esempio__nota">A distinguerle è solo il colore dell'inchiostro.</p>
+  </div>
+  <div class="esempio__palco">
+<div class="tr-btn-group">
+  <button class="tr-btn tr-btn--primary" type="button">Primaria</button>
+  <button class="tr-btn tr-btn--secondary" type="button">Secondaria</button>
+  <button class="tr-btn tr-btn--neutral" type="button">Annulla</button>
+  <button class="tr-btn tr-btn--quiet" type="button">Di servizio</button>
+  <button class="tr-btn tr-btn--danger" type="button">Elimina</button>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-btn-group&quot;</u>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--primary&quot;</u> type=<u>&quot;button&quot;</u>&gt;Primaria&lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--secondary&quot;</u> type=<u>&quot;button&quot;</u>&gt;Secondaria&lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--neutral&quot;</u> type=<u>&quot;button&quot;</u>&gt;Annulla&lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--quiet&quot;</u> type=<u>&quot;button&quot;</u>&gt;Di servizio&lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--danger&quot;</u> type=<u>&quot;button&quot;</u>&gt;Elimina&lt;/<b>button</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-con-icona">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Con icona</h3>
+    <p class="esempio__nota">In coda l'icona accompagna il gesto; da sola vuole aria-label.</p>
+  </div>
+  <div class="esempio__palco">
+<div class="tr-btn-group">
+  <button class="tr-btn tr-btn--primary" type="button">
+    <span class="tr-icon tr-icon--download" aria-hidden="true"></span><span>Scarica il referto</span>
+  </button>
+  <button class="tr-btn tr-btn--secondary" type="button">
+    <span>Apri il registro</span><span class="tr-icon tr-icon--arrow-right" aria-hidden="true"></span>
+  </button>
+  <button class="tr-btn tr-btn--quiet tr-btn--sm" type="button">
+    <span class="tr-icon tr-icon--sliders" aria-hidden="true"></span><span>Filtri</span>
+  </button>
+  <button class="tr-btn tr-btn--danger" type="button">
+    <span class="tr-icon tr-icon--trash" aria-hidden="true"></span><span>Elimina</span>
+  </button>
+  <button class="tr-btn tr-btn--secondary" type="button">
+    <span class="tr-icon tr-icon--save" aria-hidden="true"></span><span>Salva</span>
+  </button>
+  <button class="tr-btn tr-btn--primary" type="button" disabled>
+    <span class="tr-icon tr-icon--upload" aria-hidden="true"></span><span>Carica</span>
+  </button>
+  <button class="tr-btn tr-btn--icon" type="button" aria-label="Modifica la voce">
+    <span class="tr-icon tr-icon--edit" aria-hidden="true"></span>
+  </button>
+  <button class="tr-btn tr-btn--icon tr-btn--danger" type="button" aria-label="Elimina la voce">
+    <span class="tr-icon tr-icon--trash" aria-hidden="true"></span>
+  </button>
+  <button class="tr-btn tr-btn--icon" type="button" aria-label="Chiudi il pannello" disabled>
+    <span class="tr-icon tr-icon--close" aria-hidden="true"></span>
+  </button>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-btn-group&quot;</u>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--primary&quot;</u> type=<u>&quot;button&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--download&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;&lt;<b>span</b>&gt;Scarica il referto&lt;/<b>span</b>&gt;
+  &lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--secondary&quot;</u> type=<u>&quot;button&quot;</u>&gt;
+    &lt;<b>span</b>&gt;Apri il registro&lt;/<b>span</b>&gt;&lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--arrow-right&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--quiet tr-btn--sm&quot;</u> type=<u>&quot;button&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--sliders&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;&lt;<b>span</b>&gt;Filtri&lt;/<b>span</b>&gt;
+  &lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--danger&quot;</u> type=<u>&quot;button&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--trash&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;&lt;<b>span</b>&gt;Elimina&lt;/<b>span</b>&gt;
+  &lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--secondary&quot;</u> type=<u>&quot;button&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--save&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;&lt;<b>span</b>&gt;Salva&lt;/<b>span</b>&gt;
+  &lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--primary&quot;</u> type=<u>&quot;button&quot;</u> disabled&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--upload&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;&lt;<b>span</b>&gt;Carica&lt;/<b>span</b>&gt;
+  &lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--icon&quot;</u> type=<u>&quot;button&quot;</u> aria-label=<u>&quot;Modifica la voce&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--edit&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--icon tr-btn--danger&quot;</u> type=<u>&quot;button&quot;</u> aria-label=<u>&quot;Elimina la voce&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--trash&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--icon&quot;</u> type=<u>&quot;button&quot;</u> aria-label=<u>&quot;Chiudi il pannello&quot;</u> disabled&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-icon tr-icon--close&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;/<b>button</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-misure">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Misure</h3>
+  </div>
+  <div class="esempio__palco">
+<div class="tr-btn-group">
+  <button class="tr-btn tr-btn--primary tr-btn--sm" type="button">Piccola</button>
+  <button class="tr-btn tr-btn--primary" type="button">Corrente</button>
+  <button class="tr-btn tr-btn--primary tr-btn--lg" type="button">Grande</button>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-btn-group&quot;</u>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--primary tr-btn--sm&quot;</u> type=<u>&quot;button&quot;</u>&gt;Piccola&lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--primary&quot;</u> type=<u>&quot;button&quot;</u>&gt;Corrente&lt;/<b>button</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--primary tr-btn--lg&quot;</u> type=<u>&quot;button&quot;</u>&gt;Grande&lt;/<b>button</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-in-attesa">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">In attesa</h3>
+    <p class="esempio__nota">aria-busy spegne il filetto e mette il cursore d'attesa.</p>
+  </div>
+  <div class="esempio__palco">
+<button class="tr-btn tr-btn--primary" type="button" aria-busy="true">
+  <span class="tr-spinner tr-spinner--inherit">
+    <span class="tr-spinner__seq">
+      <svg class="tr-spinner__mark" width="12" height="15" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+      <svg class="tr-spinner__mark" width="12" height="15" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+      <svg class="tr-spinner__mark" width="12" height="15" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+    </span>
+  </span>
+  Verifica in corso
+</button>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--primary&quot;</u> type=<u>&quot;button&quot;</u> aria-busy=<u>&quot;true&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner tr-spinner--inherit&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-spinner__seq&quot;</u>&gt;
+      &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;12&quot;</u> height=<u>&quot;15&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>&gt;&lt;/<b>use</b>&gt;&lt;/<b>svg</b>&gt;
+      &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;12&quot;</u> height=<u>&quot;15&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>&gt;&lt;/<b>use</b>&gt;&lt;/<b>svg</b>&gt;
+      &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;12&quot;</u> height=<u>&quot;15&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>&gt;&lt;/<b>use</b>&gt;&lt;/<b>svg</b>&gt;
+    &lt;/<b>span</b>&gt;
+  &lt;/<b>span</b>&gt;
+  Verifica in corso
+&lt;/<b>button</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="azioni">Azioni</h2>
+<p><strong>Nessuno sfondo, nessuna cornice</strong>: solo l'etichetta mono maiuscola e un filetto. È la stessa regola del resto del sistema — la struttura la danno i filetti, la spaziatura e gli allineamenti, non le scatole — applicata finalmente anche alle azioni, che erano rimaste l'ultimo elemento con un contenitore pieno.</p>
+<p>A riposo il pulsante è <strong>solo la sua etichetta</strong>: il filetto compare sotto il puntatore. La gerarchia si legge quindi da una cosa sola, <strong>il colore dell'inchiostro</strong> — ed è il motivo per cui le varianti sono cinque e non di più: senza fondo, senza cornice e senza filetto fisso non ci sono altri gradi da esprimere, e inventarne renderebbe solo indistinguibili due nomi.</p>
+<p>Va detto: senza fondo e senza bordo l'azione somiglia a un collegamento. È un compromesso voluto in favore della quiete della pagina, e regge finché le etichette restano in mono maiuscolo, che nel sistema significa &quot;comando&quot;. Dove un'azione deve farsi trovare a colpo d'occhio in mezzo a molto testo, il posto giusto è in cima al blocco o in fondo a un gruppo, non annegata nel mezzo.</p>
+<h3 id="gerarchia">Gerarchia</h3>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Variante</th><th scope="col">Quando</th></tr></thead><tbody>
+<tr><td><code>--primary</code></td><td>Inchiostro blu. <strong>Una sola per schermata</strong></td></tr>
+<tr><td><code>--secondary</code></td><td>Inchiostro scuro</td></tr>
+<tr><td><code>--neutral</code></td><td>Inchiostro tenue: annulla, chiudi, torna indietro</td></tr>
+<tr><td><code>--quiet</code></td><td>Inchiostro tenue, filetto blu: azioni di servizio</td></tr>
+<tr><td><code>--danger</code></td><td>Inchiostro rosso: solo ciò che distrugge</td></tr>
+</tbody></table></div>
+<h3 id="contrasto">Contrasto</h3>
+<p><strong>O testo bianco su superficie piena, o inchiostro scuro su carta.</strong> Mai un fondo a tinta pallida con testo dello stesso hue — azzurrino con blu scuro, arancio chiaro con arancio scuro: è il contrasto più debole che si possa scegliere, e a schermo si legge male. Due scelte che vale la pena motivare:</p>
+<p><strong><code>--neutral</code> non è <code>--secondary</code>.</strong> Annulla non è un'azione secondaria del compito, è il modo di uscirne: darle il blu significa richiamare l'occhio su un'uscita. Filetto e inchiostro, niente accento.</p>
+<p><strong>Il rosso è riservato a ciò che distrugge.</strong> Un pulsante rosso che non cancella nulla svaluta quelli che lo fanno davvero, e quando conta l'utente non si ferma più.</p>
+<h3 id="hover">Hover</h3>
+<p>All'hover <strong>cresce un filetto da sinistra sotto l'etichetta</strong>. È l'unica cosa che si muove, ed è anche l'unica cosa che compare: a riposo non c'è nulla sotto il testo. Solo un <code>transform</code>, quindi nessun reflow e il testo resta fermo.</p>
+<p>La neutra fa eccezione e usa l'inchiostro invece dell'accento: è un'uscita, non un'azione da richiamare. Il pulsante a sola icona non ha filetto — una sottolineatura sotto un simbolo non si legge come tale — e cambia inchiostro.</p>
+<p>L'icona <strong>in coda</strong> accompagna il gesto spostandosi di 3px; quella in testa resta ferma, altrimenti scivolerebbe addosso al testo. Alla pressione il pulsante cede di un pixel: è il solo riscontro tattile che il sistema si concede, non avendo ombre da schiacciare.</p>
+<p>Sotto <code>prefers-reduced-motion: reduce</code> lo stato finale resta, la corsa no. E su touch l'hover non esiste: il pulsante deve reggersi già da fermo.</p>
+<h3 id="lunica-eccezione-la-pagina-di-login">L'unica eccezione: la pagina di login</h3>
+<p>Ovunque l'azione è senza fondo, e regge perché attorno c'è del contenuto che le dà contesto. Nella pagina di login non c'è: una schermata quasi vuota, un campo, un solo comando. Lì un'etichetta senza superficie si legge come un collegamento invece che come il pulsante che chiude il compito — e su un accesso non ci si può permettere l'esitazione.</p>
+<p>Dentro <code>.tr-login</code>, e solo lì, <code>--primary</code> torna a essere una superficie piena. <strong>Non è una variante</strong>: è una regola legata al blocco della pagina di login, proprio perché non possa essere usata altrove per comodità. Lo spigolo vivo resta — cambia il fondo, non la geometria.</p>
+<h3 id="tipografia-delletichetta">Tipografia dell'etichetta</h3>
+<p>L'etichetta è in mono maiuscolo, che nel sistema significa &quot;comando&quot;. Ma il mono maiuscolo si legge bene solo se non lo si tratta come un'etichetta da scorrere:</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Valore</th><th scope="col">Perché</th></tr></thead><tbody>
+<tr><td>Corpo</td><td>13px (<code>--sm</code> 12px, <code>--lg</code> 14px)</td><td>Sotto i 12px il mono perde tratto: le aste si assottigliano e il maiuscolo, che non ha ascendenti né discendenti, non ha più niente con cui compensare</td></tr>
+<tr><td>Tracking</td><td><code>--tr-tracking-mono-ui</code> (0.03em)</td><td><strong>Non</strong> <code>--tr-tracking-mono</code> (0.08em)</td></tr>
+<tr><td>Peso</td><td>semibold</td><td>Il regular a queste misure è troppo esile su fondo chiaro</td></tr>
+</tbody></table></div>
+<p>Il tracking è il punto che sbaglia più spesso. Il mono ha già le sue spaziature laterali generose — sono nel disegno del carattere, perché ogni lettera occupa la stessa cassa. Aggiungerci gli 0.08em pensati per l'eyebrow stacca le lettere l'una dall'altra e disfa la parola: <code>ESPORTA TUTTO IN PDF</code> smette di essere quattro parole e diventa venti segni in fila. Su un'etichetta che l'occhio attraversa è un pregio; su una parola che si legge e si clicca è un difetto.</p>
+<p>Vale allo stesso modo per le <a href="tabs.html#tabs">tabs</a>: stessa lingua, stessa cura.</p>
+<h3 id="misure-e-stati">Misure e stati</h3>
+<p><code>--sm</code> (32px) per barre, tabelle e azioni di riga; misura standard 42px; <code>--lg</code> (48px). <code>--block</code> occupa la riga, <code>--icon</code> rende l'area cliccabile quadrata — e lì <strong><code>aria-label</code> è obbligatorio</strong>, altrimenti il pulsante è muto per chi non vede l'icona.</p>
+<p>Durante un'azione in corso si usa <code>aria-busy=&quot;true&quot;</code>: il pulsante resta leggibile ma non ricliccabile. Cambia il testo, non la scatola, così la riga non salta mentre si attende.</p>
+<p><code>.tr-btn-group</code> tiene insieme più azioni con una spaziatura coerente. Senza scatole serve più aria fra un comando e l'altro — 32px — altrimenti due etichette vicine si leggono come una sola riga di testo.</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-btn">.tr-btn</button><button class="gettone" type="button" data-copia-testo="tr-btn--block">.tr-btn--block</button><button class="gettone" type="button" data-copia-testo="tr-btn--danger">.tr-btn--danger</button><button class="gettone" type="button" data-copia-testo="tr-btn--icon">.tr-btn--icon</button><button class="gettone" type="button" data-copia-testo="tr-btn--lg">.tr-btn--lg</button><button class="gettone" type="button" data-copia-testo="tr-btn--neutral">.tr-btn--neutral</button><button class="gettone" type="button" data-copia-testo="tr-btn--primary">.tr-btn--primary</button><button class="gettone" type="button" data-copia-testo="tr-btn--quiet">.tr-btn--quiet</button><button class="gettone" type="button" data-copia-testo="tr-btn--secondary">.tr-btn--secondary</button><button class="gettone" type="button" data-copia-testo="tr-btn--sm">.tr-btn--sm</button><button class="gettone" type="button" data-copia-testo="tr-btn-group">.tr-btn-group</button><button class="gettone" type="button" data-copia-testo="tr-btn-group--end">.tr-btn-group--end</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="disegno-tecnico.html"><span>Prima</span><b>Disegno tecnico</b></a><a href="campo.html"><span>Continua con</span><b>Campo</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-gerarchia">Gerarchia</a><a href="#esempio-con-icona">Con icona</a><a href="#esempio-misure">Misure</a><a href="#esempio-in-attesa">In attesa</a><a href="#azioni">Azioni</a><a href="#gerarchia" class="indice__sotto">Gerarchia</a><a href="#contrasto" class="indice__sotto">Contrasto</a><a href="#hover" class="indice__sotto">Hover</a><a href="#lunica-eccezione-la-pagina-di-login" class="indice__sotto">L'unica eccezione: la pagina di login</a><a href="#tipografia-delletichetta" class="indice__sotto">Tipografia dell'etichetta</a><a href="#misure-e-stati" class="indice__sotto">Misure e stati</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

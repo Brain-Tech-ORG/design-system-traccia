@@ -1,0 +1,270 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagina di accesso — La Traccia Design System</title>
+<meta name="description" content="Due metà: il piano di marca e il modulo su bianco. L'unico punto in cui il sistema incontra il marchio di un cliente.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html" aria-current="page">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Struttura di pagina</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Pagina di <em>accesso</em></h1>
+  <p class="pagina__lead">Due metà: il piano di marca e il modulo su bianco. L'unico punto in cui il sistema incontra il marchio di un cliente.</p>
+  <p class="pagina__file"><a href="../css/traccia.css" download title="Scarica css/traccia.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia.css</a><a href="../css/traccia-states.css" download title="Scarica css/traccia-states.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia-states.css</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-pagina-di-accesso">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Pagina di accesso</h3>
+    <p class="esempio__nota">Nella pagina vera si toglie min-height:0 e il blocco prende tutta la finestra.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--nudo">
+<div class="tr-login tr-login--split" style="min-height:0">
+  <!-- Metà di marca -->
+  <aside class="tr-login__brand">
+    <img class="tr-watermark tr-watermark--bottom-right tr-watermark--on-brand" src="../assets/logo-traccia-outline.svg" alt="" aria-hidden="true">
+
+    <p class="tr-login__client">Nome cliente</p>
+
+    <div>
+      <p class="tr-login__edition">Edizione</p>
+      <p class="tr-login__product" style="--tr-text-login-product:clamp(40px,5vw,64px)">Prodotto</p>
+      <p class="tr-login__claim">A cosa serve il prodotto, in una riga.</p>
+    </div>
+
+    <p class="tr-login__note">Accesso riservato al personale autorizzato</p>
+  </aside>
+
+  <!-- Metà del modulo: bianco pieno, il footer in fondo alla colonna -->
+  <div class="tr-login__form">
+    <div class="tr-login__main">
+      <div class="tr-login__panel">
+        <div class="tr-eyebrow" style="margin-bottom:20px">
+          <span class="tr-eyebrow__label">Accesso</span>
+          <span class="tr-eyebrow__line"></span>
+        </div>
+        <h3 class="tr-h2" style="font-size:28px">Accedi al <em>registro</em></h3>
+        <p class="tr-body" style="margin-top:16px;font-size:14px">Inserisci le tue credenziali per accedere.</p>
+
+        <div class="tr-notice tr-notice--danger" style="margin-top:24px">
+          <p>Credenziali non riconosciute.</p>
+        </div>
+
+        <div class="tr-field" style="margin-top:24px">
+          <input class="tr-field__control" id="demo-email" type="email" placeholder="nome@esempio.it">
+          <label class="tr-field__label" for="demo-email">Email</label>
+          <div class="tr-field__assist"></div>
+        </div>
+
+        <div class="tr-field tr-field--error" style="margin-top:20px">
+          <input class="tr-field__control" id="demo-pw" type="password" placeholder=" ">
+          <label class="tr-field__label" for="demo-pw">Password</label>
+          <div class="tr-field__assist"><p class="tr-field__error">Password obbligatoria</p></div>
+        </div>
+
+        <button class="tr-btn tr-btn--primary tr-btn--block" type="button" style="margin-top:24px">Accedi</button>
+
+        <hr class="tr-rule" style="margin:28px 0">
+
+        <button class="tr-btn tr-btn--quiet" type="button">Credenziali dimenticate?</button>
+      </div>
+    </div>
+
+    <!-- Footer: firma La Traccia -->
+    <div class="tr-login__footer">
+      <footer class="tr-footer">
+        <span class="tr-brandmark">
+          <img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia">
+          <span class="tr-brandmark__wordmark">traccia</span>
+        </span>
+        <span class="tr-footer__contacts">
+          <a class="tr-footer__contact" href="#"><span class="tr-dot"></span>info@latraccia.it</a>
+        </span>
+        <div class="tr-footer__certs">
+          <span class="tr-footer__certs-label">Certificazioni</span>
+          <span class="tr-footer__certs-list">ISO 9001:2015 · ISO 13485:2016 · ISO/IEC 27001:2022 · UNI PdR 125 · UNI EN ISO 14001:2015 · UNI ISO 37001:2025 · PASS 24000:2022</span>
+          <span class="tr-footer__certs-line"></span>
+          <img class="tr-footer__certs-badges" src="../assets/certificazioni.png" alt="IMQ Certified — SI Cert">
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-login tr-login--split&quot;</u> style=<u>&quot;min-height:0&quot;</u>&gt;
+  <i>&lt;!-- Metà di marca --&gt;</i>
+  &lt;<b>aside</b> class=<u>&quot;tr-login__brand&quot;</u>&gt;
+    &lt;<b>img</b> class=<u>&quot;tr-watermark tr-watermark--bottom-right tr-watermark--on-brand&quot;</u> src=<u>&quot;assets/logo-traccia-outline.svg&quot;</u> alt=<u>&quot;&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;
+
+    &lt;<b>p</b> class=<u>&quot;tr-login__client&quot;</u>&gt;Nome cliente&lt;/<b>p</b>&gt;
+
+    &lt;<b>div</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-login__edition&quot;</u>&gt;Edizione&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-login__product&quot;</u> style=<u>&quot;--tr-text-login-product:clamp(40px,5vw,64px)&quot;</u>&gt;Prodotto&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-login__claim&quot;</u>&gt;A cosa serve il prodotto, in una riga.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+
+    &lt;<b>p</b> class=<u>&quot;tr-login__note&quot;</u>&gt;Accesso riservato al personale autorizzato&lt;/<b>p</b>&gt;
+  &lt;/<b>aside</b>&gt;
+
+  <i>&lt;!-- Metà del modulo: bianco pieno, il footer in fondo alla colonna --&gt;</i>
+  &lt;<b>div</b> class=<u>&quot;tr-login__form&quot;</u>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-login__main&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-login__panel&quot;</u>&gt;
+        &lt;<b>div</b> class=<u>&quot;tr-eyebrow&quot;</u> style=<u>&quot;margin-bottom:20px&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-eyebrow__label&quot;</u>&gt;Accesso&lt;/<b>span</b>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-eyebrow__line&quot;</u>&gt;&lt;/<b>span</b>&gt;
+        &lt;/<b>div</b>&gt;
+        &lt;<b>h3</b> class=<u>&quot;tr-h2&quot;</u> style=<u>&quot;font-size:28px&quot;</u>&gt;Accedi al &lt;<b>em</b>&gt;registro&lt;/<b>em</b>&gt;&lt;/<b>h3</b>&gt;
+        &lt;<b>p</b> class=<u>&quot;tr-body&quot;</u> style=<u>&quot;margin-top:16px;font-size:14px&quot;</u>&gt;Inserisci le tue credenziali per accedere.&lt;/<b>p</b>&gt;
+
+        &lt;<b>div</b> class=<u>&quot;tr-notice tr-notice--danger&quot;</u> style=<u>&quot;margin-top:24px&quot;</u>&gt;
+          &lt;<b>p</b>&gt;Credenziali non riconosciute.&lt;/<b>p</b>&gt;
+        &lt;/<b>div</b>&gt;
+
+        &lt;<b>div</b> class=<u>&quot;tr-field&quot;</u> style=<u>&quot;margin-top:24px&quot;</u>&gt;
+          &lt;<b>input</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;demo-email&quot;</u> type=<u>&quot;email&quot;</u> placeholder=<u>&quot;nome@esempio.it&quot;</u>&gt;
+          &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;demo-email&quot;</u>&gt;Email&lt;/<b>label</b>&gt;
+          &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;&lt;/<b>div</b>&gt;
+        &lt;/<b>div</b>&gt;
+
+        &lt;<b>div</b> class=<u>&quot;tr-field tr-field--error&quot;</u> style=<u>&quot;margin-top:20px&quot;</u>&gt;
+          &lt;<b>input</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;demo-pw&quot;</u> type=<u>&quot;password&quot;</u> placeholder=<u>&quot; &quot;</u>&gt;
+          &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;demo-pw&quot;</u>&gt;Password&lt;/<b>label</b>&gt;
+          &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;&lt;<b>p</b> class=<u>&quot;tr-field__error&quot;</u>&gt;Password obbligatoria&lt;/<b>p</b>&gt;&lt;/<b>div</b>&gt;
+        &lt;/<b>div</b>&gt;
+
+        &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--primary tr-btn--block&quot;</u> type=<u>&quot;button&quot;</u> style=<u>&quot;margin-top:24px&quot;</u>&gt;Accedi&lt;/<b>button</b>&gt;
+
+        &lt;<b>hr</b> class=<u>&quot;tr-rule&quot;</u> style=<u>&quot;margin:28px 0&quot;</u>&gt;
+
+        &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--quiet&quot;</u> type=<u>&quot;button&quot;</u>&gt;Credenziali dimenticate?&lt;/<b>button</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+
+    <i>&lt;!-- Footer: firma La Traccia --&gt;</i>
+    &lt;<b>div</b> class=<u>&quot;tr-login__footer&quot;</u>&gt;
+      &lt;<b>footer</b> class=<u>&quot;tr-footer&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-brandmark&quot;</u>&gt;
+          &lt;<b>img</b> class=<u>&quot;tr-brandmark__logo&quot;</u> src=<u>&quot;assets/logo-traccia-mark.svg&quot;</u> alt=<u>&quot;La Traccia&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-brandmark__wordmark&quot;</u>&gt;traccia&lt;/<b>span</b>&gt;
+        &lt;/<b>span</b>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-footer__contacts&quot;</u>&gt;
+          &lt;<b>a</b> class=<u>&quot;tr-footer__contact&quot;</u> href=<u>&quot;#&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-dot&quot;</u>&gt;&lt;/<b>span</b>&gt;info@latraccia.it&lt;/<b>a</b>&gt;
+        &lt;/<b>span</b>&gt;
+        &lt;<b>div</b> class=<u>&quot;tr-footer__certs&quot;</u>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-footer__certs-label&quot;</u>&gt;Certificazioni&lt;/<b>span</b>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-footer__certs-list&quot;</u>&gt;ISO 9001:2015 · ISO 13485:2016 · ISO/IEC 27001:2022 · UNI PdR 125 · UNI EN ISO 14001:2015 · UNI ISO 37001:2025 · PASS 24000:2022&lt;/<b>span</b>&gt;
+          &lt;<b>span</b> class=<u>&quot;tr-footer__certs-line&quot;</u>&gt;&lt;/<b>span</b>&gt;
+          &lt;<b>img</b> class=<u>&quot;tr-footer__certs-badges&quot;</u> src=<u>&quot;assets/certificazioni.png&quot;</u> alt=<u>&quot;IMQ Certified — SI Cert&quot;</u>&gt;
+        &lt;/<b>div</b>&gt;
+      &lt;/<b>footer</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="pagine-di-login-prodotti-software">Pagine di login (prodotti software)</h2>
+<p>Le pagine di accesso ai prodotti sono l'unico punto in cui il sistema incontra il marchio di un <strong>cliente</strong>. Hanno <strong>una forma sola, a due metà</strong> (<code>.tr-login--split</code>): a sinistra il piano di marca, a destra il modulo. Valgono le regole generali — niente card, niente ombre, niente gradienti — più le seguenti.</p>
+<h3 id="le-due-meta">Le due metà</h3>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Metà</th><th scope="col">Classe</th><th scope="col">Piano</th><th scope="col">Cosa ci sta</th></tr></thead><tbody>
+<tr><td>Marca</td><td><code>.tr-login__brand</code></td><td><code>brand/600</code> pieno, testo bianco</td><td>Il cliente in testa, l'edizione in mono, il nome del prodotto come titolo con il tratto d'accento, una riga che dice a cosa serve; in fondo la nota di accesso riservato. A sbordo dall'angolo, la sagoma outline in bianco.</td></tr>
+<tr><td>Modulo</td><td><code>.tr-login__form</code></td><td><code>surface</code></td><td>La colonna del form (<code>.tr-login__panel</code>, 420px) al centro; il footer La Traccia in fondo alla colonna.</td></tr>
+</tbody></table></div>
+<p>Le quote sono <strong>5 a 7</strong> (<code>--tr-login-brand-fr</code>, <code>--tr-login-form-fr</code>): la metà dove si lavora è la più larga. Sotto i 720px le due metà si impilano — la fascia di marca in alto, corta e senza la nota; il modulo sotto.</p>
+<p><strong>Perché il modulo sta sul bianco.</strong> I campi sono a filetto e a fondo trasparente. Appoggiati sul paper — e peggio nei prodotti che lo scuriscono per contrasto — filetto, etichetta e segnaposto perdono lo stacco, e la pagina che deve leggersi meglio di tutte diventa quella che si legge peggio. La colonna aperta sul paper, che era la forma precedente, per questo non si usa più. Non è una card: è mezza pagina che cambia piano (vedi <a href="colore.html#superfici">Superfici</a>), e come ogni contenitore che cambia piano ridefinisce <code>--tr-field-bg</code>.</p>
+<p><strong>Perché <code>brand/600</code> e non il blu logo.</strong> <code>#4194d7</code> non regge il testo bianco (2,9:1); <code>brand/600</code> sì (4,6:1). Sulla metà di marca <strong>tutto il testo è bianco pieno</strong>: un bianco attenuato scende sotto 4,5:1. La gerarchia la fanno il corpo e il carattere — mono per le voci, Archivo display per il nome — non l'opacità.</p>
+<p><strong>Il nome del prodotto è il titolo della pagina</strong> (<code>.tr-login__product</code>, un <code>&lt;h1&gt;</code>): Archivo display maiuscolo a <code>--tr-text-login-product</code> (<code>clamp(48px, 7.2vw, 104px)</code>), con sotto il tratto d'accento bianco. Un prodotto di proprietà (Gepadial, Teledial, Lurto, Gedon) vi porta il proprio nome disegnato — <code>.tr-productmark</code> dentro <code>.tr-login__product</code>, bianco sul blu. Il titolo del modulo scende di conseguenza a <code>&lt;h2&gt;</code>.</p>
+<p>Le due metà sono due piani affiancati, e basta: niente sfumatura fra l'una e l'altra, niente ombra sul bordo, niente fotografia sotto il blu.</p>
+<h3 id="co-branding-un-solo-marchio-per-lockup">Co-branding: un solo marchio per lockup</h3>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Posizione</th><th scope="col">Marchio</th><th scope="col">Note</th></tr></thead><tbody>
+<tr><td>Metà di marca, in testa</td><td><strong>Cliente</strong> (<code>.tr-login__client</code>)</td><td>La pagina è il suo prodotto: il suo nome in mono, oppure il suo marchio in negativo, sta in alto a sinistra.</td></tr>
+<tr><td>Metà di marca, sfondo</td><td>La Traccia, sagoma outline (<code>.tr-watermark--on-brand</code>)</td><td>Bianca, opacità 0,16, a sbordo dall'angolo in basso a destra (<code>--bottom-right</code>). È la presenza di marchio &quot;ambientale&quot;.</td></tr>
+<tr><td>Metà del modulo, sfondo</td><td>Conchiglia (<code>.tr-seashell</code>)</td><td>Opzionale, solo decorazione, mai sulla metà di marca. Non è un marchio: non conta nella regola &quot;un solo marchio per lockup&quot;.</td></tr>
+<tr><td>Footer, in fondo alla metà del modulo</td><td>La Traccia (<code>.tr-footer</code> + <code>.tr-brandmark</code>)</td><td>Firma del fornitore. La riga certificazioni solo sulle superfici pubbliche, non dentro l'applicazione; nella mezza colonna l'elenco scende sotto etichetta e badge.</td></tr>
+</tbody></table></div>
+<p><strong>Mai i due marchi affiancati nello stesso lockup</strong>: un logo cliente accanto al chevron La Traccia produce un blocco confuso e sposta l'identità della pagina. La gerarchia è sempre cliente in testa, La Traccia in calce.</p>
+<p>Il logo del cliente <strong>non si ricolora, non si ridisegna e non si mette dentro un riquadro</strong>. Sul blu sta solo <strong>in negativo</strong>, se il cliente ne fornisce la versione, alla sua altezza nominale (<code>--tr-client-logo-h</code>, 40px; 32px sotto i 720px); altrimenti lo sostituisce il nome in mono. Un marchio a colori non si appoggia sul blu, non si sbianca con un filtro e non si salva con una pastiglia bianca dietro: il filtro di <code>.tr-watermark--on-brand</code> vale per la sagoma del fornitore, e solo per quella. Se il file del cliente ha un margine trasparente proprio, va ritagliato prima di essere usato, non compensato con il padding.</p>
+<h3 id="struttura">Struttura</h3>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>body</b> class=<u>&quot;tr-login tr-login--split&quot;</u>&gt;
+  &lt;<b>aside</b> class=<u>&quot;tr-login__brand&quot;</u>&gt;
+    &lt;<b>img</b> class=<u>&quot;tr-watermark tr-watermark--bottom-right tr-watermark--on-brand&quot;</u>
+         src=<u>&quot;assets/logo-traccia-outline.svg&quot;</u> alt=<u>&quot;&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;
+
+    &lt;<b>p</b> class=<u>&quot;tr-login__client&quot;</u>&gt;Nome cliente&lt;/<b>p</b>&gt;
+
+    &lt;<b>div</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-login__edition&quot;</u>&gt;Edizione&lt;/<b>p</b>&gt;
+      &lt;<b>h1</b> class=<u>&quot;tr-login__product&quot;</u>&gt;Nome prodotto&lt;/<b>h1</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-login__claim&quot;</u>&gt;A cosa serve, in una riga.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+
+    &lt;<b>p</b> class=<u>&quot;tr-login__note&quot;</u>&gt;Accesso riservato al personale autorizzato&lt;/<b>p</b>&gt;
+  &lt;/<b>aside</b>&gt;
+
+  &lt;<b>div</b> class=<u>&quot;tr-login__form&quot;</u>&gt;
+    &lt;<b>main</b> class=<u>&quot;tr-login__main&quot;</u>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-login__panel&quot;</u>&gt;
+        &lt;<b>div</b> class=<u>&quot;tr-eyebrow&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-eyebrow__label&quot;</u>&gt;Accesso&lt;/<b>span</b>&gt;&lt;<b>span</b> class=<u>&quot;tr-eyebrow__line&quot;</u>&gt;&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+        &lt;<b>h2</b> class=<u>&quot;tr-h2&quot;</u>&gt;Accedi al &lt;<b>em</b>&gt;registro&lt;/<b>em</b>&gt;&lt;/<b>h2</b>&gt;
+        <i>&lt;!-- .tr-field / .tr-btn --&gt;</i>
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>main</b>&gt;
+
+    &lt;<b>div</b> class=<u>&quot;tr-login__footer&quot;</u>&gt;&lt;<b>footer</b> class=<u>&quot;tr-footer&quot;</u>&gt;...&lt;/<b>footer</b>&gt;&lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>body</b>&gt;</code></pre></div>
+<p>Per un prodotto di proprietà il titolo è <code>&lt;h1 class=&quot;tr-login__product&quot;&gt;&lt;span class=&quot;tr-productmark tr-productmark--gepadial&quot;&gt;Gepadial&lt;/span&gt;&lt;/h1&gt;</code>.</p>
+<p>Ogni passo del flusso — credenziali, secondo fattore, configurazione 2FA, cambio password obbligatorio, recupero credenziali — usa la <strong>stessa metà di marca</strong> e la <strong>stessa intestazione</strong> del modulo: eyebrow mono con filetto, titolo <code>.tr-h2</code> con la parola chiave in blu, testo di servizio in body. Cambia il contenuto del modulo, non la pagina.</p>
+<p><code>.tr-login__header</code> e <code>.tr-clientmark</code> in testata appartengono alla forma precedente (colonna aperta sul paper): le regole restano nel CSS per le pagine non ancora migrate, le nuove non le usano.</p>
+<h3 id="controlli">Controlli</h3>
+<p>La pagina di login introduce i tre controlli di interfaccia del sistema, riusabili ovunque nella UI software:</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Componente</th><th scope="col">Classe</th><th scope="col">Nota</th></tr></thead><tbody>
+<tr><td>Campo</td><td><code>.tr-field</code> + <code>__control</code> / <code>__label</code> / <code>__prefix</code> / <code>__suffix</code> / <code>__assist</code></td><td>Etichetta flottante, fondo trasparente, filetto 1px che vira al blu sul focus. Vedi sotto.</td></tr>
+<tr><td>Azione</td><td><code>.tr-btn</code> + <code>--primary</code> / <code>--secondary</code> / <code>--quiet</code> / <code>--block</code></td><td>Pillola 999px con etichetta mono maiuscola, come la chip.</td></tr>
+<tr><td>Avviso in linea</td><td><code>.tr-notice</code> + <code>--danger</code> / <code>--warning</code> / <code>--success</code></td><td>Filetto verticale colorato: il sistema non ammette pannelli con sfondo colorato dietro ai contenuti.</td></tr>
+</tbody></table></div>
+<h3 id="stati-di-validazione">Stati di validazione</h3>
+<p><code>--tr-state-danger</code> / <code>--tr-state-warning</code> / <code>--tr-state-success</code> sono l'<strong>unica eccezione ammessa alla regola del singolo hue</strong>, e valgono solo per l'interfaccia software: validazione dei form ed esiti di sistema. Sono tinte desaturate, scelte per convivere con il blu logo senza competere con esso. Su brochure, slide e materiale stampato non si usano.</p>
+<h3 id="contrasto">Contrasto</h3>
+<p>Il blu logo <code>#4194d7</code> non regge il testo bianco (2,9:1). Per le superfici piene con testo bianco e per il testo piccolo in blu si usano le tinte scure dello stesso hue: <code>--tr-brand-600</code> (<code>#2f7ab8</code>, 4,6:1 su bianco) e <code>--tr-brand-700</code> per l'hover. <code>#4194d7</code> resta per elementi non testuali — dot, filetti, icone — e per il testo grande in grassetto.</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-login">.tr-login</button><button class="gettone" type="button" data-copia-testo="tr-login--split">.tr-login--split</button><button class="gettone" type="button" data-copia-testo="tr-login__brand">.tr-login__brand</button><button class="gettone" type="button" data-copia-testo="tr-login__claim">.tr-login__claim</button><button class="gettone" type="button" data-copia-testo="tr-login__client">.tr-login__client</button><button class="gettone" type="button" data-copia-testo="tr-login__edition">.tr-login__edition</button><button class="gettone" type="button" data-copia-testo="tr-login__footer">.tr-login__footer</button><button class="gettone" type="button" data-copia-testo="tr-login__form">.tr-login__form</button><button class="gettone" type="button" data-copia-testo="tr-login__header">.tr-login__header</button><button class="gettone" type="button" data-copia-testo="tr-login__main">.tr-login__main</button><button class="gettone" type="button" data-copia-testo="tr-login__note">.tr-login__note</button><button class="gettone" type="button" data-copia-testo="tr-login__panel">.tr-login__panel</button><button class="gettone" type="button" data-copia-testo="tr-login__product">.tr-login__product</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="footer.html"><span>Prima</span><b>Footer</b></a><a href="eyebrow.html"><span>Continua con</span><b>Eyebrow</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-pagina-di-accesso">Pagina di accesso</a><a href="#pagine-di-login-prodotti-software">Pagine di login (prodotti software)</a><a href="#le-due-meta" class="indice__sotto">Le due metà</a><a href="#co-branding-un-solo-marchio-per-lockup" class="indice__sotto">Co-branding: un solo marchio per lockup</a><a href="#struttura" class="indice__sotto">Struttura</a><a href="#controlli" class="indice__sotto">Controlli</a><a href="#stati-di-validazione" class="indice__sotto">Stati di validazione</a><a href="#contrasto" class="indice__sotto">Contrasto</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

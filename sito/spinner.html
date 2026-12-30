@@ -1,0 +1,270 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinner — La Traccia Design System</title>
+<meta name="description" content="L'attesa muove il chevron. A scegliere la variante è la durata, non il gusto.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html" aria-current="page">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Riscontri</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo"><em>Spinner</em></h1>
+  <p class="pagina__lead">L'attesa muove il chevron. A scegliere la variante è la durata, non il gusto.</p>
+  <p class="pagina__file"><a href="../css/traccia.css" download title="Scarica css/traccia.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia.css</a></p>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="tr-mark" viewBox="0 0 594 717">
+    <path d="M197.4 0.6 593 351.7 396.1 526.2 0.5 175.2Z"></path>
+    <path d="M183.2 714.5C183.7 649.2 183.8 531.5 183.1 362.4L386 538.4C386 538.4 185.3 716.3 183.2 714.5Z"></path>
+  </symbol>
+</svg>
+<div class="esempi">
+<section class="esempio" id="esempio-riempimento">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Riempimento</h3>
+    <p class="esempio__nota">Attesa a schermo intero, oltre il secondo.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--centro">
+<div class="tr-spinner tr-spinner--stack" role="status" aria-label="Caricamento">
+  <svg class="tr-spinner__mark" width="86" height="104" viewBox="0 0 594 717">
+    <use href="#tr-mark" fill="var(--tr-surface-tint)"></use>
+    <g clip-path="url(#tr-wipe-a)"><use href="#tr-mark"></use></g>
+    <clipPath id="tr-wipe-a" clipPathUnits="userSpaceOnUse">
+      <rect class="tr-spinner__wipe" x="-30" y="-10" width="654" height="760"></rect>
+    </clipPath>
+  </svg>
+  <span class="tr-spinner__wordmark">traccia</span>
+  <span class="tr-spinner__label">Caricamento</span>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-spinner tr-spinner--stack&quot;</u> role=<u>&quot;status&quot;</u> aria-label=<u>&quot;Caricamento&quot;</u>&gt;
+  &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;86&quot;</u> height=<u>&quot;104&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;
+    &lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u> fill=<u>&quot;var(--tr-surface-tint)&quot;</u>&gt;&lt;/<b>use</b>&gt;
+    &lt;<b>g</b> clip-path=<u>&quot;url(#tr-wipe-a)&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>&gt;&lt;/<b>use</b>&gt;&lt;/<b>g</b>&gt;
+    &lt;<b>clipPath</b> id=<u>&quot;tr-wipe-a&quot;</u> clipPathUnits=<u>&quot;userSpaceOnUse&quot;</u>&gt;
+      &lt;<b>rect</b> class=<u>&quot;tr-spinner__wipe&quot;</u> x=<u>&quot;-30&quot;</u> y=<u>&quot;-10&quot;</u> width=<u>&quot;654&quot;</u> height=<u>&quot;760&quot;</u>&gt;&lt;/<b>rect</b>&gt;
+    &lt;/<b>clipPath</b>&gt;
+  &lt;/<b>svg</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner__wordmark&quot;</u>&gt;traccia&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner__label&quot;</u>&gt;Caricamento&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-traccia">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Traccia</h3>
+    <p class="esempio__nota">Caricamento di una pagina o di un elenco.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--centro">
+<div class="tr-spinner tr-spinner--stack tr-spinner--start" role="status" aria-label="Caricamento">
+  <div class="tr-spinner__track">
+    <span class="tr-spinner__rule"></span>
+    <span class="tr-spinner__trail"></span>
+    <span class="tr-spinner__runner">
+      <svg class="tr-spinner__mark" width="18" height="22" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+    </span>
+  </div>
+  <span class="tr-spinner__label">Caricamento</span>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-spinner tr-spinner--stack tr-spinner--start&quot;</u> role=<u>&quot;status&quot;</u> aria-label=<u>&quot;Caricamento&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-spinner__track&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-spinner__rule&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-spinner__trail&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-spinner__runner&quot;</u>&gt;
+      &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;18&quot;</u> height=<u>&quot;22&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>&gt;&lt;/<b>use</b>&gt;&lt;/<b>svg</b>&gt;
+    &lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner__label&quot;</u>&gt;Caricamento&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-anello">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Anello</h3>
+    <p class="esempio__nota">Attesa indeterminata al centro di un pannello.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--centro">
+<div class="tr-spinner tr-spinner--stack" role="status" aria-label="Caricamento">
+  <div class="tr-spinner__ring">
+    <svg class="tr-spinner__arc" viewBox="0 0 112 112" aria-hidden="true">
+      <circle cx="56" cy="56" r="54" fill="none" stroke="var(--tr-border-soft)" stroke-width="1"></circle>
+      <circle cx="56" cy="56" r="54" fill="none" stroke="var(--tr-brand-500)" stroke-width="2" stroke-linecap="round" stroke-dasharray="78 262"></circle>
+    </svg>
+    <svg class="tr-spinner__mark" width="33" height="40" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+  </div>
+  <span class="tr-spinner__label">Caricamento</span>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-spinner tr-spinner--stack&quot;</u> role=<u>&quot;status&quot;</u> aria-label=<u>&quot;Caricamento&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-spinner__ring&quot;</u>&gt;
+    &lt;<b>svg</b> class=<u>&quot;tr-spinner__arc&quot;</u> viewBox=<u>&quot;0 0 112 112&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;
+      &lt;<b>circle</b> cx=<u>&quot;56&quot;</u> cy=<u>&quot;56&quot;</u> r=<u>&quot;54&quot;</u> fill=<u>&quot;none&quot;</u> stroke=<u>&quot;var(--tr-border-soft)&quot;</u> stroke-width=<u>&quot;1&quot;</u>&gt;&lt;/<b>circle</b>&gt;
+      &lt;<b>circle</b> cx=<u>&quot;56&quot;</u> cy=<u>&quot;56&quot;</u> r=<u>&quot;54&quot;</u> fill=<u>&quot;none&quot;</u> stroke=<u>&quot;var(--tr-brand-500)&quot;</u> stroke-width=<u>&quot;2&quot;</u> stroke-linecap=<u>&quot;round&quot;</u> stroke-dasharray=<u>&quot;78 262&quot;</u>&gt;&lt;/<b>circle</b>&gt;
+    &lt;/<b>svg</b>&gt;
+    &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;33&quot;</u> height=<u>&quot;40&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>&gt;&lt;/<b>use</b>&gt;&lt;/<b>svg</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner__label&quot;</u>&gt;Caricamento&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-sequenza">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Sequenza</h3>
+    <p class="esempio__nota">Attesa breve accanto a un'azione.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--centro">
+<span class="tr-spinner" role="status" aria-label="Verifica in corso">
+  <span class="tr-spinner__seq">
+    <svg class="tr-spinner__mark" width="16" height="19" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+    <svg class="tr-spinner__mark" width="16" height="19" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+    <svg class="tr-spinner__mark" width="16" height="19" viewBox="0 0 594 717"><use href="#tr-mark"></use></svg>
+  </span>
+  <span class="tr-spinner__label">Verifica in corso</span>
+</span>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>span</b> class=<u>&quot;tr-spinner&quot;</u> role=<u>&quot;status&quot;</u> aria-label=<u>&quot;Verifica in corso&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner__seq&quot;</u>&gt;
+    &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;16&quot;</u> height=<u>&quot;19&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>&gt;&lt;/<b>use</b>&gt;&lt;/<b>svg</b>&gt;
+    &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;16&quot;</u> height=<u>&quot;19&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>&gt;&lt;/<b>use</b>&gt;&lt;/<b>svg</b>&gt;
+    &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;16&quot;</u> height=<u>&quot;19&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>&gt;&lt;/<b>use</b>&gt;&lt;/<b>svg</b>&gt;
+  &lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner__label&quot;</u>&gt;Verifica in corso&lt;/<b>span</b>&gt;
+&lt;/<b>span</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="spinner-di-caricamento">Spinner di caricamento</h2>
+<p>L'attesa non ha bisogno di una forma nuova. Le quattro varianti muovono tutte il <strong>chevron del marchio</strong>: nessuna forma nuova, nessun secondo colore, nessuna ombra e nessun gradiente. Si animano soltanto <code>opacity</code> e <code>transform</code>, quindi l'attesa non fa reflow e non sposta niente attorno a sé.</p>
+<p>A scegliere la variante è la <strong>durata dell'attesa</strong>, non il gusto.</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Variante</th><th scope="col">Classe portante</th><th scope="col">Quando</th></tr></thead><tbody>
+<tr><td>Riempimento</td><td><code>.tr-spinner__wipe</code></td><td>schermo intero, attesa oltre il secondo</td></tr>
+<tr><td>Traccia</td><td><code>.tr-spinner__track</code></td><td>caricamento di una pagina o di un elenco</td></tr>
+<tr><td>Sequenza</td><td><code>.tr-spinner__seq</code></td><td>attesa breve accanto a un'azione o dentro un pulsante</td></tr>
+<tr><td>Anello</td><td><code>.tr-spinner__ring</code></td><td>attesa indeterminata al centro di un pannello</td></tr>
+</tbody></table></div>
+<h3 id="il-simbolo-una-volta-per-pagina">Il simbolo, una volta per pagina</h3>
+<p>Il marchio non compare mai con un contorno proprio: le varianti riusano i tracciati di <a href="../assets/logo-traccia-mark.svg"><code>assets/logo-traccia-mark.svg</code></a>, normalizzati su <code>viewBox=&quot;0 0 594 717&quot;</code>. Si incollano una volta per pagina come <code>&lt;symbol&gt;</code>, poi ogni spinner li richiama con <code>&lt;use&gt;</code> — è l'unico modo perché il riferimento valga in ogni browser, <code>&lt;use&gt;</code> verso un file esterno no.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>svg</b> width=<u>&quot;0&quot;</u> height=<u>&quot;0&quot;</u> aria-hidden=<u>&quot;true&quot;</u> style=<u>&quot;position:absolute&quot;</u>&gt;
+  &lt;<b>symbol</b> id=<u>&quot;tr-mark&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;
+    &lt;<b>path</b> d=<u>&quot;M197.4 0.6 593 351.7 396.1 526.2 0.5 175.2Z&quot;</u>/&gt;
+    &lt;<b>path</b> d=<u>&quot;M183.2 714.5C183.7 649.2 183.8 531.5 183.1 362.4L386 538.4C386 538.4 185.3 716.3 183.2 714.5Z&quot;</u>/&gt;
+  &lt;/<b>symbol</b>&gt;
+&lt;/<b>svg</b>&gt;</code></pre></div>
+<h3 id="le-quattro-varianti">Le quattro varianti</h3>
+<p><strong>Riempimento</strong> — il marchio si riempie dal basso sulla propria silhouette: la sagoma ferma sta in <code>surface/tint</code>, sopra passa il marchio pieno ritagliato da un rect che sale. <strong>Ogni istanza vuole un id di clip suo</strong>, altrimenti la seconda ruba il ritaglio alla prima.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-spinner tr-spinner--stack&quot;</u> role=<u>&quot;status&quot;</u> aria-label=<u>&quot;Caricamento&quot;</u>&gt;
+  &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;86&quot;</u> height=<u>&quot;104&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;
+    &lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u> fill=<u>&quot;var(--tr-surface-tint)&quot;</u>/&gt;
+    &lt;<b>g</b> clip-path=<u>&quot;url(#tr-wipe)&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>/&gt;&lt;/<b>g</b>&gt;
+    &lt;<b>clipPath</b> id=<u>&quot;tr-wipe&quot;</u> clipPathUnits=<u>&quot;userSpaceOnUse&quot;</u>&gt;
+      &lt;<b>rect</b> class=<u>&quot;tr-spinner__wipe&quot;</u> x=<u>&quot;-30&quot;</u> y=<u>&quot;-10&quot;</u> width=<u>&quot;654&quot;</u> height=<u>&quot;760&quot;</u>/&gt;
+    &lt;/<b>clipPath</b>&gt;
+  &lt;/<b>svg</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner__wordmark&quot;</u>&gt;traccia&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner__label&quot;</u>&gt;Caricamento&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<p><strong>Traccia</strong> — il chevron percorre il filetto e lascia il segno dietro di sé. È il filetto del sistema che si accende, non una barra di avanzamento: non promette una percentuale, dice soltanto che qualcosa sta correndo. La corsa si accorda al contenitore con <code>--tr-sp-run</code>.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-spinner tr-spinner--stack tr-spinner--start&quot;</u> role=<u>&quot;status&quot;</u> aria-label=<u>&quot;Caricamento&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-spinner__track&quot;</u> style=<u>&quot;--tr-sp-run:120px&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-spinner__rule&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-spinner__trail&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-spinner__runner&quot;</u>&gt;
+      &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;18&quot;</u> height=<u>&quot;22&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>/&gt;&lt;/<b>svg</b>&gt;
+    &lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<p><strong>Sequenza</strong> — tre chevron in successione: non ruotano e non rimbalzano, si accendono in fila, che è il modo in cui il marchio si ripete già sulle superfici stampate.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--primary&quot;</u> type=<u>&quot;button&quot;</u> aria-busy=<u>&quot;true&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner tr-spinner--inherit&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-spinner__seq&quot;</u>&gt;
+      &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;12&quot;</u> height=<u>&quot;15&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>/&gt;&lt;/<b>svg</b>&gt;
+      &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;12&quot;</u> height=<u>&quot;15&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>/&gt;&lt;/<b>svg</b>&gt;
+      &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;12&quot;</u> height=<u>&quot;15&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>/&gt;&lt;/<b>svg</b>&gt;
+    &lt;/<b>span</b>&gt;
+  &lt;/<b>span</b>&gt;
+  Verifica in corso
+&lt;/<b>button</b>&gt;</code></pre></div>
+<p><strong>Anello</strong> — a girare è l'arco, non il chevron: un marchio che ruota smette di essere un marchio. Il diametro lo regge <code>--tr-sp-ring</code> (112px per difetto).</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-spinner tr-spinner--stack&quot;</u> role=<u>&quot;status&quot;</u> aria-label=<u>&quot;Caricamento&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-spinner__ring&quot;</u>&gt;
+    &lt;<b>svg</b> class=<u>&quot;tr-spinner__arc&quot;</u> viewBox=<u>&quot;0 0 112 112&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;
+      &lt;<b>circle</b> cx=<u>&quot;56&quot;</u> cy=<u>&quot;56&quot;</u> r=<u>&quot;54&quot;</u> fill=<u>&quot;none&quot;</u> stroke=<u>&quot;var(--tr-border-soft)&quot;</u> stroke-width=<u>&quot;1&quot;</u>/&gt;
+      &lt;<b>circle</b> cx=<u>&quot;56&quot;</u> cy=<u>&quot;56&quot;</u> r=<u>&quot;54&quot;</u> fill=<u>&quot;none&quot;</u> stroke=<u>&quot;var(--tr-brand-500)&quot;</u> stroke-width=<u>&quot;2&quot;</u>
+              stroke-linecap=<u>&quot;round&quot;</u> stroke-dasharray=<u>&quot;78 262&quot;</u>/&gt;
+    &lt;/<b>svg</b>&gt;
+    &lt;<b>svg</b> class=<u>&quot;tr-spinner__mark&quot;</u> width=<u>&quot;33&quot;</u> height=<u>&quot;40&quot;</u> viewBox=<u>&quot;0 0 594 717&quot;</u>&gt;&lt;<b>use</b> href=<u>&quot;#tr-mark&quot;</u>/&gt;&lt;/<b>svg</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-spinner__label&quot;</u>&gt;Caricamento&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<h3 id="regole">Regole</h3>
+<ul>
+<li><strong>Il wordmark accompagna il solo Riempimento</strong>, perché è l'unica variante che occupa la pagina. Nelle altre il marchio è un indicatore dentro un'interfaccia già firmata, e ripetere la firma non aggiunge nulla.
+</li>
+<li><strong>Dentro un pulsante il colore si eredita</strong> (<code>.tr-spinner--inherit</code>): due blu diversi nella stessa etichetta sarebbero due voci per una cosa sola. Lo stato lo dichiara <code>aria-busy=&quot;true&quot;</code>, che <code>.tr-btn</code> già conosce — spegne il filetto dell'hover e mette il cursore d'attesa.
+</li>
+<li><strong>In una riga di elenco lo spinner occupa la colonna</strong> del valore che deve ancora arrivare, così la riga non cambia altezza quando il dato compare.
+</li>
+<li><strong>Niente scala, niente ombra, niente gradiente</strong>: il movimento è solo traslazione, rotazione e opacità.
+</li>
+<li>Le variabili <code>--tr-sp-*</code> <strong>non sono token</strong>: vivono dentro il componente e non aggiungono nulla a <code>tokens/tokens.css</code>.
+</li>
+</ul>
+<h3 id="durata-e-curva">Durata e curva</h3>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Variabile</th><th scope="col">Difetto</th><th scope="col">Cosa regge</th></tr></thead><tbody>
+<tr><td><code>--tr-sp-dur</code></td><td><code>1</code></td><td>moltiplicatore di durata; <code>1</code> è la velocità nominale</td></tr>
+<tr><td><code>--tr-sp-ease</code></td><td><code>var(--tr-motion-ease)</code></td><td>la curva del sistema</td></tr>
+<tr><td><code>--tr-sp-run</code></td><td><code>218px</code></td><td>la corsa del chevron nella Traccia</td></tr>
+<tr><td><code>--tr-sp-ring</code></td><td><code>112px</code></td><td>il diametro dell'anello</td></tr>
+</tbody></table></div>
+<p>L'attesa è l'unica cosa del sistema che esce dai 160ms di <code>--tr-motion-fast</code>: ripete un ciclo di 1.200–1.900ms, ma sulla stessa curva di tutto il resto.</p>
+<h3 id="accessibilita">Accessibilità</h3>
+<p><code>role=&quot;status&quot;</code> e <code>aria-label</code> sul contenitore, così il lettore di schermo annuncia l'attesa senza rubare il fuoco; le SVG interne restano decorative. Sotto <code>prefers-reduced-motion: reduce</code> vale la regola dell'etichetta flottante: <strong>lo stato finale resta, la corsa no</strong> — la traccia è tracciata, la sequenza accesa, il marchio pieno, e niente si muove.</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-spinner">.tr-spinner</button><button class="gettone" type="button" data-copia-testo="tr-spinner--inherit">.tr-spinner--inherit</button><button class="gettone" type="button" data-copia-testo="tr-spinner--stack">.tr-spinner--stack</button><button class="gettone" type="button" data-copia-testo="tr-spinner--start">.tr-spinner--start</button><button class="gettone" type="button" data-copia-testo="tr-spinner__arc">.tr-spinner__arc</button><button class="gettone" type="button" data-copia-testo="tr-spinner__label">.tr-spinner__label</button><button class="gettone" type="button" data-copia-testo="tr-spinner__mark">.tr-spinner__mark</button><button class="gettone" type="button" data-copia-testo="tr-spinner__ring">.tr-spinner__ring</button><button class="gettone" type="button" data-copia-testo="tr-spinner__rule">.tr-spinner__rule</button><button class="gettone" type="button" data-copia-testo="tr-spinner__runner">.tr-spinner__runner</button><button class="gettone" type="button" data-copia-testo="tr-spinner__seq">.tr-spinner__seq</button><button class="gettone" type="button" data-copia-testo="tr-spinner__track">.tr-spinner__track</button><button class="gettone" type="button" data-copia-testo="tr-spinner__trail">.tr-spinner__trail</button><button class="gettone" type="button" data-copia-testo="tr-spinner__wipe">.tr-spinner__wipe</button><button class="gettone" type="button" data-copia-testo="tr-spinner__wordmark">.tr-spinner__wordmark</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="toast.html"><span>Prima</span><b>Messaggio transitorio</b></a><a href="download.html"><span>Continua con</span><b>Download</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-riempimento">Riempimento</a><a href="#esempio-traccia">Traccia</a><a href="#esempio-anello">Anello</a><a href="#esempio-sequenza">Sequenza</a><a href="#spinner-di-caricamento">Spinner di caricamento</a><a href="#il-simbolo-una-volta-per-pagina" class="indice__sotto">Il simbolo, una volta per pagina</a><a href="#le-quattro-varianti" class="indice__sotto">Le quattro varianti</a><a href="#regole" class="indice__sotto">Regole</a><a href="#durata-e-curva" class="indice__sotto">Durata e curva</a><a href="#accessibilita" class="indice__sotto">Accessibilità</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

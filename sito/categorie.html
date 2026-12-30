@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scala categoriale — La Traccia Design System</title>
+<meta name="description" content="Per distinguere categorie nelle interfacce software: entità in un testo, serie di un grafico, voci di una legenda.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html" aria-current="page">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Fondamenti</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Scala <em>categoriale</em></h1>
+  <p class="pagina__lead">Per distinguere categorie nelle interfacce software: entità in un testo, serie di un grafico, voci di una legenda.</p>
+  <p class="pagina__file"><a href="../css/traccia-categories.css" download title="Scarica css/traccia-categories.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia-categories.css</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-i-nove-gradini">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">I nove gradini</h3>
+  </div>
+  <div class="esempio__palco">
+<div class="cat-grid">
+  <div class="cat-card tr-cat--1"><b>Gradino 1</b><span>hue 246.1° · testo 5.37:1</span></div>
+  <div class="cat-card tr-cat--2"><b>Gradino 2</b><span>hue 23.6° · testo 5.57:1</span></div>
+  <div class="cat-card tr-cat--3"><b>Gradino 3</b><span>hue 161.1° · testo 5.20:1</span></div>
+  <div class="cat-card tr-cat--4"><b>Gradino 4</b><span>hue 298.6° · testo 5.58:1</span></div>
+  <div class="cat-card tr-cat--5"><b>Gradino 5</b><span>hue 76.1° · testo 5.50:1</span></div>
+  <div class="cat-card tr-cat--6"><b>Gradino 6</b><span>hue 213.6° · testo 5.16:1</span></div>
+  <div class="cat-card tr-cat--7"><b>Gradino 7</b><span>hue 351.1° · testo 5.62:1</span></div>
+  <div class="cat-card tr-cat--8"><b>Gradino 8</b><span>hue 128.6° · testo 5.29:1</span></div>
+  <div class="cat-card tr-cat--neutral"><b>Gradino 0</b><span>oltre l'ottava categoria</span></div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;cat-grid&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;cat-card tr-cat--1&quot;</u>&gt;&lt;<b>b</b>&gt;Gradino 1&lt;/<b>b</b>&gt;&lt;<b>span</b>&gt;hue 246.1° · testo 5.37:1&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;cat-card tr-cat--2&quot;</u>&gt;&lt;<b>b</b>&gt;Gradino 2&lt;/<b>b</b>&gt;&lt;<b>span</b>&gt;hue 23.6° · testo 5.57:1&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;cat-card tr-cat--3&quot;</u>&gt;&lt;<b>b</b>&gt;Gradino 3&lt;/<b>b</b>&gt;&lt;<b>span</b>&gt;hue 161.1° · testo 5.20:1&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;cat-card tr-cat--4&quot;</u>&gt;&lt;<b>b</b>&gt;Gradino 4&lt;/<b>b</b>&gt;&lt;<b>span</b>&gt;hue 298.6° · testo 5.58:1&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;cat-card tr-cat--5&quot;</u>&gt;&lt;<b>b</b>&gt;Gradino 5&lt;/<b>b</b>&gt;&lt;<b>span</b>&gt;hue 76.1° · testo 5.50:1&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;cat-card tr-cat--6&quot;</u>&gt;&lt;<b>b</b>&gt;Gradino 6&lt;/<b>b</b>&gt;&lt;<b>span</b>&gt;hue 213.6° · testo 5.16:1&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;cat-card tr-cat--7&quot;</u>&gt;&lt;<b>b</b>&gt;Gradino 7&lt;/<b>b</b>&gt;&lt;<b>span</b>&gt;hue 351.1° · testo 5.62:1&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;cat-card tr-cat--8&quot;</u>&gt;&lt;<b>b</b>&gt;Gradino 8&lt;/<b>b</b>&gt;&lt;<b>span</b>&gt;hue 128.6° · testo 5.29:1&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;cat-card tr-cat--neutral&quot;</u>&gt;&lt;<b>b</b>&gt;Gradino 0&lt;/<b>b</b>&gt;&lt;<b>span</b>&gt;oltre l'ottava categoria&lt;/<b>span</b>&gt;&lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-entità-nel-testo">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Entità nel testo</h3>
+  </div>
+  <div class="esempio__palco">
+<p class="tr-body" style="font-size:15px">
+  Il documento intestato a <span class="tr-cat tr-cat--1">RSSMRA80A01F839X</span>, residente in
+  <span class="tr-cat tr-cat--2">Recinto II Fiorentini 10, Matera</span>, protocollato il
+  <span class="tr-cat tr-cat--3">14 marzo 2026</span> per un importo di
+  <span class="tr-cat tr-cat--4">1.240,00 euro</span> sul conto
+  <span class="tr-cat tr-cat--5">IT60X0542811101000000123456</span>, riporta la voce
+  <span class="tr-cat tr-cat--neutral">allegato tecnico</span> che nessuna categoria copre.
+</p>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>p</b> class=<u>&quot;tr-body&quot;</u> style=<u>&quot;font-size:15px&quot;</u>&gt;
+  Il documento intestato a &lt;<b>span</b> class=<u>&quot;tr-cat tr-cat--1&quot;</u>&gt;RSSMRA80A01F839X&lt;/<b>span</b>&gt;, residente in
+  &lt;<b>span</b> class=<u>&quot;tr-cat tr-cat--2&quot;</u>&gt;Recinto II Fiorentini 10, Matera&lt;/<b>span</b>&gt;, protocollato il
+  &lt;<b>span</b> class=<u>&quot;tr-cat tr-cat--3&quot;</u>&gt;14 marzo 2026&lt;/<b>span</b>&gt; per un importo di
+  &lt;<b>span</b> class=<u>&quot;tr-cat tr-cat--4&quot;</u>&gt;1.240,00 euro&lt;/<b>span</b>&gt; sul conto
+  &lt;<b>span</b> class=<u>&quot;tr-cat tr-cat--5&quot;</u>&gt;IT60X0542811101000000123456&lt;/<b>span</b>&gt;, riporta la voce
+  &lt;<b>span</b> class=<u>&quot;tr-cat tr-cat--neutral&quot;</u>&gt;allegato tecnico&lt;/<b>span</b>&gt; che nessuna categoria copre.
+&lt;/<b>p</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-legenda">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Legenda</h3>
+  </div>
+  <div class="esempio__palco">
+<div style="display:flex; flex-wrap:wrap; gap:12px 24px">
+  <span class="tr-cat-key tr-cat--1">Codice fiscale</span>
+  <span class="tr-cat-key tr-cat--2">Indirizzo</span>
+  <span class="tr-cat-key tr-cat--3">Data</span>
+  <span class="tr-cat-key tr-cat--4">Importo</span>
+  <span class="tr-cat-key tr-cat--5">IBAN</span>
+  <span class="tr-cat-key tr-cat--6">Targa</span>
+  <span class="tr-cat-key tr-cat--7">Diagnosi</span>
+  <span class="tr-cat-key tr-cat--8">Numero di pratica</span>
+  <span class="tr-cat-key tr-cat--neutral">Altro</span>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> style=<u>&quot;display:flex; flex-wrap:wrap; gap:12px 24px&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--1&quot;</u>&gt;Codice fiscale&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--2&quot;</u>&gt;Indirizzo&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--3&quot;</u>&gt;Data&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--4&quot;</u>&gt;Importo&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--5&quot;</u>&gt;IBAN&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--6&quot;</u>&gt;Targa&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--7&quot;</u>&gt;Diagnosi&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--8&quot;</u>&gt;Numero di pratica&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--neutral&quot;</u>&gt;Altro&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="scala-categoriale">Scala categoriale</h2>
+<p>Il sistema è netto: mai altri hue, eccetto le famiglie di stato. È la regola giusta per l'identità, per i materiali editoriali e per la validazione dei form. Ma un'interfaccia software deve anche <strong>codificare categorie</strong> — evidenziare venti tipi di entità dentro un testo, distinguere le serie di un grafico, colorare le voci di una legenda. Lì il blu di marca da solo non basta, e le cinque tinte di stato <strong>non sono disponibili</strong> perché significano già altro: verde vuol dire «è andata bene», non «è un codice fiscale». Riusarlo per una categoria non fa perdere una categoria, fa perdere il verde.</p>
+<p>Finché il README non lo diceva, chi ci si imbatteva usciva dal sistema di nascosto — che è esattamente ciò che la regola voleva evitare. Meglio governare l'eccezione che fingere che non esista.</p>
+<h3 id="come-e-costruita">Come è costruita</h3>
+<p>Ancorata al <strong>blu del marchio</strong> (hue 246,1° in OKLCH), con passo di <strong>137,508°</strong>, il passo aureo. Non è esoterismo: è l'unico passo che non chiude mai un giro esatto, quindi separa bene anche i gradini contigui. La scorciatoia abituale — un hash sul nome della categoria — produce invece grappoli e collisioni, e per giunta cambia colore alla prima categoria rinominata: la stessa entità che cambia tinta fra due versioni del prodotto.</p>
+<p>Chroma bassa e chiarezza costante <strong>per ruolo</strong>, non per gradino: è così che la serie resta nel registro sommesso del sistema invece di diventare un arcobaleno. Tre ruoli per ogni gradino, ognuno con la sua soglia verificata:</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">#</th><th scope="col">Hue</th><th scope="col">Fondo</th><th scope="col">Filetto</th><th scope="col">Testo</th><th scope="col">Testo su fondo / su paper</th><th scope="col">Filetto su fondo</th></tr></thead><tbody>
+<tr><td>1</td><td>246.1°</td><td><code>#e5f6ff</code></td><td><code>#648fb6</code></td><td><code>#2b6899</code></td><td>5.37:1 / 5.38:1</td><td>3.07:1</td></tr>
+<tr><td>2</td><td>23.6°</td><td><code>#ffedea</code></td><td><code>#b67a76</code></td><td><code>#944a47</code></td><td>5.57:1 / 5.73:1</td><td>3.07:1</td></tr>
+<tr><td>3</td><td>161.1°</td><td><code>#e4faed</code></td><td><code>#5e987a</code></td><td><code>#1d7450</code></td><td>5.20:1 / 5.20:1</td><td>3.08:1</td></tr>
+<tr><td>4</td><td>298.6°</td><td><code>#f6f0ff</code></td><td><code>#9282b4</code></td><td><code>#6b5594</code></td><td>5.58:1 / 5.69:1</td><td>3.08:1</td></tr>
+<tr><td>5</td><td>76.1°</td><td><code>#fff1df</code></td><td><code>#a68657</code></td><td><code>#835a0e</code></td><td>5.50:1 / 5.55:1</td><td>3.06:1</td></tr>
+<tr><td>6</td><td>213.6°</td><td><code>#dff9ff</code></td><td><code>#4e95a5</code></td><td><code>#007185</code></td><td>5.16:1 / 5.15:1</td><td>3.10:1</td></tr>
+<tr><td>7</td><td>351.1°</td><td><code>#ffecf6</code></td><td><code>#b07992</code></td><td><code>#8d496a</code></td><td>5.62:1 / 5.79:1</td><td>3.10:1</td></tr>
+<tr><td>8</td><td>128.6°</td><td><code>#eef8e4</code></td><td><code>#7b9261</code></td><td><code>#526e2b</code></td><td>5.29:1 / 5.26:1</td><td>3.11:1</td></tr>
+<tr><td>0</td><td>—</td><td><code>surface/tint</code></td><td><code>border/soft-2</code></td><td><code>ink/600</code></td><td>oltre l'ottava categoria</td><td></td></tr>
+</tbody></table></div>
+<p>Il testo è verificato a &gt;= 4,5:1 <strong>sia sul proprio fondo sia sul paper della pagina</strong>, perché un'etichetta di legenda spesso non ha il proprio fondo sotto; il filetto a &gt;= 3:1 su entrambi, che è la soglia degli elementi non testuali.</p>
+<h3 id="perche-si-ferma-a-otto">Perché si ferma a otto</h3>
+<p>Non è un numero di gusto ed è l'unico punto in cui la costruzione decide da sola. Con il passo aureo i primi <strong>otto</strong> gradini restano ad almeno <strong>32,5°</strong> l'uno dall'altro; al nono la distanza minima <strong>crolla a 20,1°</strong>, e a questa chroma due tinte a 20° non si distinguono più — tanto meno se non sono affiancate, che è il caso normale di un'entità in mezzo a un testo.</p>
+<p><strong>Oltre l'ottava categoria il colore smette di essere un canale.</strong> Non serve un nono colore: serve smettere di chiederglielo.</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Quante categorie</th><th scope="col">Cosa fa il colore</th></tr></thead><tbody>
+<tr><td>1–8</td><td>identifica: gradini 1–8, sempre accompagnati dall'etichetta</td></tr>
+<tr><td>9 e oltre</td><td><strong>rinuncia</strong>: le otto più frequenti tengono il gradino, tutte le altre passano al gradino 0 (<code>.tr-cat--neutral</code>), e l'identità la porta l'etichetta</td></tr>
+</tbody></table></div>
+<p>Il gradino 0 non è un ripiego mal riuscito: è la rinuncia <strong>dichiarata</strong>. Il tassello resta — quindi si vede che quella è un'entità marcata — ma non finge di dire quale.</p>
+<h3 id="uso">Uso</h3>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code><i>&lt;!-- entita' dentro un testo --&gt;</i>
+Intestato a &lt;<b>span</b> class=<u>&quot;tr-cat tr-cat--1&quot;</u>&gt;RSSMRA80A01F839X&lt;/<b>span</b>&gt;, residente in
+&lt;<b>span</b> class=<u>&quot;tr-cat tr-cat--2&quot;</u>&gt;Recinto II Fiorentini 10, Matera&lt;/<b>span</b>&gt;.
+
+<i>&lt;!-- voce di legenda: l'etichetta e' parte del componente --&gt;</i>
+&lt;<b>span</b> class=<u>&quot;tr-cat-key tr-cat--3&quot;</u>&gt;Data&lt;/<b>span</b>&gt;
+
+<i>&lt;!-- categorie che arrivano dai dati: i tre ruoli si passano come valore --&gt;</i>
+&lt;<b>span</b> class=<u>&quot;tr-cat&quot;</u> style=<u>&quot;--tr-cat-surface: var(--tr-cat-5-surface);
+                            --tr-cat-border: var(--tr-cat-5-border);
+                            --tr-cat-ink: var(--tr-cat-5-ink)&quot;</u>&gt;…&lt;/<b>span</b>&gt;</code></pre></div>
+<p><strong>Il colore non è mai l'unico segnale.</strong> <code>.tr-cat</code> porta sempre un filetto sotto e <code>.tr-cat-key</code> porta sempre l'etichetta — che è parte del componente e non si toglie, esattamente come il testo di <code>.tr-status</code>. Una sottolineatura sopravvive alla stampa in bianco e nero, al daltonismo e a <code>forced-colors: active</code>, dove infatti il colore sparisce e resta lei.</p>
+<h3 id="la-regola-dingaggio">La regola d'ingaggio</h3>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Superficie</th><th scope="col">Scala categoriale</th></tr></thead><tbody>
+<tr><td>Interfaccia software, codifica di categorie</td><td>Sì</td></tr>
+<tr><td>Grafici e legende dentro l'applicazione</td><td>Sì</td></tr>
+<tr><td>Accento, evidenza, decorazione</td><td><strong>No</strong> — quello è il blu di marca, ed è uno</td></tr>
+<tr><td>Stato, esito, severità</td><td><strong>No</strong> — quelle sono le famiglie semantiche</td></tr>
+<tr><td>Brochure, slide, documenti a stampa, firma email</td><td><strong>No</strong>, mai</td></tr>
+</tbody></table></div>
+<p>Fuori da questi due usi la regola del sistema non cambia di una virgola: un solo hue. La scala categoriale non è una palette in più a disposizione, è uno strumento per un lavoro che il blu da solo non può fare.</p>
+</section><section class="blocco prosa"><h2 id="grafici">Grafici</h2>
+<p>Il sistema non disegna i grafici — li disegna la libreria — ma detta due cose: i colori e il modo in cui si scrivono le etichette.</p>
+<h3 id="i-colori-si-passano-come-valore-non-come-classe">I colori si passano come valore, non come classe</h3>
+<p>Le serie di un grafico, il disegno su canvas, i PDF e l'HTML delle stampe non passano da una classe CSS: prendono un colore come stringa. Sono l'unico posto del sistema dove il colore va copiato a mano, e quindi l'unico che può restare indietro quando la palette cambia. Vanno letti da una fonte sola — nell'hub è <code>lib/design-tokens.ts</code> — mai scritti nel corpo della pagina.</p>
+<p>Più serie nello stesso grafico sono l'unica deroga ammessa al singolo accento: lì il colore distingue un dato da un altro, e non è decorazione. Le sfumature restano vietate anche qui — una barra sfumata non dice niente in più di una barra piena.</p>
+<h3 id="letichetta-di-un-asse-non-va-a-capo">L'etichetta di un asse non va a capo</h3>
+<p>È l'errore ricorrente dei grafici a barre orizzontali. La libreria divide su un'altezza fissa: se le categorie sono tante o i nomi lunghi, manda il testo a capo, le righe sbordano dalla propria banda e <strong>le etichette si accavallano fra loro</strong>, fino a non leggersene più nessuna.</p>
+<p>Tre accorgimenti, sempre insieme:</p>
+<ul>
+<li><strong>Una riga sola, troncata.</strong> L'etichetta si taglia con un <code>…</code> alla lunghezza che l'asse regge davvero. Il nome per intero resta nel tooltip, dove chi ha bisogno del dettaglio lo trova.
+<p>Attenzione: <strong>troncare non basta.</strong> Un formattatore di etichette accorcia la stringa, ma la libreria la manda comunque a capo se non entra — si passa da tre righe a due, non a una. Per averne una sola bisogna disegnare la tacca da sé: un <code>&lt;text&gt;</code> senza larghezza dichiarata non si spezza mai. Il taglio si ricava dalla larghezza dell'asse, sbagliando per difetto — un'etichetta un po' corta si legge, una un po' lunga la taglia il riquadro del grafico.</p>
+</li>
+<li><strong>L'altezza segue il numero di barre</strong>, non il contrario: circa 40px per barra, con un minimo. Un grafico che cresce in basso è sempre meglio di uno che si comprime fino a diventare illeggibile.
+</li>
+<li><strong>Tutte le etichette, o nessuna</strong>: <code>interval={0}</code> (o l'equivalente della libreria), altrimenti la libreria ne salta alcune per far posto e il lettore non capisce a quale barra corrisponda quella rimasta.
+</li>
+</ul>
+<p>Se dopo questi tre l'etichetta è ancora troppo lunga, il problema non è il grafico: sono troppe categorie in una vista sola.</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-cat">.tr-cat</button><button class="gettone" type="button" data-copia-testo="tr-cat--1">.tr-cat--1</button><button class="gettone" type="button" data-copia-testo="tr-cat--2">.tr-cat--2</button><button class="gettone" type="button" data-copia-testo="tr-cat--3">.tr-cat--3</button><button class="gettone" type="button" data-copia-testo="tr-cat--4">.tr-cat--4</button><button class="gettone" type="button" data-copia-testo="tr-cat--5">.tr-cat--5</button><button class="gettone" type="button" data-copia-testo="tr-cat--6">.tr-cat--6</button><button class="gettone" type="button" data-copia-testo="tr-cat--7">.tr-cat--7</button><button class="gettone" type="button" data-copia-testo="tr-cat--8">.tr-cat--8</button><button class="gettone" type="button" data-copia-testo="tr-cat--neutral">.tr-cat--neutral</button><button class="gettone" type="button" data-copia-testo="tr-cat-fill">.tr-cat-fill</button><button class="gettone" type="button" data-copia-testo="tr-cat-key">.tr-cat-key</button><button class="gettone" type="button" data-copia-testo="tr-cat-stroke">.tr-cat-stroke</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="colore.html"><span>Prima</span><b>Colore</b></a><a href="tipografia.html"><span>Continua con</span><b>Tipografia</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-i-nove-gradini">I nove gradini</a><a href="#esempio-entità-nel-testo">Entità nel testo</a><a href="#esempio-legenda">Legenda</a><a href="#scala-categoriale">Scala categoriale</a><a href="#come-e-costruita" class="indice__sotto">Come è costruita</a><a href="#perche-si-ferma-a-otto" class="indice__sotto">Perché si ferma a otto</a><a href="#uso" class="indice__sotto">Uso</a><a href="#la-regola-dingaggio" class="indice__sotto">La regola d'ingaggio</a><a href="#grafici">Grafici</a><a href="#i-colori-si-passano-come-valore-non-come-classe" class="indice__sotto">I colori si passano come valore, non come classe</a><a href="#letichetta-di-un-asse-non-va-a-capo" class="indice__sotto">L'etichetta di un asse non va a capo</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

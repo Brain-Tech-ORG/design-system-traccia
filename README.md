@@ -40,14 +40,59 @@ niente gradienti, niente emoji, molto bianco.
 ├── office/
 │   ├── carta-intestata.dotx      Carta intestata Word: il modello da usare
 │   ├── carta-intestata.docx      Lo stesso file, apribile come documento
-│   └── carta-intestata/          Il generatore (build.js + build.sh): il .dotx non si edita a mano
+│   ├── preventivo.dotx .docx     Preventivo: copertina, voci, totali, condizioni, accettazione
+│   ├── documento-protocollato.*  Relazioni e progetti: copertina e sezioni numerate
+│   ├── verbale-riunione.*        Verbale: partecipanti, decisioni, attivita' concordate
+│   ├── computo-economico.xlsx    Computo con formule: sconto, importo, IVA per aliquota
+│   ├── foglio.js                 Testata, colophon e stili Word comuni a tutti i modelli
+│   ├── carta-intestata/          Il generatore della lettera: il .dotx non si edita a mano
+│   └── modelli/                  Il generatore degli altri modelli (build.sh, computo.py)
+├── sito/
+│   ├── *.html                    Le pagine del sito: GENERATE, non si editano a mano
+│   ├── risorse/                  Stile e script del sito, archivio ed editor dei documenti
+│   ├── dati/                     Indice della ricerca e modelli Word per il browser (generati)
+│   └── anteprime/                Miniature dei modelli (generate)
 ├── tools/
+│   ├── sito/                     Generatore del sito: build.mjs, pagine.mjs, demo/ dei componenti
 │   ├── conchiglia.py             Generatore della conchiglia: scrive assets/conchiglia*.svg
 │   └── wordmark/wordmark.py      TRACCIA e i nomi dei prodotti in tracciati: SVG e maschere CSS
 ├── print/
 │   └── stand-sin-2026/           Grafiche di stand (SIN 2026): sorgenti in scala 1:10, generatore, PDF CMYK in out/
-└── index.html                    Documentazione visiva / showcase
+└── index.html                    Pagina iniziale del sito (generata)
 ```
+
+## Il sito
+
+Il sistema si consulta aprendo [`index.html`](index.html), anche dal disco con un doppio
+clic: niente server, niente installazione, niente rete. Sono pagine statiche, quindi si
+pubblicano cosi' come sono; con GitHub Pages basta *Deploy from a branch*, ramo principale,
+cartella `/`.
+
+| Parte | Che cosa c'e' |
+|---|---|
+| Fondamenti, Componenti | Le regole di questo file, accanto agli esempi vivi e al loro codice da copiare |
+| Token, icone | Elenchi con filtro: un clic copia il nome, il valore o il markup |
+| Documenti | Archivio, editor con export in PDF e Word, modelli da scaricare, firma email |
+| Ricerca | `/` da qualunque pagina: token, classi, icone, regole |
+
+**Il sito non ha testi suoi sulle regole.** Li prende da qui, da `COLORI-SEMANTICI.md`,
+da `tokens/tokens.css` e dai fogli di stile: chi cambia una regola la cambia nella fonte e
+rigenera. Di suo ha solo gli esempi, in `tools/sito/demo/`, e l'elenco delle pagine, in
+`tools/sito/pagine.mjs`.
+
+```bash
+node tools/sito/build.mjs           # scrive index.html, sito/*.html e l'indice della ricerca
+node tools/sito/build.mjs --check   # non scrive: fallisce se le pagine non sono aggiornate
+```
+
+Il generatore non ha dipendenze e si ferma su un collegamento rotto, su una sezione che non
+esiste piu', su una classe `tr-` usata in un esempio e assente dai fogli di stile.
+
+**I documenti creati nell'editor non stanno nel sito.** Restano nella memoria del browser
+di chi li scrive: non passano dalla rete, i colleghi non li vedono, e svuotare i dati del
+browser li cancella. *Esporta archivio* ne fa un file da conservare o da portare altrove.
+Il numero che l'editor propone segue quelli del proprio archivio e non e' un registro di
+protocollo: va verificato.
 
 ## Uso rapido
 
@@ -311,7 +356,7 @@ integrale e' in `assets/fonts/OFL-Archivo.txt`,
 **va tenuto insieme ai file**, anche nelle copie del sistema che finiscono dentro
 un prodotto: la licenza lo richiede, e costa 13 KB.
 
-`index.html` e le pagine in `examples/` usano la via locale, non il CDN: la
+Il [sito](#il-sito) e le pagine in `examples/` usano la via locale, non il CDN: la
 vetrina di un sistema che serve prodotti offline deve reggere senza rete, e
 verificarlo e' piu' facile se e' il caso normale.
 
@@ -613,7 +658,7 @@ disordinata un'interfaccia ordinata.
 | 25 | Cronologia (verticale e in riga) | `.tr-timeline` (+ `--row`) > `.tr-timeline__event` — vedi [Cronologia e cronoprogramma](#cronologia-e-cronoprogramma) |
 | 26 | Cronoprogramma (Gantt) | `.tr-gantt` + `__row` / `__lane` / `__bar` (+ `--summary` / `--milestone`), `.tr-gantt__now` — vedi [Cronologia e cronoprogramma](#cronologia-e-cronoprogramma) |
 
-Tutti i componenti sono mostrati e documentati in [`index.html`](index.html).
+Tutti i componenti sono mostrati, con il codice da copiare, nel [sito](#il-sito).
 
 ### Footer e certificazioni
 
@@ -2309,7 +2354,31 @@ Una versione intermedia portava anche un blocco **Riferimenti** (richiesta dell'
 contratto o CIG, allegati), aggiunto per riempire il vuoto che la prima copertina lasciava
 in mezzo alla pagina. Quel vuoto ora e' aria distribuita sulle giunzioni, e fra le due cose
 l'aria vale di piu': su un foglio A4 pieno fino all'orlo non c'e' spazio per entrambe. I
-riferimenti tornano quando serviranno, sulla prima pagina interna.
+riferimenti stanno sulla prima pagina interna del documento protocollato.
+
+### Pagine interne
+
+La copertina identifica, le pagine interne si leggono. `.tr-doc--interna` passa alla
+testata e al piede compatti, come la seconda pagina della carta intestata, e a destra della
+testata porta numero e revisione: una pagina staccata dal fascicolo deve dire a quale
+documento appartiene. Dove la copertina non c'e' (verbale, lettera) il corpo comincia sul
+primo foglio, con `.tr-doc--prima`.
+
+| Blocco | Classe |
+|---|---|
+| Corpo che scorre di pagina in pagina | `.tr-doc__corpo` |
+| Titolo numerato, paragrafo, voce d'elenco | `.tr-doc__h`, `.tr-doc__p`, `.tr-doc__li` |
+| Tabella delle voci, a due colonne, delle attivita' | `.tr-doc-table` + `--voci` / `--due` / `--azioni` |
+| Totali dell'offerta | `.tr-doc-totali` |
+| Firma del cliente | `.tr-doc-accettazione` |
+
+L'altezza e' fissa, non minima: il foglio si misura e chi impagina ne apre un altro quando
+e' pieno. Lo fa l'editor del sito, che ripete l'intestazione della tabella a ogni pagina e
+non lascia mai un titolo solo in fondo.
+
+**I conti si fanno in un modo solo**: l'importo si arrotonda sulla riga, l'IVA sul totale di
+ciascuna aliquota. E' la somma che chi riceve rifa' a mano dalle righe stampate, e deve
+tornargli. Editor, Word e computo Excel usano la stessa regola.
 
 ### Stampa
 
@@ -2319,6 +2388,28 @@ ha una luminanza troppo vicina al bianco e sparisce alla prima fotocopia, portan
 struttura della pagina — che in questo sistema e' fatta di filetti e non di riquadri, e
 quindi non ha nient'altro con cui reggersi. `print-color-adjust: exact` sul foglio impedisce
 al browser di scartare fondo e tinte.
+
+## Modelli Word ed Excel
+
+Per chi non usa l'editor del sito, in `office/` ci sono i file vuoti: preventivo, documento
+protocollato, verbale e computo economico, oltre alla carta intestata. I `.dotx` si aprono
+come documento nuovo; i `.docx` accanto sono identici.
+
+Anche questi **non si modificano in Word**. Testata, colophon e stili stanno in
+[`office/foglio.js`](office/foglio.js), lo stesso modulo della carta intestata; il contenuto
+sta in [`office/modelli/build.js`](office/modelli/build.js), che produce insieme il file
+vuoto e lo scheletro che l'editor riempie nel browser. Cosi' il preventivo scaricato vuoto
+e quello esportato compilato sono lo stesso documento.
+
+```bash
+office/modelli/build.sh             # Word: node + docx, python3 + Pillow
+python3 office/modelli/computo.py   # Excel: python3 + openpyxl
+tools/sito/anteprime.sh             # miniature per il sito: LibreOffice + poppler
+node tools/sito/build.mjs           # il sito, che mostra il peso dei file
+```
+
+I codici `MOD-07.03` e `MOD-05.02` sono quelli delle copertine in `examples/`. Il verbale non
+ne ha uno: glielo assegna il sistema di gestione, e fino ad allora il piede lo lascia vuoto.
 
 ## Carta intestata (Word)
 
@@ -2330,7 +2421,8 @@ La copia `.docx` accanto e' identica, per chi deve solo guardarla.
 Il modello e' la trasposizione in Word del [documento formale](#documenti-formali):
 stessa gabbia, stesso colophon, stessi filetti. Non e' stato disegnato in Word, e
 **non si modifica in Word**: lo genera [`office/carta-intestata/build.js`](office/carta-intestata/build.js)
-a partire dai token, dal marchio in `assets/` e dai dati d'impresa, e si rigenera con
+con [`office/foglio.js`](office/foglio.js), a partire dai token, dal marchio in `assets/` e
+dai dati d'impresa, e si rigenera con
 `office/carta-intestata/build.sh`. E' l'unico modo in cui un file binario puo' restare
 dentro un design system: se cambia un colore o un recapito, cambia nello script e il
 modello si ricostruisce; se qualcuno lo ritocca a mano, la modifica non sopravvive alla
@@ -2418,10 +2510,11 @@ cd office/carta-intestata
 ./build.sh          # node + docx, python3 + Pillow; con LibreOffice anche il PDF di controllo in build/
 ```
 
-Tre cose che `build.sh` fa e che non vanno tolte: rasterizza i lockup dal marchio in
+Quattro cose che `build.sh` fa e che non vanno tolte: rasterizza i lockup dal marchio in
 `assets/`; scrive un risultato provvisorio nei campi PAGE e NUMPAGES, che docx-js lascia
 vuoti e che LibreOffice e le anteprime non ricalcolano; porta in maiuscolo la chiave dei
-font incorporati, che lo schema richiede cosi'. La copia `.dotx` e' lo stesso archivio con
+font incorporati, che lo schema richiede cosi'; fissa date e chiavi, perche' due generazioni
+dallo stesso sorgente diano lo stesso file e in Git si veda solo cio' che e' cambiato. La copia `.dotx` e' lo stesso archivio con
 il content type del modello.
 
 Prima di adottare una versione nuova va aperta almeno in **Word per Windows**, in

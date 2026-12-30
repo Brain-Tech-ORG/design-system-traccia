@@ -1,0 +1,311 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronologia — La Traccia Design System</title>
+<meta name="description" content="Eventi datati: la forma dice passato, presente e futuro prima del colore.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html" aria-current="page">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Dati</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Crono<em>logia</em></h1>
+  <p class="pagina__lead">Eventi datati: la forma dice passato, presente e futuro prima del colore.</p>
+  <p class="pagina__file"><a href="../css/traccia-time.css" download title="Scarica css/traccia-time.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia-time.css</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-storia-di-una-pratica">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Storia di una pratica</h3>
+    <p class="esempio__nota">L'evento in corso porta aria-current=&quot;step&quot;: quelli sopra sono passati.</p>
+  </div>
+  <div class="esempio__palco">
+<ol class="tr-timeline">
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-03-14">14 mar 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Protocollo aperto</p>
+      <p class="tr-timeline__text">Istanza ricevuta via PEC e registrata al n. 2026/0412.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-03-20">20 mar 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Istruttoria avviata</p>
+      <p class="tr-timeline__text">Assegnata all'ufficio tecnico, richiesta integrazione documentale.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event" aria-current="step">
+    <time class="tr-timeline__when" datetime="2026-04-02">2 apr 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Parere tecnico</p>
+      <p class="tr-timeline__text">In attesa del sopralluogo: la pratica non può proseguire senza.</p>
+      <div class="tr-timeline__meta">
+        <span class="tr-status tr-status--warning">In attesa</span>
+      </div>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when">Da definire</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Determina</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when">Da definire</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Notifica al richiedente</p>
+    </div>
+  </li>
+</ol>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>ol</b> class=<u>&quot;tr-timeline&quot;</u>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-03-14&quot;</u>&gt;14 mar 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Protocollo aperto&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;Istanza ricevuta via PEC e registrata al n. 2026/0412.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-03-20&quot;</u>&gt;20 mar 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Istruttoria avviata&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;Assegnata all'ufficio tecnico, richiesta integrazione documentale.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u> aria-current=<u>&quot;step&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-04-02&quot;</u>&gt;2 apr 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Parere tecnico&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;In attesa del sopralluogo: la pratica non può proseguire senza.&lt;/<b>p</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-timeline__meta&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-status tr-status--warning&quot;</u>&gt;In attesa&lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u>&gt;Da definire&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Determina&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u>&gt;Da definire&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Notifica al richiedente&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+&lt;/<b>ol</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-registro-delle-revisioni">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Registro delle revisioni</h3>
+    <p class="esempio__nota">Senza aria-current è tutto già accaduto.</p>
+  </div>
+  <div class="esempio__palco">
+<ol class="tr-timeline">
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-02-03">3 feb 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Revisione 01</p>
+      <p class="tr-timeline__text">Prima emissione.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-02-19">19 feb 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Revisione 02</p>
+      <p class="tr-timeline__text">Recepite le osservazioni del committente sui capitoli 3 e 5.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-03-11">11 mar 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Revisione 03</p>
+      <p class="tr-timeline__text">Archiviata nel fascicolo 2026/0412.</p>
+      <div class="tr-timeline__meta">
+        <span class="tr-status tr-status--success">Approvata</span>
+      </div>
+    </div>
+  </li>
+</ol>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>ol</b> class=<u>&quot;tr-timeline&quot;</u>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-02-03&quot;</u>&gt;3 feb 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Revisione 01&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;Prima emissione.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-02-19&quot;</u>&gt;19 feb 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Revisione 02&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;Recepite le osservazioni del committente sui capitoli 3 e 5.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-03-11&quot;</u>&gt;11 mar 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Revisione 03&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;Archiviata nel fascicolo 2026/0412.&lt;/<b>p</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-timeline__meta&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-status tr-status--success&quot;</u>&gt;Approvata&lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+&lt;/<b>ol</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-in-riga">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">In riga</h3>
+  </div>
+  <div class="esempio__palco">
+<ol class="tr-timeline tr-timeline--row">
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-01">Gen 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Analisi</p>
+      <p class="tr-timeline__text">Rilievo dei processi e dei vincoli normativi.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-03">Mar 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Progetto</p>
+      <p class="tr-timeline__text">Architettura e piano di attivazione.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event" aria-current="step">
+    <time class="tr-timeline__when" datetime="2026-06">Giu 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Avvio</p>
+      <p class="tr-timeline__text">Installazione, migrazione e formazione.</p>
+    </div>
+  </li>
+  <li class="tr-timeline__event">
+    <time class="tr-timeline__when" datetime="2026-10">Ott 2026</time>
+    <div class="tr-timeline__body">
+      <p class="tr-timeline__title">Supporto</p>
+      <p class="tr-timeline__text">Assistenza continuativa e aggiornamenti.</p>
+    </div>
+  </li>
+</ol>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>ol</b> class=<u>&quot;tr-timeline tr-timeline--row&quot;</u>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-01&quot;</u>&gt;Gen 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Analisi&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;Rilievo dei processi e dei vincoli normativi.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-03&quot;</u>&gt;Mar 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Progetto&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;Architettura e piano di attivazione.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u> aria-current=<u>&quot;step&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-06&quot;</u>&gt;Giu 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Avvio&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;Installazione, migrazione e formazione.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-10&quot;</u>&gt;Ott 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Supporto&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;Assistenza continuativa e aggiornamenti.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+&lt;/<b>ol</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="cronologia-la-forma-prima-del-colore">Cronologia: la forma prima del colore</h2>
+<p>Un binario di 2px con un dot per evento. Tre stati, e li dice la forma prima del colore: il <strong>passato è pieno</strong>, l'evento <strong>in corso è un anello vuoto</strong> — aperto, come il cerchietto <code>--outline</code> — e il <strong>futuro è tinta chiara</strong>, con il titolo in grigio. Il binario è pieno fino all'evento in corso e chiaro dopo: è <code>.tr-vseg</code> applicato al tempo.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>ol</b> class=<u>&quot;tr-timeline&quot;</u>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-03-14&quot;</u>&gt;14 mar 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Protocollo aperto&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__text&quot;</u>&gt;Istanza ricevuta via PEC e registrata al n. 2026/0412.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u> aria-current=<u>&quot;step&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u> datetime=<u>&quot;2026-04-02&quot;</u>&gt;2 apr 2026&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Parere tecnico&lt;/<b>p</b>&gt;
+      &lt;<b>div</b> class=<u>&quot;tr-timeline__meta&quot;</u>&gt;
+        &lt;<b>span</b> class=<u>&quot;tr-status tr-status--warning&quot;</u>&gt;In attesa&lt;/<b>span</b>&gt;
+      &lt;/<b>div</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-timeline__event&quot;</u>&gt;
+    &lt;<b>time</b> class=<u>&quot;tr-timeline__when&quot;</u>&gt;Da definire&lt;/<b>time</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-timeline__body&quot;</u>&gt;&lt;<b>p</b> class=<u>&quot;tr-timeline__title&quot;</u>&gt;Determina&lt;/<b>p</b>&gt;&lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+&lt;/<b>ol</b>&gt;</code></pre></div>
+<ul>
+<li><strong>Si segna un evento solo.</strong> <code>aria-current=&quot;step&quot;</code> sull'evento in corso; quelli sopra sono passati e lo ricava il CSS con <code>:has()</code>. Senza <code>aria-current</code> la cronologia è una storia: tutto è già accaduto, tutto è pieno. Le classi <code>.is-done</code> e <code>.is-current</code> restano per i browser senza <code>:has()</code> e per quando lo stato non è «il corrente e ciò che lo precede».
+</li>
+<li><strong>Lo stato non tinge il dot.</strong> In attesa, respinto, approvato: viaggiano in un <code>.tr-status</code> dentro <code>.tr-timeline__meta</code>, e il binario resta di marca. Un dot rosso direbbe «errore» a chi lo scorre, ma non direbbe quale.
+</li>
+<li><strong>La data è mono, il titolo è in frase.</strong> Il titolo è contenuto, come quello di una card, non un'etichetta: niente maiuscolo.
+</li>
+<li><strong>In riga</strong> (<code>.tr-timeline--row</code>): lo stesso componente girato — dot in alto, binario orizzontale, data e titolo sotto — per le tappe di un'offerta o di un progetto. Sotto i 720px torna in colonna. Non è lo <em>step di processo</em>: quello numera le fasi di un metodo e non ha date.
+</li>
+<li>Sotto i 560px la cronologia verticale impila la data sopra il titolo: la colonna della data a sinistra si mangerebbe metà della riga.
+</li>
+</ul>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-timeline">.tr-timeline</button><button class="gettone" type="button" data-copia-testo="tr-timeline--row">.tr-timeline--row</button><button class="gettone" type="button" data-copia-testo="tr-timeline__body">.tr-timeline__body</button><button class="gettone" type="button" data-copia-testo="tr-timeline__event">.tr-timeline__event</button><button class="gettone" type="button" data-copia-testo="tr-timeline__meta">.tr-timeline__meta</button><button class="gettone" type="button" data-copia-testo="tr-timeline__text">.tr-timeline__text</button><button class="gettone" type="button" data-copia-testo="tr-timeline__title">.tr-timeline__title</button><button class="gettone" type="button" data-copia-testo="tr-timeline__when">.tr-timeline__when</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="cifra.html"><span>Prima</span><b>Cifra e dati</b></a><a href="cronoprogramma.html"><span>Continua con</span><b>Cronoprogramma</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-storia-di-una-pratica">Storia di una pratica</a><a href="#esempio-registro-delle-revisioni">Registro delle revisioni</a><a href="#esempio-in-riga">In riga</a><a href="#cronologia-la-forma-prima-del-colore">Cronologia: la forma prima del colore</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

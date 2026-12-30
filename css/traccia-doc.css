@@ -482,7 +482,206 @@
 }
 
 /* ==========================================================================
-   8 · Anteprima e stampa
+   8 · Pagine interne
+   La copertina identifica, le pagine interne si leggono: testata e piede
+   passano alla versione compatta, come nella carta intestata Word, e il corpo
+   prende lo spazio che si libera. A destra della testata sta il riferimento
+   (numero e revisione): una pagina staccata dal fascicolo deve dire a quale
+   documento appartiene, non solo chi lo ha emesso.
+
+   Qui l'altezza e' FISSA e non minima: il corpo e' una finestra misurabile, e
+   chi impagina (sito/risorse/documenti-modello.js) riempie il foglio finche'
+   il contenuto ci sta, poi ne apre un altro.
+   ========================================================================== */
+.tr-doc--interna { height: var(--tr-doc-h); }
+.tr-doc__corpo {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: var(--tr-space-6);
+}
+.tr-doc--prima .tr-doc__corpo { padding-top: 0; }
+.tr-doc__corpo > :first-child { margin-top: 0; }
+.tr-doc--prima .tr-doc__corpo > :first-child { margin-top: var(--tr-space-6); }
+
+.tr-doc__testatina {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tr-space-5);
+  padding-bottom: var(--tr-space-3);
+  border-bottom: var(--tr-rule-thin) solid var(--tr-border-soft-2);
+}
+.tr-doc__testatina .tr-brandmark { --tr-brandmark-h: 20px; }
+.tr-doc__testatina-rif {
+  font-family: var(--tr-font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tr-tracking-mono);
+  text-transform: uppercase;
+  color: var(--tr-ink-400);
+}
+
+/* Il piede compatto: una riga, stessa gerarchia del colophon. */
+.tr-doc-footer--interno {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tr-space-4);
+  margin-top: var(--tr-space-5);
+  white-space: nowrap;
+  font-family: var(--tr-font-mono);
+  font-size: 9px;
+  letter-spacing: var(--tr-tracking-mono);
+  text-transform: uppercase;
+  color: var(--tr-ink-400);
+}
+.tr-doc-footer--interno .tr-doc-footer__name { font-size: 9.5px; }
+.tr-doc-footer--interno .tr-doc-footer__seat { font-size: 10px; margin: 0; text-transform: none; letter-spacing: 0; font-family: var(--tr-font-display); }
+.tr-doc-footer--interno .tr-doc-footer__legal { font-size: 9px; margin: 0; }
+.tr-doc-footer--interno > :last-child { margin-left: auto; }
+
+/* ---- Testo corrente ----
+   La misura non serve fissarla: la giustezza del foglio a 13px sta gia' dentro
+   il limite di lettura di una pagina stampata. */
+.tr-doc__h {
+  margin: var(--tr-space-5) 0 var(--tr-space-2);
+  font-family: var(--tr-font-display);
+  font-weight: var(--tr-weight-semibold);
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--tr-ink-900);
+}
+.tr-doc__h-n {
+  margin-right: var(--tr-space-3);
+  font-family: var(--tr-font-mono);
+  font-size: var(--tr-doc-text);
+  color: var(--tr-brand-600);
+}
+.tr-doc__p { margin: 0 0 var(--tr-space-3); }
+.tr-doc__li {
+  position: relative;
+  margin: 0 0 var(--tr-space-2);
+  padding-left: var(--tr-space-5);
+}
+.tr-doc__li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: var(--tr-dot-size-sm);
+  height: var(--tr-dot-size-sm);
+  border-radius: var(--tr-radius-pill);
+  background: var(--tr-brand-500);
+}
+.tr-doc__corpo > .tr-eyebrow { margin-bottom: var(--tr-space-4); }
+.tr-doc__stacco { margin-top: var(--tr-space-6); }
+.tr-doc__riferimenti { margin-bottom: var(--tr-space-6); }
+.tr-doc__luogo {
+  margin: 0 0 var(--tr-space-6);
+  text-align: right;
+  font-family: var(--tr-font-mono);
+  font-size: 11px;
+}
+.tr-doc__oggetto {
+  margin: 0 0 var(--tr-space-5);
+  font-weight: var(--tr-weight-display);
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--tr-ink-900);
+}
+.tr-doc__corpo .tr-doc__subject,
+.tr-doc__corpo .tr-doc__meta { margin-top: var(--tr-space-6); }
+.tr-doc__firma { margin-top: var(--tr-space-7); }
+
+/* ---- Tabelle del documento ----
+   Nessun box: intestazione in mono, filetto scuro sotto la testa e filetti
+   chiari fra le righe. Le cifre sono tabellari e allineate a destra, perche'
+   una colonna di importi si legge in verticale. */
+.tr-doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.tr-doc-table th {
+  padding: 0 var(--tr-space-2) var(--tr-space-2) 0;
+  border-bottom: var(--tr-rule-thin) solid var(--tr-ink-400);
+  font-family: var(--tr-font-mono);
+  font-weight: var(--tr-weight-body);
+  font-size: 10px;
+  letter-spacing: var(--tr-tracking-mono);
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--tr-ink-400);
+  white-space: nowrap;
+}
+.tr-doc-table td {
+  padding: var(--tr-space-2) var(--tr-space-2) var(--tr-space-2) 0;
+  border-bottom: var(--tr-rule-thin) solid var(--tr-border-soft);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.tr-doc-table b {
+  display: block;
+  font-weight: var(--tr-weight-semibold);
+  color: var(--tr-ink-900);
+}
+.tr-doc-table td > span { display: block; font-size: 11px; color: var(--tr-ink-400); }
+.tr-doc-table b > span { display: inline; }
+.tr-doc-table .n { text-align: right; padding-right: 0; padding-left: var(--tr-space-2); }
+.tr-doc-table--voci { table-layout: fixed; }
+.tr-doc-table--voci td:not(:nth-child(2)) {
+  font-family: var(--tr-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tr-ink-900);
+}
+.tr-doc-table--voci th:nth-child(1) { width: 28px; }
+.tr-doc-table--voci th:nth-child(3) { width: 72px; }
+.tr-doc-table--voci th:nth-child(4) { width: 52px; }
+.tr-doc-table--voci th:nth-child(5) { width: 84px; }
+.tr-doc-table--voci th:nth-child(6) { width: 44px; }
+.tr-doc-table--voci th:nth-child(7) { width: 44px; }
+.tr-doc-table--voci th:nth-child(8) { width: 92px; }
+.tr-doc-table--due th:first-child { width: 330px; }
+.tr-doc-table--azioni th:nth-child(2) { width: 180px; }
+.tr-doc-table--azioni th:nth-child(3) { width: 100px; }
+
+/* ---- Totali ----
+   Stanno sulla corsia di controllo, la stessa verticale della chiave di
+   protocollo in copertina, e il totale ne riprende la voce: e' il secondo
+   numero per cui il documento verra' cercato. */
+.tr-doc-totali {
+  display: grid;
+  grid-template-columns: 1fr var(--tr-doc-meta-col);
+  gap: 0 var(--tr-space-7);
+  margin-top: var(--tr-space-5);
+}
+.tr-doc-totali__nota { margin: 7px 0 0; font-size: 11px; color: var(--tr-ink-400); }
+.tr-doc-totali .tr-datatable__row { padding: 7px 0; }
+.tr-doc-totali .tr-datatable__row:first-child { border-top: 0; }
+.tr-doc-totali .tr-datatable__label { font-size: 10px; }
+.tr-doc-totali .tr-datatable__value { font-size: 12px; font-variant-numeric: tabular-nums; }
+.tr-doc-totali__totale {
+  margin-top: var(--tr-space-3);
+  padding-bottom: var(--tr-space-3);
+  border-bottom: var(--tr-rule-medium) solid var(--tr-brand-500);
+}
+
+/* ---- Accettazione del cliente ---- */
+.tr-doc-accettazione { margin-top: var(--tr-space-7); }
+.tr-doc-accettazione .tr-eyebrow { margin-bottom: var(--tr-space-3); }
+.tr-doc-accettazione__righe {
+  display: grid;
+  grid-template-columns: 1fr var(--tr-doc-meta-col);
+  gap: 0 var(--tr-space-7);
+  padding-top: var(--tr-space-8);
+}
+
+/* Un campo ancora da compilare: si vede in anteprima, in stampa resta bianco. */
+.tr-doc__vuoto { color: var(--tr-brand-300); font-weight: inherit; }
+
+/* ==========================================================================
+   9 · Anteprima e stampa
    .tr-doc--preview e' il foglio visto a schermo: porta il filetto che ne
    segna il bordo e la didascalia della zona del timbro. In stampa cadono
    entrambi.
@@ -512,16 +711,20 @@
     -webkit-print-color-adjust: exact;
   }
   .tr-doc--preview { border: 0; }
+  .tr-doc__vuoto { visibility: hidden; }
   .tr-doc + .tr-doc { break-before: page; }
 
   .tr-doc .tr-header > .tr-brandmark,
+  .tr-doc__testatina,
   .tr-doc__sign,
   .tr-doc-footer {
     border-color: var(--tr-ink-400);
   }
   .tr-doc-footer__certs,
+  .tr-doc-table td,
   .tr-doc .tr-datatable__row {
     border-color: var(--tr-border-soft-2);
   }
-  .tr-doc__key { border-bottom-color: var(--tr-brand-600); }
+  .tr-doc__key,
+  .tr-doc-totali__totale { border-bottom-color: var(--tr-brand-600); }
 }

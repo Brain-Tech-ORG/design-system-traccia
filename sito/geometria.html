@@ -1,0 +1,162 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linguaggio geometrico — La Traccia Design System</title>
+<meta name="description" content="La struttura la danno filetti sottili, spazio e allineamenti: non le scatole.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html" aria-current="page">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Fondamenti</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Linguaggio <em>geometrico</em></h1>
+  <p class="pagina__lead">La struttura la danno filetti sottili, spazio e allineamenti: non le scatole.</p>
+  
+<div class="esempi">
+<section class="esempio" id="esempio-segmento-verticale-interrotto">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Segmento verticale interrotto</h3>
+    <p class="esempio__nota">Pieno sopra il contenuto, tinta chiara sotto.</p>
+  </div>
+  <div class="esempio__palco">
+<div style="display:flex; gap:20px; align-items:stretch; min-height:120px">
+  <div class="tr-vseg" aria-hidden="true"></div>
+  <div>
+    <span class="tr-mono tr-mono--brand">Nota tecnica</span>
+    <p class="tr-body" style="margin:8px 0 0">
+      Il segmento verticale è pieno (brand/500) sopra il contenuto e riprende in tinta chiara
+      (brand/100) sotto: la linea "si interrompe" al testo e continua dopo.
+    </p>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> style=<u>&quot;display:flex; gap:20px; align-items:stretch; min-height:120px&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-vseg&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>div</b>&gt;
+  &lt;<b>div</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-mono tr-mono--brand&quot;</u>&gt;Nota tecnica&lt;/<b>span</b>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-body&quot;</u> style=<u>&quot;margin:8px 0 0&quot;</u>&gt;
+      Il segmento verticale è pieno (brand/500) sopra il contenuto e riprende in tinta chiara
+      (brand/100) sotto: la linea &quot;si interrompe&quot; al testo e continua dopo.
+    &lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-tratto-daccento-e-filetto">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Tratto d'accento e filetto</h3>
+  </div>
+  <div class="esempio__palco">
+<span class="tr-accent-dash"></span>
+<h3 class="tr-h3" style="margin:16px 0 24px">Titolo di <em>sezione</em></h3>
+<hr class="tr-rule">
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>span</b> class=<u>&quot;tr-accent-dash&quot;</u>&gt;&lt;/<b>span</b>&gt;
+&lt;<b>h3</b> class=<u>&quot;tr-h3&quot;</u> style=<u>&quot;margin:16px 0 24px&quot;</u>&gt;Titolo di &lt;<b>em</b>&gt;sezione&lt;/<b>em</b>&gt;&lt;/<b>h3</b>&gt;
+&lt;<b>hr</b> class=<u>&quot;tr-rule&quot;</u>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-cerchietti">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Cerchietti</h3>
+  </div>
+  <div class="esempio__palco">
+<div style="display:flex; gap:20px; align-items:center">
+  <span class="tr-circle">01</span>
+  <span class="tr-circle tr-circle--outline">02</span>
+  <span class="tr-circle tr-circle--solid">03</span>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> style=<u>&quot;display:flex; gap:20px; align-items:center&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-circle&quot;</u>&gt;01&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-circle tr-circle--outline&quot;</u>&gt;02&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-circle tr-circle--solid&quot;</u>&gt;03&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-foto-ambientata">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Foto ambientata</h3>
+  </div>
+  <div class="esempio__palco">
+<figure class="tr-photo-frame" style="margin:0">
+  <img src="../assets/sede.jpg" alt="La sede di Matera">
+</figure>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>figure</b> class=<u>&quot;tr-photo-frame&quot;</u> style=<u>&quot;margin:0&quot;</u>&gt;
+  &lt;<b>img</b> src=<u>&quot;assets/sede.jpg&quot;</u> alt=<u>&quot;La sede di Matera&quot;</u>&gt;
+&lt;/<b>figure</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco" id="scala-degli-spazi"><h2 class="blocco__titolo">Scala degli <em>spazi</em></h2><div class="spazi"><button class="spazio" type="button" data-copia-testo="var(--tr-space-1)"><span class="spazio__nome">space-1</span><span class="spazio__barra" style="width:var(--tr-space-1)"></span><span class="spazio__valore">4px</span></button><button class="spazio" type="button" data-copia-testo="var(--tr-space-2)"><span class="spazio__nome">space-2</span><span class="spazio__barra" style="width:var(--tr-space-2)"></span><span class="spazio__valore">8px</span></button><button class="spazio" type="button" data-copia-testo="var(--tr-space-3)"><span class="spazio__nome">space-3</span><span class="spazio__barra" style="width:var(--tr-space-3)"></span><span class="spazio__valore">12px</span></button><button class="spazio" type="button" data-copia-testo="var(--tr-space-4)"><span class="spazio__nome">space-4</span><span class="spazio__barra" style="width:var(--tr-space-4)"></span><span class="spazio__valore">16px</span></button><button class="spazio" type="button" data-copia-testo="var(--tr-space-5)"><span class="spazio__nome">space-5</span><span class="spazio__barra" style="width:var(--tr-space-5)"></span><span class="spazio__valore">24px</span></button><button class="spazio" type="button" data-copia-testo="var(--tr-space-6)"><span class="spazio__nome">space-6</span><span class="spazio__barra" style="width:var(--tr-space-6)"></span><span class="spazio__valore">32px</span></button><button class="spazio" type="button" data-copia-testo="var(--tr-space-7)"><span class="spazio__nome">space-7</span><span class="spazio__barra" style="width:var(--tr-space-7)"></span><span class="spazio__valore">48px</span></button><button class="spazio" type="button" data-copia-testo="var(--tr-space-8)"><span class="spazio__nome">space-8</span><span class="spazio__barra" style="width:var(--tr-space-8)"></span><span class="spazio__valore">64px</span></button><button class="spazio" type="button" data-copia-testo="var(--tr-space-9)"><span class="spazio__nome">space-9</span><span class="spazio__barra" style="width:var(--tr-space-9)"></span><span class="spazio__valore">96px</span></button></div></section><section class="blocco prosa"><h2 id="linguaggio-geometrico">Linguaggio geometrico</h2>
+<ul>
+<li><strong>Layout aperti</strong>: niente box, niente sfondi colorati dietro i contenuti, niente bordi-contenitore. La struttura la danno filetti sottili, spaziatura e allineamenti a griglia.
+</li>
+<li><strong>Linee stondate</strong> (radius 99px): filetti orizzontali 1–2px <code>border/soft</code> (<code>.tr-rule</code>); segmenti verticali 2px in brand — pieni sopra il contenuto, tinta chiara sotto (<code>.tr-vseg</code>).
+</li>
+<li><strong>Tratti d'accento</strong> ~64×3px stondati sopra i titoli di sezione (<code>.tr-accent-dash</code>), al posto di bordi a larghezza piena.
+</li>
+<li><strong>A schermo le superfici sono a spigolo vivo</strong>: card, pannelli, campi e azioni non hanno raggio. Lo governa un token solo, <code>--tr-radius-ui</code>, per poterlo cambiare in un punto solo.
+</li>
+<li><strong>Pillole</strong> (radius 999px) per chip, dot e cerchietti: la pillola è una forma a sé, non un angolo smussato, e resta.
+</li>
+<li><strong>Angoli smussati 16–26px</strong> restano dove sono nati, cioè nella stampa: cornici foto e materiali A4.
+</li>
+<li><strong>Cerchietti numerati</strong> 24–52px (<code>.tr-circle</code>): tinta + cifra mono blu, solo bordo blu (<code>--outline</code>) o pieno blu (<code>--solid</code>).
+</li>
+<li><strong>Dot bullet</strong>: pallino pieno blu 6–13px + voce mono (<code>.tr-dot</code>, <code>.tr-dotlist</code>).
+</li>
+<li><strong>Triangoli/chevron</strong> solo come richiamo del logo, con parsimonia.
+</li>
+<li><strong>Foto</strong>: render/scontornati PNG fluttuano sul fondo pagina (<code>.tr-photo-float</code>, object-fit contain); le foto ambientate stanno in cornice arrotondata 22–36px con bordo 1px <code>border/soft</code> e padding 7–14px (<code>.tr-photo-frame</code>).
+</li>
+</ul>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-accent-dash">.tr-accent-dash</button><button class="gettone" type="button" data-copia-testo="tr-circle">.tr-circle</button><button class="gettone" type="button" data-copia-testo="tr-circle--lg">.tr-circle--lg</button><button class="gettone" type="button" data-copia-testo="tr-circle--outline">.tr-circle--outline</button><button class="gettone" type="button" data-copia-testo="tr-circle--sm">.tr-circle--sm</button><button class="gettone" type="button" data-copia-testo="tr-circle--solid">.tr-circle--solid</button><button class="gettone" type="button" data-copia-testo="tr-dot">.tr-dot</button><button class="gettone" type="button" data-copia-testo="tr-photo-float">.tr-photo-float</button><button class="gettone" type="button" data-copia-testo="tr-photo-frame">.tr-photo-frame</button><button class="gettone" type="button" data-copia-testo="tr-rule">.tr-rule</button><button class="gettone" type="button" data-copia-testo="tr-rule--2">.tr-rule--2</button><button class="gettone" type="button" data-copia-testo="tr-rule--brand-300">.tr-rule--brand-300</button><button class="gettone" type="button" data-copia-testo="tr-rule--dark">.tr-rule--dark</button><button class="gettone" type="button" data-copia-testo="tr-vseg">.tr-vseg</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="tipografia.html"><span>Prima</span><b>Tipografia</b></a><a href="icone.html"><span>Continua con</span><b>Icone</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-segmento-verticale-interrotto">Segmento verticale interrotto</a><a href="#esempio-tratto-daccento-e-filetto">Tratto d'accento e filetto</a><a href="#esempio-cerchietti">Cerchietti</a><a href="#esempio-foto-ambientata">Foto ambientata</a><a href="#scala-degli-spazi">Scala degli spazi</a><a href="#linguaggio-geometrico">Linguaggio geometrico</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

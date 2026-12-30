@@ -1,0 +1,150 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interruttore — La Traccia Design System</title>
+<meta name="description" content="Un'opzione a due stati che ha effetto subito.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html" aria-current="page">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Controlli</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo"><em>Interruttore</em></h1>
+  <p class="pagina__lead">Un'opzione a due stati che ha effetto subito.</p>
+  <p class="pagina__file"><a href="../css/traccia.css" download title="Scarica css/traccia.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia.css</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-riga-con-etichetta-e-stato">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Riga con etichetta e stato</h3>
+  </div>
+  <div class="esempio__palco">
+<div style="display:flex; flex-direction:column; gap:24px">
+  <div class="tr-switch-row">
+    <button class="tr-switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw-l1"></button>
+    <span class="tr-switch-row__label" id="sw-l1">Cifratura del pacchetto</span>
+    <span class="tr-status tr-status--success" aria-hidden="true">Attiva</span>
+  </div>
+  <div class="tr-switch-row">
+    <button class="tr-switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw-l2"></button>
+    <span class="tr-switch-row__label" id="sw-l2">Invio dei log al fornitore</span>
+    <span class="tr-status" aria-hidden="true">Spento</span>
+  </div>
+  <div class="tr-switch-row">
+    <button class="tr-switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw-l3"></button>
+    <span class="tr-switch-row__label" id="sw-l3">Aggiornamento automatico</span>
+    <span class="tr-status" aria-hidden="true">Spento</span>
+  </div>
+  <div class="tr-switch-row">
+    <button class="tr-switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw-l4"></button>
+    <span class="tr-switch-row__label" id="sw-l4">Conservazione a norma</span>
+    <span class="tr-status tr-status--success" aria-hidden="true">Attiva</span>
+  </div>
+  <div class="tr-switch-row">
+    <button class="tr-switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw-l5" disabled></button>
+    <span class="tr-switch-row__label" id="sw-l5">Firma remota</span>
+    <span class="tr-status" aria-hidden="true">Non disponibile</span>
+  </div>
+  <div class="tr-switch-row">
+    <button class="tr-switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw-l6" disabled></button>
+    <span class="tr-switch-row__label" id="sw-l6">Registro delle operazioni</span>
+    <span class="tr-status tr-status--info" aria-hidden="true">Imposta dal criterio</span>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> style=<u>&quot;display:flex; flex-direction:column; gap:24px&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-switch-row&quot;</u>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-switch&quot;</u> type=<u>&quot;button&quot;</u> role=<u>&quot;switch&quot;</u> aria-checked=<u>&quot;true&quot;</u> aria-labelledby=<u>&quot;sw-l1&quot;</u>&gt;&lt;/<b>button</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-switch-row__label&quot;</u> id=<u>&quot;sw-l1&quot;</u>&gt;Cifratura del pacchetto&lt;/<b>span</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-status tr-status--success&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;Attiva&lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-switch-row&quot;</u>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-switch&quot;</u> type=<u>&quot;button&quot;</u> role=<u>&quot;switch&quot;</u> aria-checked=<u>&quot;false&quot;</u> aria-labelledby=<u>&quot;sw-l2&quot;</u>&gt;&lt;/<b>button</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-switch-row__label&quot;</u> id=<u>&quot;sw-l2&quot;</u>&gt;Invio dei log al fornitore&lt;/<b>span</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-status&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;Spento&lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-switch-row&quot;</u>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-switch&quot;</u> type=<u>&quot;button&quot;</u> role=<u>&quot;switch&quot;</u> aria-checked=<u>&quot;false&quot;</u> aria-labelledby=<u>&quot;sw-l3&quot;</u>&gt;&lt;/<b>button</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-switch-row__label&quot;</u> id=<u>&quot;sw-l3&quot;</u>&gt;Aggiornamento automatico&lt;/<b>span</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-status&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;Spento&lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-switch-row&quot;</u>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-switch&quot;</u> type=<u>&quot;button&quot;</u> role=<u>&quot;switch&quot;</u> aria-checked=<u>&quot;true&quot;</u> aria-labelledby=<u>&quot;sw-l4&quot;</u>&gt;&lt;/<b>button</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-switch-row__label&quot;</u> id=<u>&quot;sw-l4&quot;</u>&gt;Conservazione a norma&lt;/<b>span</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-status tr-status--success&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;Attiva&lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-switch-row&quot;</u>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-switch&quot;</u> type=<u>&quot;button&quot;</u> role=<u>&quot;switch&quot;</u> aria-checked=<u>&quot;false&quot;</u> aria-labelledby=<u>&quot;sw-l5&quot;</u> disabled&gt;&lt;/<b>button</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-switch-row__label&quot;</u> id=<u>&quot;sw-l5&quot;</u>&gt;Firma remota&lt;/<b>span</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-status&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;Non disponibile&lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-switch-row&quot;</u>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-switch&quot;</u> type=<u>&quot;button&quot;</u> role=<u>&quot;switch&quot;</u> aria-checked=<u>&quot;true&quot;</u> aria-labelledby=<u>&quot;sw-l6&quot;</u> disabled&gt;&lt;/<b>button</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-switch-row__label&quot;</u> id=<u>&quot;sw-l6&quot;</u>&gt;Registro delle operazioni&lt;/<b>span</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-status tr-status--info&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;Imposta dal criterio&lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="interruttore">Interruttore</h2>
+<p><code>.tr-switch</code> — un'opzione a due stati che <strong>ha effetto subito</strong>: la cifratura si accende, il filtro si applica, il salvataggio automatico parte.</p>
+<p>Il riflesso, quando serve un interruttore, è di prendere la pillola con la pallina che scivola. Ma quella forma appartiene a un altro sistema: qui <code>--tr-radius-ui</code> vale <code>0</code> e non ci sono ombre, e una pillola in mezzo a campi e pulsanti a spigolo vivo si legge come un pezzo importato. Pista e cursore restano quindi rettangolari, il filetto è quello di sempre, e il segno di stato lo danno il riempimento pieno e la posizione.</p>
+<h3 id="la-posizione-prima-del-colore">La posizione prima del colore</h3>
+<p>Il cursore compie una corsa pari a <code>w - h</code>, cioè esattamente metà pista. Non è un vezzo: è la ragione per cui lo stato resta leggibile <strong>senza colore</strong>. Con una corsa breve, spento e acceso si distinguono solo perché uno è blu; con mezza pista si distinguono anche in una fotocopia, e in <code>forced-colors: active</code> — dove il file degli stati aveva già aperto la strada — il componente si appoggia proprio a quello.</p>
+<p>Il cursore non ha un token proprio: si ricava dall'altezza della pista (<code>h − 2 filetti − 2 respiri</code>), così cambiare <code>--tr-switch-h</code> non lo può sfasare. Da lì discende anche la corsa, che vale <code>w − h</code> e basta.</p>
+<h3 id="markup">Markup</h3>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-switch-row&quot;</u>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-switch&quot;</u> type=<u>&quot;button&quot;</u> role=<u>&quot;switch&quot;</u>
+          aria-checked=<u>&quot;true&quot;</u> aria-labelledby=<u>&quot;sw-cifratura&quot;</u>&gt;&lt;/<b>button</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-switch-row__label&quot;</u> id=<u>&quot;sw-cifratura&quot;</u>&gt;Cifratura del pacchetto&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-status tr-status--success&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;Attiva&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<p><code>&lt;button role=&quot;switch&quot; aria-checked&gt;</code>, non una checkbox travestita: il ruolo lo dichiara l'elemento, e lo stato lo scrive l'applicazione che ospita il componente cambiando <code>aria-checked</code>. Il nome accessibile arriva da <code>aria-labelledby</code> — un <code>&lt;label for&gt;</code> puntato a un <code>&lt;button&gt;</code> non lega nulla.</p>
+<p><strong>La parola di stato accanto è <code>.tr-status</code>, non una pill colorata.</strong> Pallino più testo reggono anche a colori spenti; una pill colorata, no. Per le tecnologie assistive quella parola è ridondante, perché <code>aria-checked</code> lo dice già: va quindi <code>aria-hidden=&quot;true&quot;</code>, altrimenti lo stato viene annunciato due volte.</p>
+<p>Focus con <code>outline: 2px solid var(--tr-brand-500)</code> e <code>outline-offset: 2px</code>, lo stesso di <code>.tr-btn</code>. Disabilitato con l'attributo <code>disabled</code>: opacità 0,45, e la posizione del cursore resta comunque leggibile.</p>
+<h3 id="quando-invece-non-usarlo">Quando invece non usarlo</h3>
+<p>L'interruttore <strong>promette che l'effetto sia già avvenuto</strong>. Se la scelta va confermata — se in fondo alla pagina c'è un <em>Salva</em> — l'interruttore mente, e l'utente crede di aver cambiato qualcosa che invece non è cambiato. Lì servono due <code>.tr-tab</code>, o un gruppo di opzioni dentro un <code>.tr-fieldset</code>: dichiarano di essere una scelta in attesa, e c'è ancora un comando che chiude il compito.</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Serve</th><th scope="col">Componente</th></tr></thead><tbody>
+<tr><td>Opzione con effetto immediato</td><td><code>.tr-switch</code></td></tr>
+<tr><td>Scelta fra due viste dello stesso contenuto</td><td><code>.tr-tab</code></td></tr>
+<tr><td>Scelta da confermare con un comando</td><td>gruppo di opzioni in <code>.tr-fieldset</code></td></tr>
+</tbody></table></div>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-switch">.tr-switch</button><button class="gettone" type="button" data-copia-testo="tr-switch-row">.tr-switch-row</button><button class="gettone" type="button" data-copia-testo="tr-switch-row__label">.tr-switch-row__label</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="select.html"><span>Prima</span><b>Select</b></a><a href="tabs.html"><span>Continua con</span><b>Tabs</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-riga-con-etichetta-e-stato">Riga con etichetta e stato</a><a href="#interruttore">Interruttore</a><a href="#la-posizione-prima-del-colore" class="indice__sotto">La posizione prima del colore</a><a href="#markup" class="indice__sotto">Markup</a><a href="#quando-invece-non-usarlo" class="indice__sotto">Quando invece non usarlo</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

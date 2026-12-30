@@ -1,0 +1,247 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elenchi — La Traccia Design System</title>
+<meta name="description" content="In frase per ciò che si legge, in mono per ciò che si scorre.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html" aria-current="page">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Contenuto</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo"><em>Elenchi</em></h1>
+  <p class="pagina__lead">In frase per ciò che si legge, in mono per ciò che si scorre.</p>
+  <p class="pagina__file"><a href="../css/traccia.css" download title="Scarica css/traccia.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia.css</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-elenco-in-frase">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Elenco in frase</h3>
+    <p class="esempio__nota">Per i contenuti che si leggono.</p>
+  </div>
+  <div class="esempio__palco">
+<ul class="tr-list">
+  <li>Software per la rilevazione automatica delle presenze del personale e il controllo degli accessi.</li>
+  <li>Cartella clinica informatizzata per i reparti di nefrologia e dialisi, con i trattamenti domiciliari.</li>
+  <li>Sistema di tracciabilità del campione per l'anatomia patologica, dall'accettazione al referto firmato.</li>
+</ul>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>ul</b> class=<u>&quot;tr-list&quot;</u>&gt;
+  &lt;<b>li</b>&gt;Software per la rilevazione automatica delle presenze del personale e il controllo degli accessi.&lt;/<b>li</b>&gt;
+  &lt;<b>li</b>&gt;Cartella clinica informatizzata per i reparti di nefrologia e dialisi, con i trattamenti domiciliari.&lt;/<b>li</b>&gt;
+  &lt;<b>li</b>&gt;Sistema di tracciabilità del campione per l'anatomia patologica, dall'accettazione al referto firmato.&lt;/<b>li</b>&gt;
+&lt;/<b>ul</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-elenco-tecnico">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Elenco tecnico</h3>
+    <p class="esempio__nota">Voci brevi, fino a quattro o cinque parole.</p>
+  </div>
+  <div class="esempio__palco">
+<ul class="tr-dotlist">
+  <li><span class="tr-dot"></span>HL7 FHIR R4</li>
+  <li><span class="tr-dot"></span>Firma digitale CAdES</li>
+  <li><span class="tr-dot"></span>SPID · CIE · CNS</li>
+  <li><span class="tr-dot"></span>Assistenza 8–18</li>
+</ul>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>ul</b> class=<u>&quot;tr-dotlist&quot;</u>&gt;
+  &lt;<b>li</b>&gt;&lt;<b>span</b> class=<u>&quot;tr-dot&quot;</u>&gt;&lt;/<b>span</b>&gt;HL7 FHIR R4&lt;/<b>li</b>&gt;
+  &lt;<b>li</b>&gt;&lt;<b>span</b> class=<u>&quot;tr-dot&quot;</u>&gt;&lt;/<b>span</b>&gt;Firma digitale CAdES&lt;/<b>li</b>&gt;
+  &lt;<b>li</b>&gt;&lt;<b>span</b> class=<u>&quot;tr-dot&quot;</u>&gt;&lt;/<b>span</b>&gt;SPID · CIE · CNS&lt;/<b>li</b>&gt;
+  &lt;<b>li</b>&gt;&lt;<b>span</b> class=<u>&quot;tr-dot&quot;</u>&gt;&lt;/<b>span</b>&gt;Assistenza 8–18&lt;/<b>li</b>&gt;
+&lt;/<b>ul</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-voce-numerata">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Voce numerata</h3>
+  </div>
+  <div class="esempio__palco">
+<div class="grid-3">
+  <div class="tr-numbered">
+    <span class="tr-circle">01</span>
+    <div>
+      <p class="tr-numbered__title tr-numbered__title--caps">Pubblica amministrazione</p>
+      <p class="tr-numbered__body">Protocollo, atti e flussi documentali per enti locali e centrali.</p>
+    </div>
+  </div>
+  <div class="tr-numbered">
+    <span class="tr-circle">02</span>
+    <div>
+      <p class="tr-numbered__title tr-numbered__title--caps">Sanità</p>
+      <p class="tr-numbered__body">Cartella clinica, ambulatori e telemedicina per aziende sanitarie.</p>
+    </div>
+  </div>
+  <div class="tr-numbered">
+    <span class="tr-circle tr-circle--outline">03</span>
+    <div>
+      <p class="tr-numbered__title tr-numbered__title--caps">Imprese</p>
+      <p class="tr-numbered__body">Gestione, integrazione e automazione dei processi aziendali.</p>
+    </div>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;grid-3&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-numbered&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-circle&quot;</u>&gt;01&lt;/<b>span</b>&gt;
+    &lt;<b>div</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__title tr-numbered__title--caps&quot;</u>&gt;Pubblica amministrazione&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__body&quot;</u>&gt;Protocollo, atti e flussi documentali per enti locali e centrali.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-numbered&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-circle&quot;</u>&gt;02&lt;/<b>span</b>&gt;
+    &lt;<b>div</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__title tr-numbered__title--caps&quot;</u>&gt;Sanità&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__body&quot;</u>&gt;Cartella clinica, ambulatori e telemedicina per aziende sanitarie.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-numbered&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-circle tr-circle--outline&quot;</u>&gt;03&lt;/<b>span</b>&gt;
+    &lt;<b>div</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__title tr-numbered__title--caps&quot;</u>&gt;Imprese&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__body&quot;</u>&gt;Gestione, integrazione e automazione dei processi aziendali.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-linee-di-prodotto">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Linee di prodotto</h3>
+  </div>
+  <div class="esempio__palco">
+<ol class="tr-numbered-list">
+  <li class="tr-numbered">
+    <span class="tr-circle tr-circle--outline">01</span>
+    <div>
+      <p class="tr-numbered__title">Nefrologia e dialisi</p>
+      <p class="tr-numbered__body">Cartella clinica di reparto, gestione delle sedute e dei trattamenti domiciliari.</p>
+    </div>
+  </li>
+  <li class="tr-numbered">
+    <span class="tr-circle tr-circle--outline">02</span>
+    <div>
+      <p class="tr-numbered__title">Anatomia patologica</p>
+      <p class="tr-numbered__body">Tracciabilità del campione dall'accettazione al referto, con firma digitale.</p>
+    </div>
+  </li>
+  <li class="tr-numbered">
+    <span class="tr-circle tr-circle--outline">03</span>
+    <div>
+      <p class="tr-numbered__title">Presenze e controllo accessi</p>
+      <p class="tr-numbered__body">Rilevazione automatica delle presenze del personale e gestione dei varchi.</p>
+    </div>
+  </li>
+</ol>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>ol</b> class=<u>&quot;tr-numbered-list&quot;</u>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-numbered&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-circle tr-circle--outline&quot;</u>&gt;01&lt;/<b>span</b>&gt;
+    &lt;<b>div</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__title&quot;</u>&gt;Nefrologia e dialisi&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__body&quot;</u>&gt;Cartella clinica di reparto, gestione delle sedute e dei trattamenti domiciliari.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-numbered&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-circle tr-circle--outline&quot;</u>&gt;02&lt;/<b>span</b>&gt;
+    &lt;<b>div</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__title&quot;</u>&gt;Anatomia patologica&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__body&quot;</u>&gt;Tracciabilità del campione dall'accettazione al referto, con firma digitale.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+  &lt;<b>li</b> class=<u>&quot;tr-numbered&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-circle tr-circle--outline&quot;</u>&gt;03&lt;/<b>span</b>&gt;
+    &lt;<b>div</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__title&quot;</u>&gt;Presenze e controllo accessi&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-numbered__body&quot;</u>&gt;Rilevazione automatica delle presenze del personale e gestione dei varchi.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>li</b>&gt;
+&lt;/<b>ol</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-riga-di-specifiche">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Riga di specifiche</h3>
+  </div>
+  <div class="esempio__palco">
+<div class="tr-specs">
+  <span class="tr-specs__item"><span class="tr-dot"></span>Touch 15,6"</span>
+  <span class="tr-specs__item"><span class="tr-dot"></span>IP54</span>
+  <span class="tr-specs__item"><span class="tr-dot"></span>PoE+</span>
+  <span class="tr-specs__item"><span class="tr-dot"></span>Fanless</span>
+  <span class="tr-specs__item"><span class="tr-dot"></span>24/7</span>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-specs&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-specs__item&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-dot&quot;</u>&gt;&lt;/<b>span</b>&gt;Touch 15,6&quot;&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-specs__item&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-dot&quot;</u>&gt;&lt;/<b>span</b>&gt;IP54&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-specs__item&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-dot&quot;</u>&gt;&lt;/<b>span</b>&gt;PoE+&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-specs__item&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-dot&quot;</u>&gt;&lt;/<b>span</b>&gt;Fanless&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-specs__item&quot;</u>&gt;&lt;<b>span</b> class=<u>&quot;tr-dot&quot;</u>&gt;&lt;/<b>span</b>&gt;24/7&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="dove-finisce-il-maiuscolo">Dove finisce il maiuscolo</h2>
+<p>Il maiuscolo è una voce, non una decorazione, e ne ha due sole:</p>
+<ol>
+<li><strong>La voce mono</strong> — eyebrow, etichette di campo, chip, comandi, tabs, quote, contatti. Dice &quot;questo lo scrive il programma&quot;: è un'etichetta che l'occhio scorre per orientarsi, non una frase che legge.
+</li>
+<li><strong>I titoli display</strong> <code>.tr-h1/.tr-h2/.tr-h3</code>, che aprono una sezione e si leggono una volta sola, in grande.
+</li>
+</ol>
+<p><strong>Fuori di lì si scrive in frase.</strong> Il maiuscolo toglie ascendenti e discendenti, cioè la sagoma con cui riconosciamo una parola senza compitarla; su un'etichetta breve è un prezzo che si paga volentieri, su un contenuto no. In particolare il <strong>titolo di una card sta in frase</strong>: è contenuto — il nome di un centro, di una misura — spesso è un nome proprio, e si rilegge decine di volte al giorno.</p>
+<p>Vale anche per gli elenchi. <strong><code>.tr-dotlist</code> è l'elenco tecnico</strong>: voci brevi — fino a quattro o cinque parole — specifiche, contatti, campi, in mono maiuscolo con il dot davanti. Tre voci come «software per la rilevazione automatica delle presenze del personale e il controllo accessi» in mono maiuscolo con tracking sono illeggibili: quello è un contenuto, e va nell'<strong>elenco in frase</strong> <code>.tr-list</code> — sans, corpo del body, dot piccolo allineato alla prima riga. Se una voce non sta su una riga di mono senza andare a capo, non è una specifica, è una frase.</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-dotlist">.tr-dotlist</button><button class="gettone" type="button" data-copia-testo="tr-list">.tr-list</button><button class="gettone" type="button" data-copia-testo="tr-numbered">.tr-numbered</button><button class="gettone" type="button" data-copia-testo="tr-numbered-list">.tr-numbered-list</button><button class="gettone" type="button" data-copia-testo="tr-numbered__body">.tr-numbered__body</button><button class="gettone" type="button" data-copia-testo="tr-numbered__title">.tr-numbered__title</button><button class="gettone" type="button" data-copia-testo="tr-numbered__title--caps">.tr-numbered__title--caps</button><button class="gettone" type="button" data-copia-testo="tr-specs">.tr-specs</button><button class="gettone" type="button" data-copia-testo="tr-specs__item">.tr-specs__item</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="eyebrow.html"><span>Prima</span><b>Eyebrow</b></a><a href="passi.html"><span>Continua con</span><b>Passi di processo</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-elenco-in-frase">Elenco in frase</a><a href="#esempio-elenco-tecnico">Elenco tecnico</a><a href="#esempio-voce-numerata">Voce numerata</a><a href="#esempio-linee-di-prodotto">Linee di prodotto</a><a href="#esempio-riga-di-specifiche">Riga di specifiche</a><a href="#dove-finisce-il-maiuscolo">Dove finisce il maiuscolo</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

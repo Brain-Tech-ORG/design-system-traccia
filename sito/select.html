@@ -1,0 +1,222 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select — La Traccia Design System</title>
+<meta name="description" content="La listbox affianca il select nativo, che resta a tenere il valore.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html" aria-current="page">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Controlli</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo"><em>Select</em></h1>
+  <p class="pagina__lead">La listbox affianca il select nativo, che resta a tenere il valore.</p>
+  <p class="pagina__file"><a href="../css/traccia.css" download title="Scarica css/traccia.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia.css</a><a href="../js/tr-select.js" download title="Scarica js/tr-select.js"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>js/tr-select.js</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-listbox">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Listbox</h3>
+    <p class="esempio__nota">Con segnaposto e voce disabilitata.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--stretto">
+<div class="tr-field tr-select tr-field--with-suffix">
+  <select class="tr-field__control" id="ds-coorte">
+    <option value="" disabled selected>Seleziona una coorte</option>
+    <option value="prev">Prevalenti</option>
+    <option value="inc">Incidenti</option>
+    <option value="tut">Tutti i pazienti</option>
+    <option value="na" disabled>Voce non disponibile</option>
+  </select>
+  <label class="tr-field__label" for="ds-coorte">Coorte</label>
+  <div class="tr-field__assist"><p class="tr-field__hint">Con segnaposto e voce disabilitata</p></div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field tr-select tr-field--with-suffix&quot;</u>&gt;
+  &lt;<b>select</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;ds-coorte&quot;</u>&gt;
+    &lt;<b>option</b> value=<u>&quot;&quot;</u> disabled selected&gt;Seleziona una coorte&lt;/<b>option</b>&gt;
+    &lt;<b>option</b> value=<u>&quot;prev&quot;</u>&gt;Prevalenti&lt;/<b>option</b>&gt;
+    &lt;<b>option</b> value=<u>&quot;inc&quot;</u>&gt;Incidenti&lt;/<b>option</b>&gt;
+    &lt;<b>option</b> value=<u>&quot;tut&quot;</u>&gt;Tutti i pazienti&lt;/<b>option</b>&gt;
+    &lt;<b>option</b> value=<u>&quot;na&quot;</u> disabled&gt;Voce non disponibile&lt;/<b>option</b>&gt;
+  &lt;/<b>select</b>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;ds-coorte&quot;</u>&gt;Coorte&lt;/<b>label</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;&lt;<b>p</b> class=<u>&quot;tr-field__hint&quot;</u>&gt;Con segnaposto e voce disabilitata&lt;/<b>p</b>&gt;&lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-con-ricerca">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Con ricerca</h3>
+    <p class="esempio__nota">Oltre dieci voci il campo di ricerca compare da solo.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--stretto">
+<div class="tr-field tr-select tr-field--with-suffix">
+  <select class="tr-field__control" id="ds-centro">
+    <option value="" disabled selected>Seleziona un centro</option>
+    <option>Basilicata &mdash; Matera, Ospedale Madonna delle Grazie</option>
+    <option>Basilicata &mdash; Potenza, Ospedale San Carlo</option>
+    <option>Puglia &mdash; Bari, Policlinico</option>
+    <option>Puglia &mdash; Altamura, Ospedale della Murgia</option>
+    <option>Puglia &mdash; Lecce, Vito Fazzi</option>
+    <option>Campania &mdash; Napoli, Cardarelli</option>
+    <option>Campania &mdash; Salerno, Ruggi d'Aragona</option>
+    <option>Emilia-Romagna &mdash; Parma, Maggiore</option>
+    <option>Lazio &mdash; Roma, Gemelli</option>
+    <option>Lombardia &mdash; Milano, Niguarda</option>
+    <option>Sicilia &mdash; Palermo, Civico</option>
+    <option>Sicilia &mdash; Caltanissetta, Sant'El&igrave;a</option>
+  </select>
+  <label class="tr-field__label" for="ds-centro">Centro referente</label>
+  <div class="tr-field__assist"><p class="tr-field__hint">Oltre 10 voci: la ricerca compare da sola</p></div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field tr-select tr-field--with-suffix&quot;</u>&gt;
+  &lt;<b>select</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;ds-centro&quot;</u>&gt;
+    &lt;<b>option</b> value=<u>&quot;&quot;</u> disabled selected&gt;Seleziona un centro&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Basilicata &amp;mdash; Matera, Ospedale Madonna delle Grazie&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Basilicata &amp;mdash; Potenza, Ospedale San Carlo&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Puglia &amp;mdash; Bari, Policlinico&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Puglia &amp;mdash; Altamura, Ospedale della Murgia&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Puglia &amp;mdash; Lecce, Vito Fazzi&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Campania &amp;mdash; Napoli, Cardarelli&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Campania &amp;mdash; Salerno, Ruggi d'Aragona&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Emilia-Romagna &amp;mdash; Parma, Maggiore&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Lazio &amp;mdash; Roma, Gemelli&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Lombardia &amp;mdash; Milano, Niguarda&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Sicilia &amp;mdash; Palermo, Civico&lt;/<b>option</b>&gt;
+    &lt;<b>option</b>&gt;Sicilia &amp;mdash; Caltanissetta, Sant'El&amp;igrave;a&lt;/<b>option</b>&gt;
+  &lt;/<b>select</b>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;ds-centro&quot;</u>&gt;Centro referente&lt;/<b>label</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;&lt;<b>p</b> class=<u>&quot;tr-field__hint&quot;</u>&gt;Oltre 10 voci: la ricerca compare da sola&lt;/<b>p</b>&gt;&lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="select">Select</h2>
+<p>Il menu di un <code>&lt;select&gt;</code> nativo lo disegna il sistema operativo: non è stilabile, in nessun browser. Dove serve il linguaggio del sistema anche dentro al menu, il select viene affiancato da una listbox costruita a parte (<code>.tr-select</code>).</p>
+<p><strong>Il <code>&lt;select&gt;</code> nativo però resta nel DOM ed è lui a tenere il valore.</strong> Si aggiorna e riemette <code>input</code> e <code>change</code>, quindi form nativi, reactive forms di Angular, <code>ngModel</code> e qualunque codice in ascolto continuano a funzionare senza sapere nulla di questo componente. Ed è anche il ripiego: finché la classe <code>.tr-select--ready</code> non c'è — script non caricato, errore, markup parziale — resta in campo il select nativo, funzionante. Non è una sostituzione, è un miglioramento progressivo.</p>
+<h3 id="il-comportamento-delle-voci">Il comportamento delle voci</h3>
+<p>La voce puntata dal mouse mostra un dot blu che entra da sinistra mentre l'etichetta scorre a destra. <strong>Si muovono solo <code>opacity</code> e <code>transform</code></strong>: la riga non cambia dimensione e non si sposta, quindi il puntatore non &quot;perde&quot; la voce che stava mirando. È il motivo per cui l'indentazione non si fa con <code>padding</code> o <code>width</code>, che sono la scelta istintiva ma fanno saltare la riga sotto il cursore.</p>
+<p>La voce attiva da tastiera usa lo stesso stato della voce puntata dal mouse (<code>.tr-select__option--active</code>), così le due navigazioni si somigliano invece di comportarsi in modo diverso. La voce scelta tiene dot ed etichetta indentata in modo permanente, in semibold.</p>
+<h3 id="ricerca-nelle-liste-lunghe">Ricerca nelle liste lunghe</h3>
+<p>Su un elenco lungo scorrere non basta, e la digitazione del select nativo cerca solo <strong>dall'inizio</strong> della voce: chi ha in testa &quot;Cardarelli&quot; non trova &quot;Campania — Napoli, Cardarelli&quot;. Oltre le <strong>10 voci</strong> il pannello mostra quindi un campo di ricerca che filtra su tutta l'etichetta. Sotto la soglia non compare: su cinque voci sarebbe solo un ostacolo in più.</p>
+<p>Si forza o si esclude con <code>data-tr-select-search=&quot;true|false&quot;</code> sul campo (<code>searchable</code> nella versione React).</p>
+<ul>
+<li><strong>Confronto tollerante</strong>: senza maiuscole e senza accenti. &quot;elia&quot; trova &quot;Sant'Elìa&quot;, &quot;citta&quot; trova &quot;Citta'&quot;.
+</li>
+<li><strong>Il fuoco entra nel campo</strong>: si apre e si digita, senza un secondo gesto. Frecce, <code>Home</code>/<code>End</code> e <code>Invio</code> continuano a valere mentre si scrive, quindi non serve uscire dal campo per scegliere.
+</li>
+<li><strong>Conteggio</strong> delle voci rimaste, in mono, con <code>aria-live=&quot;polite&quot;</code>.
+</li>
+<li><strong>Nessun risultato</strong> ha una riga dedicata, non un pannello vuoto.
+</li>
+<li>Le voci escluse ricevono l'attributo <code>hidden</code>: restano nel DOM ma fuori dall'albero di accessibilità, così uno screen reader legge solo ciò che si vede. Attenzione: <code>.tr-select__option</code> ha un <code>display</code> esplicito, che batte la regola <code>[hidden]</code> del browser — il foglio la ridichiara apposta.
+</li>
+</ul>
+<p>Con la ricerca <strong>il combobox è il campo di testo</strong>, non più il trigger: due elementi che dichiarano lo stesso ruolo confonderebbero gli screen reader. Il trigger resta un bottone con <code>aria-haspopup=&quot;listbox&quot;</code>, e <code>aria-activedescendant</code> passa al campo.</p>
+<h3 id="variante-compatta">Variante compatta</h3>
+<p>I filtri che vivono dentro una barra non sono campi di form: non hanno attorno lo spazio di un'etichetta flottante né di una riga di servizio, e un campo da 56px li sfonda. <code>.tr-field--compact</code> (con <code>.tr-select--compact</code> per il select) abbassa il campo a 40px, toglie l'etichetta interna e la riga di servizio.</p>
+<p>L'etichetta <strong>resta comunque nel markup</strong>: o scritta di fianco al campo, o resa con <code>.tr-sr-only</code> per le sole tecnologie assistive. Un filtro senza etichetta è muto per chi non lo vede.</p>
+<p>Attenzione a non annidarla in un contenitore già bordato: il campo porta il proprio filetto e i due bordi si sommano.</p>
+<h3 id="gruppi-di-opzioni">Gruppi di opzioni</h3>
+<p><code>&lt;optgroup&gt;</code> nel select nativo, <code>group</code> sulla voce nella versione React. Le voci dello stesso gruppo vanno tenute contigue. Il gruppo è reso con un <code>&lt;ul role=&quot;group&quot;&gt;</code> annidato — è così che ARIA ammette di raggruppare dentro una listbox — e l'intestazione è un'etichetta tecnica, quindi mono maiuscola.</p>
+<p>Serve quando la stessa etichetta ricorre con significati diversi: &quot;Medico&quot; sotto &quot;Registro Biopsie&quot; e &quot;Medico&quot; sotto &quot;Registro Dialisi&quot; sono due ruoli distinti, e senza l'intestazione del gruppo diventano indistinguibili.</p>
+<h3 id="struttura">Struttura</h3>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field tr-select tr-field--with-suffix&quot;</u> data-open=<u>&quot;false&quot;</u>&gt;
+  &lt;<b>select</b> class=<u>&quot;tr-field__control tr-select__native&quot;</u> id=<u>&quot;coorte&quot;</u>&gt;…&lt;/<b>select</b>&gt;
+  &lt;<b>button</b> class=<u>&quot;tr-field__control tr-select__trigger&quot;</u> role=<u>&quot;combobox&quot;</u>
+          aria-haspopup=<u>&quot;listbox&quot;</u> aria-expanded=<u>&quot;false&quot;</u> aria-controls=<u>&quot;coorte-listbox&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-select__value&quot;</u>&gt;Prevalenti&lt;/<b>span</b>&gt;
+  &lt;/<b>button</b>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;coorte-trigger&quot;</u>&gt;Coorte&lt;/<b>label</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-field__suffix tr-select__chevron&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;<i>&lt;!-- chevron --&gt;</i>&lt;/<b>span</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-select__panel&quot;</u>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-select__search&quot;</u>&gt;<i>&lt;!-- solo oltre le 10 voci --&gt;</i>&lt;/<b>div</b>&gt;
+    &lt;<b>ul</b> class=<u>&quot;tr-select__list&quot;</u> id=<u>&quot;coorte-listbox&quot;</u> role=<u>&quot;listbox&quot;</u>&gt;
+      &lt;<b>li</b> class=<u>&quot;tr-select__option&quot;</u> role=<u>&quot;option&quot;</u> aria-selected=<u>&quot;true&quot;</u>&gt;
+      &lt;<b>span</b> class=<u>&quot;tr-select__dot&quot;</u>&gt;&lt;/<b>span</b>&gt;
+      &lt;<b>span</b> class=<u>&quot;tr-select__option-label&quot;</u>&gt;Prevalenti&lt;/<b>span</b>&gt;
+    &lt;/<b>li</b>&gt;
+    &lt;/<b>ul</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;&lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<p><code>.tr-select</code> sta <strong>sul contenitore del campo</strong>, non su un elemento interno: è da lì che l'etichetta flottante e lo stato di errore raggiungono il trigger.</p>
+<h3 id="uso-per-framework">Uso per framework</h3>
+<p><strong>HTML semplice, Angular, Vue, Svelte</strong> — l'enhancer costruisce trigger e pannello a partire dal solo <code>&lt;select&gt;</code>:</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-field tr-select tr-field--with-suffix&quot;</u>&gt;
+  &lt;<b>select</b> class=<u>&quot;tr-field__control&quot;</u> id=<u>&quot;coorte&quot;</u> [formControl]=<u>&quot;coorte&quot;</u>&gt;
+    &lt;<b>option</b> value=<u>&quot;&quot;</u> disabled selected&gt;Seleziona una coorte&lt;/<b>option</b>&gt;
+    &lt;<b>option</b> value=<u>&quot;prev&quot;</u>&gt;Prevalenti&lt;/<b>option</b>&gt;
+  &lt;/<b>select</b>&gt;
+  &lt;<b>label</b> class=<u>&quot;tr-field__label&quot;</u> for=<u>&quot;coorte&quot;</u>&gt;Coorte&lt;/<b>label</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-field__assist&quot;</u>&gt;&lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;
+
+&lt;<b>script</b> src=<u>&quot;js/tr-select.js&quot;</u>&gt;&lt;/<b>script</b>&gt;
+&lt;<b>script</b>&gt;TrSelect.enhanceAll();&lt;/<b>script</b>&gt;</code></pre></div>
+<p>In Angular va chiamato in <code>ngAfterViewInit</code> sul sottoalbero del componente (<code>TrSelect.enhanceAll(this.host.nativeElement)</code>), e <code>destroy()</code> in <code>ngOnDestroy</code>. Dopo aver cambiato le <code>&lt;option&gt;</code> a runtime serve <code>sync()</code>.</p>
+<p><strong>React / Next</strong> — l'enhancer <strong>non</strong> va usato: la scrittura diretta su <code>.value</code> non attraversa il value tracker di React e un componente controllato non se ne accorgerebbe. Là si scrive un componente che rende le stesse classi e gli stessi attributi ARIA, con lo stato tenuto da React. Il contratto condiviso è il markup, non il file JS.</p>
+<p>Attenzione, in React, al <code>&lt;select&gt;</code> nascosto: se il valore corrente è la stringa vuota e fra le <code>&lt;option&gt;</code> non ce n'è una di valore vuoto, il browser ripiega sulla prima voce e il nativo finisce per dire una cosa diversa dallo stato del componente — con il risultato che un invio nativo del form manderebbe un valore che l'utente non ha mai scelto.</p>
+<h3 id="tastiera">Tastiera</h3>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Tasto</th><th scope="col">Effetto</th></tr></thead><tbody>
+<tr><td><code>↓</code> / <code>↑</code></td><td>Apre il pannello; a pannello aperto sposta la voce attiva, saltando le disabilitate</td></tr>
+<tr><td><code>Home</code> / <code>End</code></td><td>Prima / ultima voce selezionabile</td></tr>
+<tr><td><code>Invio</code> / <code>Spazio</code></td><td>Apre, oppure conferma la voce attiva</td></tr>
+<tr><td><code>Esc</code></td><td>Chiude senza scegliere</td></tr>
+<tr><td><code>Tab</code></td><td>Chiude e prosegue</td></tr>
+<tr><td>lettere</td><td>Salta alla voce che inizia così, come nel select nativo</td></tr>
+</tbody></table></div>
+<h3 id="dettagli">Dettagli</h3>
+<ul>
+<li><strong>Apertura verso l'alto</strong>: se sotto il trigger non c'è spazio, il pannello si apre in su (<code>data-drop=&quot;up&quot;</code>). Deciso all'apertura, sulla posizione reale.
+</li>
+<li><strong>Segnaposto</strong>: una <code>&lt;option&gt;</code> disabilitata di valore vuoto resta visibile nel pannello, come nel select nativo, ma senza dot né indentazione — non è una scelta. All'apertura la voce attiva parte dalla prima realmente selezionabile.
+</li>
+<li><strong>Liste lunghe</strong>: il pannello scorre (max 268px) e la voce attiva resta in vista.
+</li>
+<li><strong>Nessun listener globale permanente</strong>: quelli sul documento esistono solo mentre un pannello è aperto e vengono rimossi alla chiusura.
+</li>
+</ul>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-select">.tr-select</button><button class="gettone" type="button" data-copia-testo="tr-select--compact">.tr-select--compact</button><button class="gettone" type="button" data-copia-testo="tr-select--ready">.tr-select--ready</button><button class="gettone" type="button" data-copia-testo="tr-select__chevron">.tr-select__chevron</button><button class="gettone" type="button" data-copia-testo="tr-select__count">.tr-select__count</button><button class="gettone" type="button" data-copia-testo="tr-select__dot">.tr-select__dot</button><button class="gettone" type="button" data-copia-testo="tr-select__empty">.tr-select__empty</button><button class="gettone" type="button" data-copia-testo="tr-select__group">.tr-select__group</button><button class="gettone" type="button" data-copia-testo="tr-select__group-items">.tr-select__group-items</button><button class="gettone" type="button" data-copia-testo="tr-select__group-wrap">.tr-select__group-wrap</button><button class="gettone" type="button" data-copia-testo="tr-select__list">.tr-select__list</button><button class="gettone" type="button" data-copia-testo="tr-select__native">.tr-select__native</button><button class="gettone" type="button" data-copia-testo="tr-select__option">.tr-select__option</button><button class="gettone" type="button" data-copia-testo="tr-select__option--active">.tr-select__option--active</button><button class="gettone" type="button" data-copia-testo="tr-select__option-label">.tr-select__option-label</button><button class="gettone" type="button" data-copia-testo="tr-select__panel">.tr-select__panel</button><button class="gettone" type="button" data-copia-testo="tr-select__search">.tr-select__search</button><button class="gettone" type="button" data-copia-testo="tr-select__search-icon">.tr-select__search-icon</button><button class="gettone" type="button" data-copia-testo="tr-select__search-input">.tr-select__search-input</button><button class="gettone" type="button" data-copia-testo="tr-select__separator">.tr-select__separator</button><button class="gettone" type="button" data-copia-testo="tr-select__trigger">.tr-select__trigger</button><button class="gettone" type="button" data-copia-testo="tr-select__value">.tr-select__value</button><button class="gettone" type="button" data-copia-testo="tr-select__value--placeholder">.tr-select__value--placeholder</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="campo.html"><span>Prima</span><b>Campo</b></a><a href="interruttore.html"><span>Continua con</span><b>Interruttore</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-listbox">Listbox</a><a href="#esempio-con-ricerca">Con ricerca</a><a href="#select">Select</a><a href="#il-comportamento-delle-voci" class="indice__sotto">Il comportamento delle voci</a><a href="#ricerca-nelle-liste-lunghe" class="indice__sotto">Ricerca nelle liste lunghe</a><a href="#variante-compatta" class="indice__sotto">Variante compatta</a><a href="#gruppi-di-opzioni" class="indice__sotto">Gruppi di opzioni</a><a href="#struttura" class="indice__sotto">Struttura</a><a href="#uso-per-framework" class="indice__sotto">Uso per framework</a><a href="#tastiera" class="indice__sotto">Tastiera</a><a href="#dettagli" class="indice__sotto">Dettagli</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

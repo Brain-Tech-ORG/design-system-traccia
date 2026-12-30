@@ -1,0 +1,180 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card — La Traccia Design System</title>
+<meta name="description" content="Né bordo né ombra: la separa il piano su cui poggia.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html" aria-current="page">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Contenuto</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo"><em>Card</em></h1>
+  <p class="pagina__lead">Né bordo né ombra: la separa il piano su cui poggia.</p>
+  <p class="pagina__file"><a href="../css/traccia.css" download title="Scarica css/traccia.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia.css</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-con-testa-e-azioni">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Con testa e azioni</h3>
+  </div>
+  <div class="esempio__palco esempio__palco--paper">
+<div class="tr-card">
+  <div class="tr-card__head">
+    <div>
+      <h3 class="tr-card__title">Biopsie <em>2025</em></h3>
+      <p class="tr-card__sub">Schede raccolte nell'anno di riferimento.</p>
+    </div>
+    <span class="tr-card__aside">1.284</span>
+  </div>
+  <p class="tr-body" style="font-size:14px">Contenuto della card.</p>
+  <div class="tr-card__foot">
+    <button class="tr-btn tr-btn--quiet" type="button">Dettagli</button>
+    <button class="tr-btn tr-btn--primary" type="button">Nuova scheda</button>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-card&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-card__head&quot;</u>&gt;
+    &lt;<b>div</b>&gt;
+      &lt;<b>h3</b> class=<u>&quot;tr-card__title&quot;</u>&gt;Biopsie &lt;<b>em</b>&gt;2025&lt;/<b>em</b>&gt;&lt;/<b>h3</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-card__sub&quot;</u>&gt;Schede raccolte nell'anno di riferimento.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-card__aside&quot;</u>&gt;1.284&lt;/<b>span</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>p</b> class=<u>&quot;tr-body&quot;</u> style=<u>&quot;font-size:14px&quot;</u>&gt;Contenuto della card.&lt;/<b>p</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-card__foot&quot;</u>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--quiet&quot;</u> type=<u>&quot;button&quot;</u>&gt;Dettagli&lt;/<b>button</b>&gt;
+    &lt;<b>button</b> class=<u>&quot;tr-btn tr-btn--primary&quot;</u> type=<u>&quot;button&quot;</u>&gt;Nuova scheda&lt;/<b>button</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-cliccabile">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Cliccabile</h3>
+    <p class="esempio__nota">All'hover il filetto cresce da sinistra lungo il bordo inferiore.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--paper">
+<a class="tr-card tr-card--action" href="#">
+  <div class="tr-card__head tr-card__head--bare">
+    <h3 class="tr-card__title">Card <em>cliccabile</em></h3>
+  </div>
+  <p class="tr-body" style="font-size:14px">All'hover il filetto cresce da sinistra lungo il bordo inferiore, e il titolo si scurisce.</p>
+</a>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>a</b> class=<u>&quot;tr-card tr-card--action&quot;</u> href=<u>&quot;#&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-card__head tr-card__head--bare&quot;</u>&gt;
+    &lt;<b>h3</b> class=<u>&quot;tr-card__title&quot;</u>&gt;Card &lt;<b>em</b>&gt;cliccabile&lt;/<b>em</b>&gt;&lt;/<b>h3</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>p</b> class=<u>&quot;tr-body&quot;</u> style=<u>&quot;font-size:14px&quot;</u>&gt;All'hover il filetto cresce da sinistra lungo il bordo inferiore, e il titolo si scurisce.&lt;/<b>p</b>&gt;
+&lt;/<b>a</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-scelta">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Scelta</h3>
+    <p class="esempio__nota">La scelta corrente prende il fianco sinistro.</p>
+  </div>
+  <div class="esempio__palco esempio__palco--paper">
+<button class="tr-card tr-card--action" type="button" aria-pressed="true" style="text-align:left">
+  <div class="tr-card__head tr-card__head--bare">
+    <h3 class="tr-card__title">Card <em>scelta</em></h3>
+  </div>
+  <p class="tr-body" style="font-size:14px">La scelta prende il fianco sinistro: sotto vuol dire "ci sei sopra", a sinistra vuol dire "è questa".</p>
+</button>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>button</b> class=<u>&quot;tr-card tr-card--action&quot;</u> type=<u>&quot;button&quot;</u> aria-pressed=<u>&quot;true&quot;</u> style=<u>&quot;text-align:left&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-card__head tr-card__head--bare&quot;</u>&gt;
+    &lt;<b>h3</b> class=<u>&quot;tr-card__title&quot;</u>&gt;Card &lt;<b>em</b>&gt;scelta&lt;/<b>em</b>&gt;&lt;/<b>h3</b>&gt;
+  &lt;/<b>div</b>&gt;
+  &lt;<b>p</b> class=<u>&quot;tr-body&quot;</u> style=<u>&quot;font-size:14px&quot;</u>&gt;La scelta prende il fianco sinistro: sotto vuol dire &quot;ci sei sopra&quot;, a sinistra vuol dire &quot;è questa&quot;.&lt;/<b>p</b>&gt;
+&lt;/<b>button</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-vuota">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Vuota</h3>
+  </div>
+  <div class="esempio__palco esempio__palco--paper">
+<div class="tr-card">
+  <p class="tr-card__empty">Nessun dato per questo periodo</p>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-card&quot;</u>&gt;
+  &lt;<b>p</b> class=<u>&quot;tr-card__empty&quot;</u>&gt;Nessun dato per questo periodo&lt;/<b>p</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="card">Card</h2>
+<p>Prima di mettere una card, chiedersi se bastano un filetto e un po' di spazio: il sistema preferisce i layout aperti, e la maggior parte di ciò che viene chiamato &quot;card&quot; è in realtà una sezione di pagina. La card serve dove un gruppo di contenuti è davvero <strong>un'unità</strong> — una scheda, un pannello, un riepilogo.</p>
+<p>Quando serve, <strong>non ha né bordo né ombra</strong>: la separa il piano su cui poggia — la pagina è neutra, la card è bianca. Vedi <a href="colore.html#superfici">Superfici</a>.</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Cosa non ha</th><th scope="col">Perché</th></tr></thead><tbody>
+<tr><td>Bordo</td><td>Se serve un bordo per vederla, non è sul piano giusto</td></tr>
+<tr><td>Ombra</td><td>Il sistema non ha profondità da simulare</td></tr>
+<tr><td>Raggio</td><td>Le superfici dell'interfaccia sono a spigolo vivo</td></tr>
+</tbody></table></div>
+<h3 id="parti">Parti</h3>
+<p><code>__head</code> (con <code>--bare</code> per toglierne il filetto), <code>__title</code> — Archivo <strong>in frase</strong>, con la parola chiave in blu tramite <code>&lt;em&gt;</code> come i titoli di sezione; il maiuscolo qui apparterrebbe alla voce sbagliata, <a href="tipografia.html#dove-finisce-il-maiuscolo">vedi sopra</a> — <code>__sub</code>, <code>__aside</code> per il metadato in coda, <code>__foot</code> per le azioni, <code>__empty</code> per lo stato vuoto: mono, centrato, senza illustrazioni.</p>
+<p><code>.tr-card-grid</code> dispone più card con una spaziatura coerente, senza margini sui singoli elementi.</p>
+<h3 id="varianti">Varianti</h3>
+<p><code>--plain</code> riporta la card sul piano della pagina, togliendole la superficie: è la scelta giusta per i blocchi impilati, dove a dividere bastano lo spazio e i filetti che il contenuto ha già.</p>
+<p><code>--action</code> rende la card cliccabile. Non avendo bordo da tingere, il richiamo è lo stesso delle azioni: <strong>un filetto che cresce da sinistra</strong> lungo il bordo inferiore, e il titolo si scurisce. Nessun sollevamento — un'ombra che cresce simulerebbe una profondità che il sistema non ha.</p>
+<h4 id="card-scelta">Card scelta</h4>
+<p>In una fila di card che si escludono a vicenda, una dev'essere riconoscibile come la scelta corrente. <strong>Non si tinge il fondo e non si accende un bordo</strong>: la card non ne ha, e una classe come <code>border-brand-500</code> su una superficie con <code>border: 0</code> non dipinge niente — è l'errore più facile da commettere qui, perché il codice sembra giusto.</p>
+<p>La scelta prende <strong>il fianco sinistro</strong>: filetto pieno da 3px in <code>brand/500</code>, titolo in <code>brand/700</code>. Il bordo inferiore è già impegnato dall'hover, e i due segni non possono stare sullo stesso lato — uno coprirebbe l'altro, e a distinguerli resterebbe una sfumatura di blu. Così invece si leggono per posizione: <strong>sotto</strong> vuol dire &quot;ci sei sopra col mouse&quot;, <strong>a sinistra</strong> vuol dire &quot;è questa&quot;.</p>
+<p>È lo stesso gesto dell'avviso in linea, ed è l'unico segno presente a riposo: in una fila di quattro card la scelta si trova subito, senza confrontarle.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>button</b> class=<u>&quot;tr-card tr-card--action&quot;</u> aria-pressed=<u>&quot;true&quot;</u>&gt;…&lt;/<b>button</b>&gt;
+&lt;<b>a</b> class=<u>&quot;tr-card tr-card--action&quot;</u> aria-current=<u>&quot;true&quot;</u>&gt;…&lt;/<b>a</b>&gt;
+&lt;<b>div</b> class=<u>&quot;tr-card tr-card--action is-selected&quot;</u>&gt;…&lt;/<b>div</b>&gt;</code></pre></div>
+<p>Si dichiara con <code>aria-pressed</code> su un <code>&lt;button&gt;</code>, <code>aria-current</code> su un <code>&lt;a&gt;</code>, o <code>.is-selected</code> dove non c'è semantica da esprimere. Anche qui lo stato passa dall'attributo e non da una classe di comodo: <strong>niente pallino, niente spunta appesa a destra</strong> — un segno staccato dal contenuto si legge come decorazione, non come stato.</p>
+<h3 id="gruppi-di-opzioni-non-usare-fieldsetlegend">Gruppi di opzioni: non usare <code>&lt;fieldset&gt;</code>/<code>&lt;legend&gt;</code></h3>
+<p>Il gruppo di radio o checkbox va reso con <code>&lt;div role=&quot;group&quot;&gt;</code> e un'etichetta collegata da <code>aria-labelledby</code>. Il legame per le tecnologie assistive è lo stesso di <code>&lt;fieldset&gt;</code>/<code>&lt;legend&gt;</code>, ma <code>&lt;legend&gt;</code> ha regole di rendering tutte sue dentro un <code>&lt;fieldset&gt;</code> e non si comporta come un normale blocco: qualunque tentativo di dargli un margine affidabile ne rompe il flusso, e dentro una griglia le opzioni finiscono per scavalcare la colonna accanto.</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-card">.tr-card</button><button class="gettone" type="button" data-copia-testo="tr-card--action">.tr-card--action</button><button class="gettone" type="button" data-copia-testo="tr-card--plain">.tr-card--plain</button><button class="gettone" type="button" data-copia-testo="tr-card-grid">.tr-card-grid</button><button class="gettone" type="button" data-copia-testo="tr-card__aside">.tr-card__aside</button><button class="gettone" type="button" data-copia-testo="tr-card__empty">.tr-card__empty</button><button class="gettone" type="button" data-copia-testo="tr-card__foot">.tr-card__foot</button><button class="gettone" type="button" data-copia-testo="tr-card__head">.tr-card__head</button><button class="gettone" type="button" data-copia-testo="tr-card__head--bare">.tr-card__head--bare</button><button class="gettone" type="button" data-copia-testo="tr-card__sub">.tr-card__sub</button><button class="gettone" type="button" data-copia-testo="tr-card__title">.tr-card__title</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="passi.html"><span>Prima</span><b>Passi di processo</b></a><a href="chip.html"><span>Continua con</span><b>Chip</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-con-testa-e-azioni">Con testa e azioni</a><a href="#esempio-cliccabile">Cliccabile</a><a href="#esempio-scelta">Scelta</a><a href="#esempio-vuota">Vuota</a><a href="#card">Card</a><a href="#parti" class="indice__sotto">Parti</a><a href="#varianti" class="indice__sotto">Varianti</a><a href="#gruppi-di-opzioni-non-usare-fieldsetlegend" class="indice__sotto">Gruppi di opzioni: non usare &lt;fieldset&gt;/&lt;legend&gt;</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

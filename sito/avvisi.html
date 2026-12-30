@@ -1,0 +1,311 @@
+<!doctype html>
+<!-- Generato da tools/sito/build.mjs: non modificare a mano. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avvisi e stati — La Traccia Design System</title>
+<meta name="description" content="Il messaggio che resta in pagina e l'indicatore compatto.">
+<link rel="icon" href="../assets/logo-traccia-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/traccia-fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/traccia.css">
+<link rel="stylesheet" href="../css/traccia-icons.css">
+<link rel="stylesheet" href="../css/traccia-states.css">
+<link rel="stylesheet" href="../css/traccia-categories.css">
+<link rel="stylesheet" href="../css/traccia-time.css">
+<link rel="stylesheet" href="../sito/risorse/sito.css">
+</head>
+<body class="tr-page sito " data-base="../">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="lato" id="lato">
+  <div class="lato__testa">
+    <a class="tr-brandmark" href="../index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
+    <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <button class="cerca-apri" type="button" data-cerca><span class="tr-icon tr-icon--search" aria-hidden="true"></span><span>Cerca</span><kbd>/</kbd></button>
+  <nav class="menu" id="menu" aria-label="Sezioni"><div class="menu__gruppo"><p class="menu__titolo">Introduzione</p><a href="per-iniziare.html">Per iniziare</a><a href="repository.html">Struttura e sito</a></div><div class="menu__gruppo"><p class="menu__titolo">Documenti</p><a href="documenti.html">Archivio</a><a href="modelli.html">Modelli da scaricare</a><a href="firma-email.html">Firma email</a><a href="regole-documenti.html">Regole dei documenti</a></div><div class="menu__gruppo"><p class="menu__titolo">Fondamenti</p><a href="marca.html">Marca</a><a href="colore.html">Colore</a><a href="categorie.html">Scala categoriale</a><a href="tipografia.html">Tipografia</a><a href="geometria.html">Geometria</a><a href="icone.html">Icone</a><a href="movimento.html">Movimento</a><a href="token.html">Tutti i token</a></div><div class="menu__gruppo"><p class="menu__titolo">Componenti</p><a href="componenti.html">Tutti i componenti</a><a href="testata.html">Testata</a><a href="introduttivo.html">Blocco introduttivo</a><a href="footer.html">Footer</a><a href="login.html">Pagina di accesso</a><a href="eyebrow.html">Eyebrow</a><a href="elenchi.html">Elenchi</a><a href="passi.html">Passi di processo</a><a href="card.html">Card</a><a href="chip.html">Chip</a><a href="tabella-dati.html">Tabella dati</a><a href="cifra.html">Cifra e dati</a><a href="cronologia.html">Cronologia</a><a href="cronoprogramma.html">Cronoprogramma</a><a href="disegno-tecnico.html">Disegno tecnico</a><a href="azioni.html">Azioni</a><a href="campo.html">Campo</a><a href="select.html">Select</a><a href="interruttore.html">Interruttore</a><a href="tabs.html">Tabs</a><a href="avvisi.html" aria-current="page">Avvisi e stati</a><a href="toast.html">Messaggio transitorio</a><a href="spinner.html">Spinner</a></div><div class="menu__gruppo"><p class="menu__titolo">Risorse</p><a href="download.html">Download</a></div></nav>
+</header>
+<div class="corpo">
+<main class="pagina" id="contenuto">
+  <div class="tr-eyebrow"><span class="tr-eyebrow__label">Componenti · Riscontri</span><span class="tr-eyebrow__line"></span></div>
+  <h1 class="tr-h1 pagina__titolo">Avvisi e <em>stati</em></h1>
+  <p class="pagina__lead">Il messaggio che resta in pagina e l'indicatore compatto.</p>
+  <p class="pagina__file"><a href="../css/traccia-states.css" download title="Scarica css/traccia-states.css"><span class="tr-icon tr-icon--file tr-icon--sm" aria-hidden="true"></span>css/traccia-states.css</a></p>
+<div class="esempi">
+<section class="esempio" id="esempio-informazione">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Informazione</h3>
+  </div>
+  <div class="esempio__palco">
+<div class="tr-notice tr-notice--info" role="status">
+  <span class="tr-notice__icon" aria-hidden="true"></span>
+  <div class="tr-notice__content">
+    <p class="tr-notice__title">Informazione</p>
+    <p class="tr-notice__body">I dati sono aggiornati alle 14:32.</p>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-notice tr-notice--info&quot;</u> role=<u>&quot;status&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-notice__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-notice__content&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__title&quot;</u>&gt;Informazione&lt;/<b>p</b>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__body&quot;</u>&gt;I dati sono aggiornati alle 14:32.&lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-esito-positivo">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Esito positivo</h3>
+  </div>
+  <div class="esempio__palco">
+<div class="tr-notice tr-notice--success" role="status">
+  <span class="tr-notice__icon" aria-hidden="true"></span>
+  <div class="tr-notice__content">
+    <p class="tr-notice__title">Operazione completata</p>
+    <p class="tr-notice__body">La configurazione è stata salvata correttamente.</p>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-notice tr-notice--success&quot;</u> role=<u>&quot;status&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-notice__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-notice__content&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__title&quot;</u>&gt;Operazione completata&lt;/<b>p</b>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__body&quot;</u>&gt;La configurazione è stata salvata correttamente.&lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-attenzione-con-fondo">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Attenzione, con fondo</h3>
+  </div>
+  <div class="esempio__palco">
+<div class="tr-notice tr-notice--warning tr-notice--tint" role="status">
+  <span class="tr-notice__icon" aria-hidden="true"></span>
+  <div class="tr-notice__content">
+    <p class="tr-notice__title">Attenzione</p>
+    <p class="tr-notice__body">La sincronizzazione è in ritardo di 12 minuti.</p>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-notice tr-notice--warning tr-notice--tint&quot;</u> role=<u>&quot;status&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-notice__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-notice__content&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__title&quot;</u>&gt;Attenzione&lt;/<b>p</b>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__body&quot;</u>&gt;La sincronizzazione è in ritardo di 12 minuti.&lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-errore-bloccante-pieno">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Errore bloccante, pieno</h3>
+  </div>
+  <div class="esempio__palco">
+<div class="tr-notice tr-notice--danger tr-notice--solid" role="alert">
+  <span class="tr-notice__icon" aria-hidden="true"></span>
+  <div class="tr-notice__content">
+    <p class="tr-notice__title">Errore bloccante</p>
+    <p class="tr-notice__body">Impossibile completare l'operazione richiesta.</p>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-notice tr-notice--danger tr-notice--solid&quot;</u> role=<u>&quot;alert&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-notice__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-notice__content&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__title&quot;</u>&gt;Errore bloccante&lt;/<b>p</b>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__body&quot;</u>&gt;Impossibile completare l'operazione richiesta.&lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-allarme-critico">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Allarme critico</h3>
+  </div>
+  <div class="esempio__palco">
+<div class="tr-notice tr-notice--alarm" role="alert" aria-live="assertive">
+  <span class="tr-notice__icon" aria-hidden="true"></span>
+  <div class="tr-notice__content">
+    <p class="tr-notice__title">Allarme critico</p>
+    <p class="tr-notice__body">Servizio non raggiungibile. È richiesto un intervento immediato.</p>
+  </div>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-notice tr-notice--alarm&quot;</u> role=<u>&quot;alert&quot;</u> aria-live=<u>&quot;assertive&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-notice__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-notice__content&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__title&quot;</u>&gt;Allarme critico&lt;/<b>p</b>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__body&quot;</u>&gt;Servizio non raggiungibile. È richiesto un intervento immediato.&lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section>
+
+<section class="esempio" id="esempio-indicatori-compatti">
+  <div class="esempio__testa">
+    <h3 class="esempio__titolo">Indicatori compatti</h3>
+    <p class="esempio__nota">Pallino e parola insieme: il colore non è mai l'unico segnale.</p>
+  </div>
+  <div class="esempio__palco">
+<div style="display:flex; flex-wrap:wrap; gap:20px 32px">
+  <span class="tr-status tr-status--info">Informativo</span>
+  <span class="tr-status tr-status--success">Operativo</span>
+  <span class="tr-status tr-status--warning">Degradato</span>
+  <span class="tr-status tr-status--danger">Errore</span>
+  <span class="tr-status tr-status--critical">Allarme</span>
+</div>
+  </div>
+  <details class="esempio__codice">
+    <summary><span>Codice</span></summary>
+    <div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> style=<u>&quot;display:flex; flex-wrap:wrap; gap:20px 32px&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-status tr-status--info&quot;</u>&gt;Informativo&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-status tr-status--success&quot;</u>&gt;Operativo&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-status tr-status--warning&quot;</u>&gt;Degradato&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-status tr-status--danger&quot;</u>&gt;Errore&lt;/<b>span</b>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-status tr-status--critical&quot;</u>&gt;Allarme&lt;/<b>span</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+  </details>
+</section></div><section class="blocco prosa"><h2 id="colori-semantici-per-le-interfacce">Colori semantici per le interfacce</h2>
+<p><img src="../assets/palette-stati-ui.svg" alt="Palette semantica UI La Traccia"></p>
+<p>Il blu <code>#4194d7</code> resta il colore identitario de <strong>La Traccia</strong>. Le interfacce software possono affiancargli colori complementari solo quando il colore comunica uno stato reale del sistema. Non sono una seconda palette di marca e non vanno usati per decorare schermate, brochure, slide o materiale stampato.</p>
+<h3 id="ruoli">Ruoli</h3>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Stato</th><th scope="col">Base</th><th scope="col">Scopo</th></tr></thead><tbody>
+<tr><td><code>info</code></td><td><code>#2f7ab8</code></td><td>Informazione neutra, suggerimento, aggiornamento non problematico</td></tr>
+<tr><td><code>success</code></td><td><code>#2f6b45</code></td><td>Operazione completata, servizio regolare, verifica superata</td></tr>
+<tr><td><code>warning</code></td><td><code>#99631d</code></td><td>Attenzione richiesta; rischio o anomalia non ancora bloccante</td></tr>
+<tr><td><code>danger</code></td><td><code>#a53a3a</code></td><td>Errore, fallimento o condizione che impedisce di proseguire</td></tr>
+<tr><td><code>critical</code></td><td><code>#702525</code></td><td>Allarme ad alta priorità che richiede intervento immediato</td></tr>
+</tbody></table></div>
+<p><code>info</code> riusa il blu di marca in una tinta più scura e accessibile. <code>critical</code> non introduce un nuovo hue: è una versione più scura della famiglia rossa, riservata agli allarmi veri.</p>
+<h3 id="famiglie-di-token">Famiglie di token</h3>
+<p>Ogni stato dispone di cinque livelli:</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Suffisso</th><th scope="col">Uso</th></tr></thead><tbody>
+<tr><td>nessuno</td><td>Testo, icona e superficie piena con testo bianco</td></tr>
+<tr><td><code>-dark</code></td><td>Hover, pressione o enfasi superiore</td></tr>
+<tr><td><code>-tint</code></td><td>Fondo leggero per messaggi persistenti</td></tr>
+<tr><td><code>-tint-2</code></td><td>Fondo più evidente</td></tr>
+<tr><td><code>-border</code></td><td>Filetti, separatori e bordi semantici</td></tr>
+</tbody></table></div>
+<p>Esempio:</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>color: var(--tr-state-warning);
+background: var(--tr-state-warning-tint);
+border-color: var(--tr-state-warning-border);</code></pre></div>
+<p>I token CSS sono in <a href="../tokens/tokens.css"><code>tokens/tokens.css</code></a>; la versione strutturata è in <a href="../tokens/tokens.json"><code>tokens/tokens.json</code></a>.</p>
+<h3 id="contrasto">Contrasto</h3>
+<p>I colori base sono stati scelti per raggiungere almeno il rapporto WCAG AA <code>4.5:1</code> con il bianco per testo normale su superfici piene.</p>
+<div class="prosa__tabella" tabindex="0"><table><thead><tr><th scope="col">Stato</th><th scope="col">Testo bianco su base</th></tr></thead><tbody>
+<tr><td><code>info</code></td><td><code>4.57:1</code></td></tr>
+<tr><td><code>success</code></td><td><code>6.34:1</code></td></tr>
+<tr><td><code>warning</code></td><td><code>5.05:1</code></td></tr>
+<tr><td><code>danger</code></td><td><code>6.43:1</code></td></tr>
+<tr><td><code>critical</code></td><td><code>10.60:1</code></td></tr>
+</tbody></table></div>
+<p>Sui fondi <code>*-tint</code> usare normalmente <code>--tr-ink-900</code> o <code>--tr-ink-600</code>. Il colore semantico resta su icona, titolo e filetto.</p>
+<h3 id="regole-obbligatorie">Regole obbligatorie</h3>
+<ol>
+<li><strong>Il significato non dipende dal solo colore.</strong> Aggiungere sempre una descrizione testuale e, quando utile, un'icona o una forma.
+</li>
+<li><strong>Non scegliere il colore per gusto.</strong> Lo stato determina il colore: un messaggio informativo non diventa rosso per attirare più attenzione.
+</li>
+<li><strong>Distinguere errore e allarme.</strong> <code>danger</code> blocca un'operazione; <code>critical</code> segnala una condizione operativa urgente.
+</li>
+<li><strong>Limitare le superfici piene.</strong> Il formato normale è il filetto verticale; il fondo tenue serve per messaggi persistenti; il fondo pieno è riservato a errori bloccanti e allarmi.
+</li>
+<li><strong>Non usare questi colori nei materiali editoriali.</strong> Brochure, slide e stampa restano sul blu La Traccia e sui neutri.
+</li>
+<li><strong>Non usare il rosso per azioni innocue.</strong> Un comando rosso distrugge, interrompe o gestisce un pericolo reale.
+</li>
+</ol>
+<h3 id="accessibilità-e-annunci">Accessibilità e annunci</h3>
+<p>Per messaggi già presenti nella pagina non serve forzare un annuncio. Per messaggi inseriti dinamicamente:</p>
+<ul>
+<li><code>role=&quot;status&quot;</code> per informazioni ed esiti non urgenti;
+</li>
+<li><code>role=&quot;alert&quot;</code> per errori bloccanti;
+</li>
+<li><code>role=&quot;alert&quot; aria-live=&quot;assertive&quot;</code> soltanto per un allarme che richiede attenzione immediata.
+</li>
+</ul>
+<p><code>aria-live=&quot;assertive&quot;</code> non va usato su avvisi ordinari: interrompe la lettura delle tecnologie assistive.</p>
+<h3 id="componenti">Componenti</h3>
+<p>Caricare l'estensione dopo i file principali:</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;tokens/tokens.css&quot;</u>&gt;
+&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;css/traccia.css&quot;</u>&gt;
+&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;css/traccia-icons.css&quot;</u>&gt;
+&lt;<b>link</b> rel=<u>&quot;stylesheet&quot;</u> href=<u>&quot;css/traccia-states.css&quot;</u>&gt;</code></pre></div>
+<p>Le icone servono davvero: ogni variante porta con sé la propria (<code>--tr-notice-icon</code>), quindi il riquadro <code>__icon</code> lasciato vuoto si disegna da solo e il segno d'allarme non può finire su un messaggio di conferma.</p>
+<h4 id="avviso-strutturato">Avviso strutturato</h4>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-notice tr-notice--warning tr-notice--tint&quot;</u> role=<u>&quot;status&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-notice__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-notice__content&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__title&quot;</u>&gt;Attenzione&lt;/<b>p</b>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__body&quot;</u>&gt;
+      La sincronizzazione è in ritardo di 12 minuti.
+    &lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<h4 id="allarme-critico">Allarme critico</h4>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-notice tr-notice--alarm&quot;</u>
+     role=<u>&quot;alert&quot;</u>
+     aria-live=<u>&quot;assertive&quot;</u>&gt;
+  &lt;<b>span</b> class=<u>&quot;tr-notice__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-notice__content&quot;</u>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__title&quot;</u>&gt;Allarme critico&lt;/<b>p</b>&gt;
+    &lt;<b>p</b> class=<u>&quot;tr-notice__body&quot;</u>&gt;
+      Servizio non raggiungibile. È richiesto un intervento immediato.
+    &lt;/<b>p</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<h4 id="messaggio-transitorio">Messaggio transitorio</h4>
+<p>Stesse variabili di variante dell'avviso, tempo diverso: quello resta in pagina, questo passa. La zona è unica per applicazione e i messaggi si impilano dentro.</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>div</b> class=<u>&quot;tr-toast-region&quot;</u> role=<u>&quot;status&quot;</u> aria-live=<u>&quot;polite&quot;</u>&gt;
+  &lt;<b>div</b> class=<u>&quot;tr-toast tr-toast--success&quot;</u>&gt;
+    &lt;<b>span</b> class=<u>&quot;tr-toast__icon&quot;</u> aria-hidden=<u>&quot;true&quot;</u>&gt;&lt;/<b>span</b>&gt;
+    &lt;<b>div</b> class=<u>&quot;tr-toast__content&quot;</u>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__title&quot;</u>&gt;Salvato&lt;/<b>p</b>&gt;
+      &lt;<b>p</b> class=<u>&quot;tr-toast__body&quot;</u>&gt;Revisione 03 archiviata nel fascicolo 2026/0412.&lt;/<b>p</b>&gt;
+    &lt;/<b>div</b>&gt;
+  &lt;/<b>div</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre></div>
+<h4 id="stato-compatto">Stato compatto</h4>
+<p>Il testo è parte del componente e non va rimosso:</p>
+<div class="codice"><button class="tr-btn tr-btn--quiet tr-btn--sm codice__copia" type="button" data-copia><span class="tr-icon tr-icon--copy" aria-hidden="true"></span><span>Copia</span></button><pre tabindex="0"><code>&lt;<b>span</b> class=<u>&quot;tr-status tr-status--success&quot;</u>&gt;Operativo&lt;/<b>span</b>&gt;
+&lt;<b>span</b> class=<u>&quot;tr-status tr-status--warning&quot;</u>&gt;Degradato&lt;/<b>span</b>&gt;
+&lt;<b>span</b> class=<u>&quot;tr-status tr-status--critical&quot;</u>&gt;Allarme&lt;/<b>span</b>&gt;</code></pre></div>
+<p>La pagina <a href="../examples/stati-ui.html"><code>examples/stati-ui.html</code></a> mostra tutte le varianti.</p>
+</section><section class="blocco" id="classi"><h2 class="blocco__titolo">Le <em>classi</em></h2><p class="tr-body">Lette dai fogli di stile. Un clic copia il nome.</p><div class="gettoni"><button class="gettone" type="button" data-copia-testo="tr-notice">.tr-notice</button><button class="gettone" type="button" data-copia-testo="tr-notice--alarm">.tr-notice--alarm</button><button class="gettone" type="button" data-copia-testo="tr-notice--critical">.tr-notice--critical</button><button class="gettone" type="button" data-copia-testo="tr-notice--danger">.tr-notice--danger</button><button class="gettone" type="button" data-copia-testo="tr-notice--info">.tr-notice--info</button><button class="gettone" type="button" data-copia-testo="tr-notice--solid">.tr-notice--solid</button><button class="gettone" type="button" data-copia-testo="tr-notice--success">.tr-notice--success</button><button class="gettone" type="button" data-copia-testo="tr-notice--tint">.tr-notice--tint</button><button class="gettone" type="button" data-copia-testo="tr-notice--tint-strong">.tr-notice--tint-strong</button><button class="gettone" type="button" data-copia-testo="tr-notice--warning">.tr-notice--warning</button><button class="gettone" type="button" data-copia-testo="tr-notice__body">.tr-notice__body</button><button class="gettone" type="button" data-copia-testo="tr-notice__content">.tr-notice__content</button><button class="gettone" type="button" data-copia-testo="tr-notice__icon">.tr-notice__icon</button><button class="gettone" type="button" data-copia-testo="tr-notice__title">.tr-notice__title</button><button class="gettone" type="button" data-copia-testo="tr-status">.tr-status</button><button class="gettone" type="button" data-copia-testo="tr-status--critical">.tr-status--critical</button><button class="gettone" type="button" data-copia-testo="tr-status--danger">.tr-status--danger</button><button class="gettone" type="button" data-copia-testo="tr-status--info">.tr-status--info</button><button class="gettone" type="button" data-copia-testo="tr-status--success">.tr-status--success</button><button class="gettone" type="button" data-copia-testo="tr-status--warning">.tr-status--warning</button></div></section>
+  <nav class="vicini" aria-label="Pagine vicine"><a href="tabs.html"><span>Prima</span><b>Tabs</b></a><a href="toast.html"><span>Continua con</span><b>Messaggio transitorio</b></a></nav>
+  <footer class="tr-footer"><span class="tr-brandmark"><img class="tr-brandmark__logo" src="../assets/logo-traccia-mark.svg" alt="La Traccia"><span class="tr-brandmark__wordmark">traccia</span></span><span class="tr-footer__contacts"><a class="tr-footer__contact" href="mailto:info@latraccia.it"><span class="tr-dot"></span>info@latraccia.it</a><span class="tr-footer__ref">Design system · Rev. 2026</span></span></footer>
+</main>
+<nav class="indice" aria-label="In questa pagina"><p class="menu__titolo">In questa pagina</p><a href="#esempio-informazione">Informazione</a><a href="#esempio-esito-positivo">Esito positivo</a><a href="#esempio-attenzione-con-fondo">Attenzione, con fondo</a><a href="#esempio-errore-bloccante-pieno">Errore bloccante, pieno</a><a href="#esempio-allarme-critico">Allarme critico</a><a href="#esempio-indicatori-compatti">Indicatori compatti</a><a href="#colori-semantici-per-le-interfacce">Colori semantici per le interfacce</a><a href="#ruoli" class="indice__sotto">Ruoli</a><a href="#famiglie-di-token" class="indice__sotto">Famiglie di token</a><a href="#contrasto" class="indice__sotto">Contrasto</a><a href="#regole-obbligatorie" class="indice__sotto">Regole obbligatorie</a><a href="#accessibilità-e-annunci" class="indice__sotto">Accessibilità e annunci</a><a href="#componenti" class="indice__sotto">Componenti</a><a href="#classi">Le classi</a></nav>
+</div>
+<dialog class="cerca" id="cerca" aria-label="Cerca nel design system">
+  <div class="cerca__campo"><span class="tr-icon tr-icon--search tr-icon--lg" aria-hidden="true"></span><input type="search" id="cerca-testo" placeholder="Componenti, token, icone, regole, file" aria-label="Cerca" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cerca-esiti"><button class="tr-btn tr-btn--icon tr-btn--sm" type="button" data-chiudi aria-label="Chiudi la ricerca"><span class="tr-icon tr-icon--close" aria-hidden="true"></span></button></div>
+  <ul class="cerca__esiti" id="cerca-esiti" role="listbox" aria-label="Risultati"></ul>
+  <p class="cerca__nota" id="cerca-nota" role="status"></p>
+</dialog>
+<div class="tr-toast-region" id="messaggi" role="status" aria-live="polite"></div>
+<script src="../js/tr-select.js"></script>
+<script src="../js/tr-parallax.js"></script>
+<script src="dati/indice.js" defer></script>
+<script src="risorse/sito.js"></script>
+
+</body>
+</html>

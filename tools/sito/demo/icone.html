@@ -1,0 +1,29 @@
+<!-- @esempio Le tre misure -->
+<div style="display:flex; align-items:center; gap:28px; color:var(--tr-ink-900)">
+  <span style="display:inline-flex; align-items:center; gap:10px">
+    <span class="tr-icon tr-icon--sm tr-icon--save" aria-hidden="true"></span>
+    <span class="tr-mono tr-mono--muted">sm · 14</span>
+  </span>
+  <span style="display:inline-flex; align-items:center; gap:10px">
+    <span class="tr-icon tr-icon--save" aria-hidden="true"></span>
+    <span class="tr-mono tr-mono--muted">md · 16</span>
+  </span>
+  <span style="display:inline-flex; align-items:center; gap:10px">
+    <span class="tr-icon tr-icon--lg tr-icon--save" aria-hidden="true"></span>
+    <span class="tr-mono tr-mono--muted">lg · 20</span>
+  </span>
+</div>
+
+<!-- @esempio Dentro il campo | stretto -->
+<label class="tr-field tr-field--with-prefix">
+  <span class="tr-field__prefix"><span class="tr-icon tr-icon--search" aria-hidden="true"></span></span>
+  <input class="tr-field__control" id="demo-icn-1" type="search" placeholder="Cerca un fascicolo">
+  <span class="tr-field__label">Ricerca</span>
+</label>
+<label class="tr-field tr-field--with-suffix" style="margin-top:20px">
+  <input class="tr-field__control" id="demo-icn-2" type="text" value="RSA-2048" placeholder=" ">
+  <span class="tr-field__label">Chiave</span>
+  <button class="tr-field__suffix tr-field__suffix--action" type="button" aria-label="Copia la chiave">
+    <span class="tr-icon tr-icon--copy" aria-hidden="true"></span>
+  </button>
+</label>
