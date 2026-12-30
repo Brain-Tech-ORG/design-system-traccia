@@ -127,7 +127,10 @@ export const MODELLI = [
 // (supabase/functions/assistente). Vuoto: risponde la ricerca del browser, senza
 // rete. `chiavePubblica` e' la chiave «anon» del progetto Supabase, fatta per stare
 // nelle pagine. Quella di OpenAI non si scrive MAI qui: il sito e' pubblico.
-export const ASSISTENTE = { servizio: "", chiavePubblica: "" };
+export const ASSISTENTE = {
+  servizio: "https://tuhalftcjexevlaweiea.supabase.co/functions/v1/assistente",
+  chiavePubblica: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR1aGFsZnRjamV4ZXZsYXdlaWVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NDczODQsImV4cCI6MjExNDIyMzM4NH0.-Apgwvxm4alDL7E67ZuUJelY57DF7yCTyScDJxboY5o",
+};
 
 // Come si usa il sito: quello che le pagine non dicono perche' lo fanno. Serve
 // solo all'assistente. Le regole del design system non si scrivono qui.
