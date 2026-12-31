@@ -423,14 +423,16 @@ function guscio({ base, sito, slug, titolo, contenuto, classe = "", script = [],
 ${["css/traccia-fonts.css", "tokens/tokens.css", "css/traccia.css", "css/traccia-icons.css", "css/traccia-states.css", "css/traccia-categories.css", "css/traccia-time.css", ...css, "sito/risorse/sito.css"].map((c) => `<link rel="stylesheet" href="${base}${c}">`).join("\n")}
 </head>
 <body class="tr-page sito ${classe}" data-base="${base}"${ASSISTENTE.servizio ? ` data-assistente="${esc(ASSISTENTE.servizio)}" data-chiave-pubblica="${esc(ASSISTENTE.chiavePubblica)}"` : ""}>
+<script>try { if (localStorage.getItem("tr-sito-menu") === "ridotto") { document.body.classList.add("menu-ridotto"); } } catch (e) { /* resta aperto */ }</script>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="lato" id="lato">
   <div class="lato__testa">
     <a class="tr-brandmark" href="${base}index.html" aria-label="La Traccia, design system: pagina iniziale"><img class="tr-brandmark__logo" src="${base}assets/logo-traccia-mark.svg" alt=""><span class="tr-brandmark__wordmark">traccia</span></a>
     <button class="tr-btn tr-btn--secondary tr-btn--sm lato__apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="tr-btn tr-btn--icon tr-btn--sm lato__riduci" type="button" aria-label="Menu laterale" aria-expanded="true" aria-controls="menu" title="Riduci il menu">${ico("chevron-down")}</button>
   </div>
-  <button class="cerca-apri" type="button" data-cerca>${ico("search")}<span>Cerca</span><kbd>/</kbd></button>
-  <button class="chiedi-apri" type="button" data-chiedi aria-controls="assistente" aria-expanded="false"><span>Chiedi<i> all'assistente</i></span><kbd>?</kbd></button>
+  <button class="cerca-apri" type="button" data-cerca aria-label="Cerca" title="Cerca">${ico("search")}<span>Cerca</span><kbd>/</kbd></button>
+  <button class="chiedi-apri" type="button" data-chiedi aria-controls="assistente" aria-expanded="false" title="Chiedi all'assistente"><span>Chiedi<i> all'assistente</i></span><kbd>?</kbd></button>
   <nav class="menu" id="menu" aria-label="Sezioni">${menu(slug, sito)}</nav>
 </header>
 ${contenuto}

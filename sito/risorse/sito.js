@@ -86,11 +86,33 @@
     apri.setAttribute('aria-expanded', s);
     apri.textContent = s ? 'Chiudi' : 'Menu';
   });
-  var qui = $('.menu [aria-current]');
-  if (qui) {
-    var m = $('.menu'), sotto = qui.getBoundingClientRect().bottom - m.getBoundingClientRect().bottom;
-    if (sotto > 0) { m.scrollTop = sotto + m.clientHeight / 2; }
+
+  /* ---- Menu ridotto sugli schermi larghi ----
+     Vale per tutte le pagine e si ricorda. La classe la mette gia' la pagina,
+     prima di disegnarsi: qui si allinea il pulsante. */
+  var riduci = $('.lato__riduci');
+  function dilloRidotto() {
+    var r = D.body.classList.contains('menu-ridotto');
+    riduci.setAttribute('aria-expanded', !r);
+    riduci.title = r ? 'Apri il menu' : 'Riduci il menu';
   }
+  riduci.addEventListener('click', function () {
+    var r = D.body.classList.toggle('menu-ridotto');
+    try { localStorage.setItem('tr-sito-menu', r ? 'ridotto' : 'aperto'); } catch (e) { /* vale per questa pagina */ }
+    dilloRidotto();
+    if (!r) { mostraQui(); }
+    /* lo spazio e' cambiato: il foglio dell'editor si rimisura */
+    window.dispatchEvent(new Event('resize'));
+  });
+  dilloRidotto();
+
+  function mostraQui() {
+    var qui = $('.menu [aria-current]');
+    if (!qui) { return; }
+    var m = $('.menu'), sotto = qui.getBoundingClientRect().bottom - m.getBoundingClientRect().bottom;
+    if (sotto > 0) { m.scrollTop += sotto + m.clientHeight / 2; }
+  }
+  mostraQui();
 
   /* ---- Indice della pagina: la voce della sezione che si sta leggendo ---- */
   var voci = $$('.indice a');

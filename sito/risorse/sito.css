@@ -31,6 +31,8 @@ html { scroll-padding-top: var(--tr-space-6); }
 .lato__testa { display: flex; align-items: center; justify-content: space-between; padding: var(--tr-space-6) var(--tr-space-5) var(--tr-space-5); }
 .lato__testa .tr-brandmark { text-decoration: none; }
 .lato__apri { display: none; }
+.lato__riduci { margin: 0 calc(-1 * var(--tr-space-2)) 0 0; }
+.lato__riduci .tr-icon { transform: rotate(90deg); }
 .cerca-apri, .home__cerca {
   display: flex;
   align-items: center;
@@ -72,6 +74,21 @@ html { scroll-padding-top: var(--tr-space-6); }
 .menu a:hover { color: var(--tr-ink-900); border-left-color: var(--tr-border-soft-2); }
 /* a sinistra vuol dire «e' questa», come nella card scelta */
 .menu a[aria-current] { border-left-color: var(--tr-brand-500); color: var(--tr-brand-700); font-weight: var(--tr-weight-semibold); }
+
+/* ---- Menu ridotto ----
+   Una striscia: marchio, il pulsante che lo riapre, ricerca e assistente. Il
+   resto dello spazio va al lavoro. Sotto i 900px il menu e' gia' chiuso. */
+@media (min-width: 901px) {
+  .menu-ridotto { --lato-w: 64px; }
+  .menu-ridotto .lato { align-items: center; }
+  .menu-ridotto .lato__testa { flex-direction: column; gap: var(--tr-space-4); padding: var(--tr-space-5) 0 var(--tr-space-3); }
+  .menu-ridotto .lato__testa .tr-brandmark__wordmark, .menu-ridotto .menu, .menu-ridotto .cerca-apri span:nth-child(2), .menu-ridotto .cerca-apri kbd { display: none; }
+  .menu-ridotto .lato__riduci { margin: 0; }
+  .menu-ridotto .lato__riduci .tr-icon { transform: rotate(-90deg); }
+  .menu-ridotto .cerca-apri, .menu-ridotto .chiedi-apri { width: var(--tr-field-h-compact); height: var(--tr-field-h-compact); margin: 0 0 var(--tr-space-2); padding: 0; border: 0; justify-content: center; }
+  .menu-ridotto .chiedi-apri span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .menu-ridotto .chiedi-apri kbd { font-size: 16px; color: var(--tr-brand-700); }
+}
 
 /* ---- Corpo ---- */
 .corpo {
@@ -369,9 +386,11 @@ html { scroll-padding-top: var(--tr-space-6); }
 
 /* ---- Editor ----
    Il modulo a sinistra, il foglio vero a destra. Il foglio non si adatta: e'
-   un A4 e si rimpicciolisce, cosi' cio' che si vede e' cio' che si stampa. */
+   un A4 e si rimpicciolisce, cosi' cio' che si vede e' cio' che si stampa.
+   Lo spazio va prima al foglio, finche' e' a grandezza vera (860px con i
+   margini), poi al modulo. */
 .corpo--editor { display: block; padding: 0; }
-.editor { display: grid; grid-template-columns: minmax(380px, 460px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; }
+.editor { display: grid; grid-template-columns: clamp(460px, 100% - 860px, 720px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; }
 .editor__barra { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--tr-space-4); padding: var(--tr-space-2) var(--tr-space-5); border-bottom: var(--tr-rule-thin) solid var(--tr-border-soft-2); }
 .editor__nome { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
 .editor__nome h1 { margin: 0; font-size: 14px; display: block; font-weight: var(--tr-weight-semibold); color: var(--tr-ink-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -419,6 +438,7 @@ html { scroll-padding-top: var(--tr-space-6); }
   .lato { position: sticky; top: 0; inset: auto; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; border-bottom: var(--tr-rule-thin) solid var(--tr-border-soft-2); top: 0; }
   .lato__testa { order: 1; flex: 1; padding: var(--tr-space-2) var(--tr-space-4); gap: var(--tr-space-4); }
   .lato__apri { display: inline-flex; order: 3; }
+  .lato__riduci { display: none; }
   .cerca-apri { order: 2; margin: 0 var(--tr-space-4) 0 0; border: 0; padding: 0; }
   .cerca-apri span:nth-child(2), .cerca-apri kbd, .chiedi-apri kbd, .chiedi-apri i { display: none; }
   .chiedi-apri { order: 1; margin: 0 var(--tr-space-2) 0 0; padding: var(--tr-space-3) var(--tr-space-2); }

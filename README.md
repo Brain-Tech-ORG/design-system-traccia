@@ -79,6 +79,11 @@ cartella `/`.
 | Ricerca | `/` da qualunque pagina: token, classi, icone, regole |
 | Assistente | `?` da qualunque pagina: si chiede a parole, spiega e porta alla pagina giusta — vedi [L'assistente](#lassistente) |
 
+**Il menu laterale si riduce.** La freccia accanto al marchio lo porta a una striscia di 64px
+con ricerca e assistente, e lascia lo spazio al lavoro. La scelta vale per tutte le pagine e
+sta nel browser (`tr-sito-menu`). Nell'editor lo spazio va prima al foglio, finche' e' a
+grandezza vera, poi al modulo.
+
 **Il sito non ha testi suoi sulle regole.** Li prende da qui, da `COLORI-SEMANTICI.md`,
 da `tokens/tokens.css` e dai fogli di stile: chi cambia una regola la cambia nella fonte e
 rigenera. Di suo ha solo gli esempi, in `tools/sito/demo/`, e l'elenco delle pagine, in

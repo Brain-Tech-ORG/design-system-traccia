@@ -157,6 +157,8 @@ export const GUIDE = [
     testo: ["Sotto ogni logo ci sono due pulsanti: SVG per il web e la stampa, PNG a fondo trasparente per Word e PowerPoint.", "Quando il logo viaggia da solo, su fondo chiaro, si usa il logo completo."] },
   { titolo: "Preparare la firma email", dove: "sito/firma-email.html#componi",
     testo: ["Si compilano nome, ruolo e recapiti, si preme «Copia la firma» e si incolla in Gmail (Impostazioni, Generali, Firma) o in Outlook (Nuovo messaggio, Firma, Firme)."] },
+  { titolo: "Ridurre il menu laterale", dove: "sito/documenti.html",
+    testo: ["La freccia accanto al logo, in alto a sinistra, riduce il menu a una striscia sottile e lascia più spazio alla pagina. Lo stesso pulsante lo riapre.", "La scelta vale per tutte le pagine e resta anche dopo aver chiuso il browser. Con il menu ridotto la ricerca si apre anche con il tasto / e l'assistente resta a portata di clic."] },
   { titolo: "Copiare un token o un'icona", dove: "sito/token.html",
     testo: ["Nella pagina dei token un clic sulla riga copia var(--tr-…). Nella pagina delle icone un clic copia il markup, la classe o l'SVG, secondo la scelta in alto."] },
 ];
